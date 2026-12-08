@@ -1,0 +1,10 @@
+.DS_Store
+*.xcuserdata
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+.build/
+.swiftpm/
+Signing.xcconfig
+.env
+.env.*
