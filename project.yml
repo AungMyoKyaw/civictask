@@ -37,6 +37,9 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.aungmyokyaw.civictask.mac
         CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskMac.entitlements
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskMac.Debug.entitlements
         INFOPLIST_KEY_CFBundleDisplayName: CivicTask
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
         INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: CivicTask displays your Apple Calendar schedule alongside Today tasks and creates optional time-blocks.
@@ -67,6 +70,9 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.aungmyokyaw.civictask.mac.widgets
         CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskWidget.entitlements
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskWidget.Debug.entitlements
     info:
       path: Apps/CivicTaskMacWidgets/Info.plist
       properties:

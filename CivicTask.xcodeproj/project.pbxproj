@@ -583,22 +583,22 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					3068CE4F7F4FA7F2094B4E17 = {
-						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
 					};
 					414B657B6F4F05DEB04ACFD3 = {
-						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
 					};
 					6428FA0CD7284FF2B069BC26 = {
-						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
 					};
 					D99198F3E58968286CC0EA5A = {
-						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
 					};
 					F6F15D292EA1EB4DB788D794 = {
-						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
 					};
 					F7C85B73410CD6B671E75B60 = {
-						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
