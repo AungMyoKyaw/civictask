@@ -1,16 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
-    <linearGradient id="linear-gradient-1" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#256fb8"/>
-      <stop offset="0.55" stop-color="#1d5b9b"/>
-      <stop offset="1" stop-color="#123a66"/>
-    </linearGradient>
-    <linearGradient id="linear-gradient-2" x1="512" y1="192" x2="512" y2="832" gradientUnits="userSpaceOnUse">
+    <linearGradient id="linear-gradient-1" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#f4f1ea"/>
+      <stop offset="1" stop-color="#f2efe8"/>
     </linearGradient>
-    <linearGradient id="linear-gradient-3" x1="428" y1="430" x2="732" y2="734" gradientUnits="userSpaceOnUse">
+    <linearGradient id="linear-gradient-2" x1="428" y1="428" x2="852" y2="852" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#28995f"/>
       <stop offset="1" stop-color="#17633c"/>
     </linearGradient>
@@ -18,15 +13,13 @@
   <title>CivicTask Icon Light</title>
   <g id="Layer_1" data-name="Layer 1">
     <rect x="0" y="0" width="1024" height="1024" fill="url(#linear-gradient-1)"/>
-    <path d="M334 218 L702 218 C761.647 218 810 266.353 810 326 L810 734 C810 793.647 761.647 842 702 842 L334 842 C274.353 842 226 793.647 226 734 L226 326 C226 266.353 274.353 218 334 218 Z" fill="#0e2d50"/>
-    <path d="M320 192 L704 192 C763.647 192 812 240.353 812 300 L812 724 C812 783.647 763.647 832 704 832 L320 832 C260.353 832 212 783.647 212 724 L212 300 C212 240.353 260.353 192 320 192 Z" fill="url(#linear-gradient-2)"/>
-    <path d="M309 274 L499 274 C509.493 274 518 282.507 518 293 L518 293 C518 303.493 509.493 312 499 312 L309 312 C298.507 312 290 303.493 290 293 L290 293 C290 282.507 298.507 274 309 274 Z" fill="#1d5b9b"/>
-    <circle cx="712" cy="293" r="22" fill="#d98a00"/>
-    <path d="M303 366 L581 366 C588.18 366 594 371.82 594 379 L594 379 C594 386.18 588.18 392 581 392 L303 392 C295.82 392 290 386.18 290 379 L290 379 C290 371.82 295.82 366 303 366 Z" fill="#c8c3b8"/>
-    <path d="M302 426 L474 426 C480.627 426 486 431.373 486 438 L486 438 C486 444.627 480.627 450 474 450 L302 450 C295.373 450 290 444.627 290 438 L290 438 C290 431.373 295.373 426 302 426 Z" fill="#e2dfd7"/>
-    <path d="M302 486 L414 486 C420.627 486 426 491.373 426 498 L426 498 C426 504.627 420.627 510 414 510 L302 510 C295.373 510 290 504.627 290 498 L290 498 C290 491.373 295.373 486 302 486 Z" fill="#e2dfd7"/>
-    <circle cx="580" cy="582" r="178" fill="#f7f5ef"/>
-    <circle cx="580" cy="582" r="152" fill="url(#linear-gradient-3)"/>
-    <polygon points="492,594 552,654 668,524 636,494 552,588 524,560" fill="#ffffff"/>
+    <path d="M194 196 L462 196 C476.359 196 488 207.641 488 222 L488 222 C488 236.359 476.359 248 462 248 L194 248 C179.641 248 168 236.359 168 222 L168 222 C168 207.641 179.641 196 194 196 Z" fill="#1d5b9b"/>
+    <circle cx="824" cy="222" r="32" fill="#d98a00"/>
+    <path d="M173 296 L851 296 C853.761 296 856 298.239 856 301 L856 301 C856 303.761 853.761 306 851 306 L173 306 C170.239 306 168 303.761 168 301 L168 301 C168 298.239 170.239 296 173 296 Z" fill="#e2dfd7"/>
+    <path d="M186 366 L560 366 C569.941 366 578 374.059 578 384 L578 384 C578 393.941 569.941 402 560 402 L186 402 C176.059 402 168 393.941 168 384 L168 384 C168 374.059 176.059 366 186 366 Z" fill="#c5c0b4"/>
+    <path d="M184 446 L422 446 C430.837 446 438 453.163 438 462 L438 462 C438 470.837 430.837 478 422 478 L184 478 C175.163 478 168 470.837 168 462 L168 462 C168 453.163 175.163 446 184 446 Z" fill="#dfdcd3"/>
+    <path d="M184 524 L342 524 C350.837 524 358 531.163 358 540 L358 540 C358 548.837 350.837 556 342 556 L184 556 C175.163 556 168 548.837 168 540 L168 540 C168 531.163 175.163 524 184 524 Z" fill="#dfdcd3"/>
+    <circle cx="640" cy="640" r="212" fill="url(#linear-gradient-2)"/>
+    <polygon points="528,654 602,728 756,556 716,520 602,646 566,610" fill="#ffffff"/>
   </g>
 </svg>

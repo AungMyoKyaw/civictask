@@ -30,7 +30,7 @@
     "params": {
       "gradient": {
         "kind": "linear",
-        "angle": -45,
+        "angle": -90,
         "stops": [
           {
             "offset": 0,
@@ -47,68 +47,11 @@
   {
     "command": "shape.rectangle",
     "params": {
-      "x": 226,
-      "y": 218,
-      "width": 584,
-      "height": 624,
-      "radius": 108
-    }
-  },
-  {
-    "command": "paint.setStroke",
-    "params": {
-      "none": true
-    }
-  },
-  {
-    "command": "paint.setFill",
-    "params": {
-      "color": "#08090B"
-    }
-  },
-  {
-    "command": "shape.rectangle",
-    "params": {
-      "x": 212,
-      "y": 192,
-      "width": 600,
-      "height": 640,
-      "radius": 108
-    }
-  },
-  {
-    "command": "paint.setStroke",
-    "params": {
-      "none": true
-    }
-  },
-  {
-    "command": "paint.setFill",
-    "params": {
-      "gradient": {
-        "kind": "linear",
-        "angle": -90,
-        "stops": [
-          {
-            "offset": 0,
-            "color": "#292E3A"
-          },
-          {
-            "offset": 1,
-            "color": "#1A1D24"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "command": "shape.rectangle",
-    "params": {
-      "x": 290,
-      "y": 274,
-      "width": 228,
-      "height": 38,
-      "radius": 19
+      "x": 168,
+      "y": 196,
+      "width": 320,
+      "height": 52,
+      "radius": 26
     }
   },
   {
@@ -126,10 +69,10 @@
   {
     "command": "shape.ellipse",
     "params": {
-      "x": 690,
-      "y": 271,
-      "width": 44,
-      "height": 44
+      "x": 792,
+      "y": 190,
+      "width": 64,
+      "height": 64
     }
   },
   {
@@ -147,11 +90,33 @@
   {
     "command": "shape.rectangle",
     "params": {
-      "x": 290,
+      "x": 168,
+      "y": 296,
+      "width": 688,
+      "height": 10,
+      "radius": 5
+    }
+  },
+  {
+    "command": "paint.setStroke",
+    "params": {
+      "none": true
+    }
+  },
+  {
+    "command": "paint.setFill",
+    "params": {
+      "color": "#2E3442"
+    }
+  },
+  {
+    "command": "shape.rectangle",
+    "params": {
+      "x": 168,
       "y": 366,
-      "width": 304,
-      "height": 26,
-      "radius": 13
+      "width": 410,
+      "height": 36,
+      "radius": 18
     }
   },
   {
@@ -169,11 +134,11 @@
   {
     "command": "shape.rectangle",
     "params": {
-      "x": 290,
-      "y": 426,
-      "width": 196,
-      "height": 24,
-      "radius": 12
+      "x": 168,
+      "y": 446,
+      "width": 270,
+      "height": 32,
+      "radius": 16
     }
   },
   {
@@ -185,17 +150,17 @@
   {
     "command": "paint.setFill",
     "params": {
-      "color": "#3A4050"
+      "color": "#383E4D"
     }
   },
   {
     "command": "shape.rectangle",
     "params": {
-      "x": 290,
-      "y": 486,
-      "width": 136,
-      "height": 24,
-      "radius": 12
+      "x": 168,
+      "y": 524,
+      "width": 190,
+      "height": 32,
+      "radius": 16
     }
   },
   {
@@ -207,37 +172,16 @@
   {
     "command": "paint.setFill",
     "params": {
-      "color": "#3A4050"
-    }
-  },
-  {
-    "command": "shape.ellipse",
-    "params": {
-      "x": 402,
-      "y": 404,
-      "width": 356,
-      "height": 356
-    }
-  },
-  {
-    "command": "paint.setStroke",
-    "params": {
-      "none": true
-    }
-  },
-  {
-    "command": "paint.setFill",
-    "params": {
-      "color": "#1E222B"
+      "color": "#383E4D"
     }
   },
   {
     "command": "shape.ellipse",
     "params": {
       "x": 428,
-      "y": 430,
-      "width": 304,
-      "height": 304
+      "y": 428,
+      "width": 424,
+      "height": 424
     }
   },
   {
@@ -269,7 +213,7 @@
     "command": "path.create",
     "params": {
       "closed": true,
-      "d": "M 492 594 L 552 654 L 668 524 L 636 494 L 552 588 L 524 560 Z"
+      "d": "M 528 654 L 602 728 L 756 556 L 716 520 L 602 646 L 566 610 Z"
     }
   },
   {

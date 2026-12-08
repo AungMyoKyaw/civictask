@@ -30,67 +30,6 @@
     "params": {
       "gradient": {
         "kind": "linear",
-        "angle": -45,
-        "stops": [
-          {
-            "offset": 0,
-            "color": "#256FB8"
-          },
-          {
-            "offset": 0.55,
-            "color": "#1D5B9B"
-          },
-          {
-            "offset": 1,
-            "color": "#123A66"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "command": "shape.rectangle",
-    "params": {
-      "x": 266,
-      "y": 259,
-      "width": 502,
-      "height": 537,
-      "radius": 93
-    }
-  },
-  {
-    "command": "paint.setStroke",
-    "params": {
-      "none": true
-    }
-  },
-  {
-    "command": "paint.setFill",
-    "params": {
-      "color": "#0E2D50"
-    }
-  },
-  {
-    "command": "shape.rectangle",
-    "params": {
-      "x": 254,
-      "y": 237,
-      "width": 516,
-      "height": 550,
-      "radius": 93
-    }
-  },
-  {
-    "command": "paint.setStroke",
-    "params": {
-      "none": true
-    }
-  },
-  {
-    "command": "paint.setFill",
-    "params": {
-      "gradient": {
-        "kind": "linear",
         "angle": -90,
         "stops": [
           {
@@ -99,7 +38,7 @@
           },
           {
             "offset": 1,
-            "color": "#F4F1EA"
+            "color": "#F2EFE8"
           }
         ]
       }
@@ -108,11 +47,11 @@
   {
     "command": "shape.rectangle",
     "params": {
-      "x": 321,
-      "y": 307,
-      "width": 196,
-      "height": 33,
-      "radius": 16
+      "x": 244,
+      "y": 266,
+      "width": 250,
+      "height": 41,
+      "radius": 20
     }
   },
   {
@@ -130,10 +69,10 @@
   {
     "command": "shape.ellipse",
     "params": {
-      "x": 665,
-      "y": 305,
-      "width": 38,
-      "height": 38
+      "x": 730,
+      "y": 261,
+      "width": 50,
+      "height": 50
     }
   },
   {
@@ -151,33 +90,11 @@
   {
     "command": "shape.rectangle",
     "params": {
-      "x": 321,
-      "y": 386,
-      "width": 261,
-      "height": 22,
-      "radius": 11
-    }
-  },
-  {
-    "command": "paint.setStroke",
-    "params": {
-      "none": true
-    }
-  },
-  {
-    "command": "paint.setFill",
-    "params": {
-      "color": "#C8C3B8"
-    }
-  },
-  {
-    "command": "shape.rectangle",
-    "params": {
-      "x": 321,
-      "y": 438,
-      "width": 169,
-      "height": 21,
-      "radius": 10
+      "x": 244,
+      "y": 344,
+      "width": 537,
+      "height": 8,
+      "radius": 4
     }
   },
   {
@@ -195,11 +112,11 @@
   {
     "command": "shape.rectangle",
     "params": {
-      "x": 321,
-      "y": 490,
-      "width": 117,
-      "height": 21,
-      "radius": 10
+      "x": 244,
+      "y": 398,
+      "width": 320,
+      "height": 28,
+      "radius": 14
     }
   },
   {
@@ -211,16 +128,17 @@
   {
     "command": "paint.setFill",
     "params": {
-      "color": "#E2DFD7"
+      "color": "#C5C0B4"
     }
   },
   {
-    "command": "shape.ellipse",
+    "command": "shape.rectangle",
     "params": {
-      "x": 417,
-      "y": 419,
-      "width": 306,
-      "height": 306
+      "x": 244,
+      "y": 461,
+      "width": 211,
+      "height": 25,
+      "radius": 12
     }
   },
   {
@@ -232,16 +150,38 @@
   {
     "command": "paint.setFill",
     "params": {
-      "color": "#F7F5EF"
+      "color": "#DFDCD3"
+    }
+  },
+  {
+    "command": "shape.rectangle",
+    "params": {
+      "x": 244,
+      "y": 521,
+      "width": 148,
+      "height": 25,
+      "radius": 12
+    }
+  },
+  {
+    "command": "paint.setStroke",
+    "params": {
+      "none": true
+    }
+  },
+  {
+    "command": "paint.setFill",
+    "params": {
+      "color": "#DFDCD3"
     }
   },
   {
     "command": "shape.ellipse",
     "params": {
-      "x": 440,
-      "y": 441,
-      "width": 261,
-      "height": 261
+      "x": 446,
+      "y": 446,
+      "width": 331,
+      "height": 331
     }
   },
   {
@@ -273,7 +213,7 @@
     "command": "path.create",
     "params": {
       "closed": true,
-      "d": "M 495 583 L 546 634 L 646 522 L 619 497 L 546 577 L 522 553 Z"
+      "d": "M 524 623 L 582 680 L 702 546 L 671 518 L 582 617 L 554 588 Z"
     }
   },
   {
