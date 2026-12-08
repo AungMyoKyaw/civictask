@@ -2,32 +2,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
     <linearGradient id="linear-gradient-1" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#236bb5"/>
+      <stop offset="0" stop-color="#256fb8"/>
       <stop offset="0.55" stop-color="#1d5b9b"/>
       <stop offset="1" stop-color="#123a66"/>
     </linearGradient>
-    <linearGradient id="linear-gradient-2" x1="512" y1="164" x2="512" y2="860" gradientUnits="userSpaceOnUse">
+    <linearGradient id="linear-gradient-2" x1="512" y1="192" x2="512" y2="832" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#f5f2eb"/>
+      <stop offset="1" stop-color="#f4f1ea"/>
     </linearGradient>
-    <linearGradient id="linear-gradient-3" x1="464" y1="482" x2="812" y2="830" gradientUnits="userSpaceOnUse">
+    <linearGradient id="linear-gradient-3" x1="428" y1="430" x2="732" y2="734" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#28995f"/>
       <stop offset="1" stop-color="#17633c"/>
     </linearGradient>
   </defs>
-  <title>CivicTask Logo</title>
+  <title>CivicTask Icon Light</title>
   <g id="Layer_1" data-name="Layer 1">
     <rect x="0" y="0" width="1024" height="1024" fill="url(#linear-gradient-1)"/>
-    <path d="M316 202 L732 202 C793.856 202 844 252.144 844 314 L844 766 C844 827.856 793.856 878 732 878 L316 878 C254.144 878 204 827.856 204 766 L204 314 C204 252.144 254.144 202 316 202 Z" fill="#0d2b4c"/>
-    <path d="M296 164 L728 164 C789.856 164 840 214.144 840 276 L840 748 C840 809.856 789.856 860 728 860 L296 860 C234.144 860 184 809.856 184 748 L184 276 C184 214.144 234.144 164 296 164 Z" fill="url(#linear-gradient-2)"/>
-    <path d="M285 244 L475 244 C484.389 244 492 251.611 492 261 L492 261 C492 270.389 484.389 278 475 278 L285 278 C275.611 278 268 270.389 268 261 L268 261 C268 251.611 275.611 244 285 244 Z" fill="#1d5b9b"/>
-    <circle cx="730" cy="261" r="20" fill="#d98a00"/>
-    <path d="M272 316 L752 316 C754.209 316 756 317.791 756 320 L756 320 C756 322.209 754.209 324 752 324 L272 324 C269.791 324 268 322.209 268 320 L268 320 C268 317.791 269.791 316 272 316 Z" fill="#e2dfd7"/>
-    <path d="M280 374 L576 374 C582.627 374 588 379.373 588 386 L588 386 C588 392.627 582.627 398 576 398 L280 398 C273.373 398 268 392.627 268 386 L268 386 C268 379.373 273.373 374 280 374 Z" fill="#c9c4b8"/>
-    <path d="M278 432 L478 432 C483.523 432 488 436.477 488 442 L488 442 C488 447.523 483.523 452 478 452 L278 452 C272.477 452 268 447.523 268 442 L268 442 C268 436.477 272.477 432 278 432 Z" fill="#e2dfd7"/>
-    <path d="M278 500 L398 500 C403.523 500 408 504.477 408 510 L408 510 C408 515.523 403.523 520 398 520 L278 520 C272.477 520 268 515.523 268 510 L268 510 C268 504.477 272.477 500 278 500 Z" fill="#e2dfd7"/>
-    <circle cx="638" cy="656" r="202" fill="#faf9f6"/>
-    <circle cx="638" cy="656" r="174" fill="url(#linear-gradient-3)"/>
-    <polygon points="548,666 614,732 742,588 706,556 614,660 584,630" fill="#ffffff"/>
+    <path d="M334 218 L702 218 C761.647 218 810 266.353 810 326 L810 734 C810 793.647 761.647 842 702 842 L334 842 C274.353 842 226 793.647 226 734 L226 326 C226 266.353 274.353 218 334 218 Z" fill="#0e2d50"/>
+    <path d="M320 192 L704 192 C763.647 192 812 240.353 812 300 L812 724 C812 783.647 763.647 832 704 832 L320 832 C260.353 832 212 783.647 212 724 L212 300 C212 240.353 260.353 192 320 192 Z" fill="url(#linear-gradient-2)"/>
+    <path d="M309 274 L499 274 C509.493 274 518 282.507 518 293 L518 293 C518 303.493 509.493 312 499 312 L309 312 C298.507 312 290 303.493 290 293 L290 293 C290 282.507 298.507 274 309 274 Z" fill="#1d5b9b"/>
+    <circle cx="712" cy="293" r="22" fill="#d98a00"/>
+    <path d="M303 366 L581 366 C588.18 366 594 371.82 594 379 L594 379 C594 386.18 588.18 392 581 392 L303 392 C295.82 392 290 386.18 290 379 L290 379 C290 371.82 295.82 366 303 366 Z" fill="#c8c3b8"/>
+    <path d="M302 426 L474 426 C480.627 426 486 431.373 486 438 L486 438 C486 444.627 480.627 450 474 450 L302 450 C295.373 450 290 444.627 290 438 L290 438 C290 431.373 295.373 426 302 426 Z" fill="#e2dfd7"/>
+    <path d="M302 486 L414 486 C420.627 486 426 491.373 426 498 L426 498 C426 504.627 420.627 510 414 510 L302 510 C295.373 510 290 504.627 290 498 L290 498 C290 491.373 295.373 486 302 486 Z" fill="#e2dfd7"/>
+    <circle cx="580" cy="582" r="178" fill="#f7f5ef"/>
+    <circle cx="580" cy="582" r="152" fill="url(#linear-gradient-3)"/>
+    <polygon points="492,594 552,654 668,524 636,494 552,588 524,560" fill="#ffffff"/>
   </g>
 </svg>

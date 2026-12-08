@@ -5,11 +5,11 @@
   "pdfCompatible": true,
   "pdf": {
     "mime": "application/pdf",
-    "data": "JVBERi0xLjcKJYCAgIAKCjEgMCBvYmoKPDwvVHlwZS9QYWdlcy9Db3VudCAxL0tpZHNbMTQgMCBSXT4+CmVuZG9iagoyIDAgb2JqCjw8L1Byb2NTZXRbL1BERi9UZXh0L0ltYWdlQy9JbWFnZUJdL1BhdHRlcm48PC9wMCAxMSAwIFIvcDEgMTIgMCBSL3AyIDEzIDAgUj4+Pj4KZW5kb2JqCjMgMCBvYmoKPDwvRnVuY3Rpb25UeXBlIDIvUmFuZ2VbMCAxIDAgMSAwIDFdL0MwWzAuMTM3MjU0OTEgMC40MTk2MDc4NSAwLjcwOTgwMzk0XS9DMVswLjExMzcyNTQ5IDAuMzU2ODYyNzUgMC42MDc4NDMxNl0vRG9tYWluWzAgMV0vTiAxPj4KZW5kb2JqCjQgMCBvYmoKPDwvRnVuY3Rpb25UeXBlIDIvUmFuZ2VbMCAxIDAgMSAwIDFdL0MwWzAuMTEzNzI1NDkgMC4zNTY4NjI3NSAwLjYwNzg0MzE2XS9DMVswLjA3MDU4ODI0IDAuMjI3NDUwOTggMC40XS9Eb21haW5bMCAxXS9OIDE+PgplbmRvYmoKNSAwIG9iago8PC9GdW5jdGlvblR5cGUgMy9Eb21haW5bMCAxXS9SYW5nZVswIDEgMCAxIDAgMV0vRnVuY3Rpb25zWzMgMCBSIDQgMCBSXS9Cb3VuZHNbMC41NV0vRW5jb2RlWzAgMSAwIDFdPj4KZW5kb2JqCjYgMCBvYmoKPDwvU2hhZGluZ1R5cGUgMi9Db2xvclNwYWNlL0RldmljZVJHQi9BbnRpQWxpYXMgZmFsc2UvRnVuY3Rpb24gNSAwIFIvQ29vcmRzWzAgMC4wMDAwMDAwMDAwMDAxMTM2ODY4NCAxMDI0IDEwMjRdL0V4dGVuZFt0cnVlIHRydWVdPj4KZW5kb2JqCjcgMCBvYmoKPDwvRnVuY3Rpb25UeXBlIDIvUmFuZ2VbMCAxIDAgMSAwIDFdL0MwWzEgMSAxXS9DMVswLjk2MDc4NDMgMC45NDkwMTk2IDAuOTIxNTY4NjNdL0RvbWFpblswIDFdL04gMT4+CmVuZG9iago4IDAgb2JqCjw8L1NoYWRpbmdUeXBlIDIvQ29sb3JTcGFjZS9EZXZpY2VSR0IvQW50aUFsaWFzIGZhbHNlL0Z1bmN0aW9uIDcgMCBSL0Nvb3Jkc1s1MTIgMTY0IDUxMiA4NjBdL0V4dGVuZFt0cnVlIHRydWVdPj4KZW5kb2JqCjkgMCBvYmoKPDwvRnVuY3Rpb25UeXBlIDIvUmFuZ2VbMCAxIDAgMSAwIDFdL0MwWzAuMTU2ODYyNzUgMC42IDAuMzcyNTQ5MDNdL0MxWzAuMDkwMTk2MDggMC4zODgyMzUzIDAuMjM1Mjk0MTJdL0RvbWFpblswIDFdL04gMT4+CmVuZG9iagoxMCAwIG9iago8PC9TaGFkaW5nVHlwZSAyL0NvbG9yU3BhY2UvRGV2aWNlUkdCL0FudGlBbGlhcyBmYWxzZS9GdW5jdGlvbiA5IDAgUi9Db29yZHNbNDY0IDQ4MiA4MTIgODMwXS9FeHRlbmRbdHJ1ZSB0cnVlXT4+CmVuZG9iagoxMSAwIG9iago8PC9UeXBlL1BhdHRlcm4vUGF0dGVyblR5cGUgMi9TaGFkaW5nIDYgMCBSL01hdHJpeFsxIDAgMCAtMSAwIDEwMjRdPj4KZW5kb2JqCjEyIDAgb2JqCjw8L1R5cGUvUGF0dGVybi9QYXR0ZXJuVHlwZSAyL1NoYWRpbmcgOCAwIFIvTWF0cml4WzEgMCAwIC0xIDAgMTAyNF0+PgplbmRvYmoKMTMgMCBvYmoKPDwvVHlwZS9QYXR0ZXJuL1BhdHRlcm5UeXBlIDIvU2hhZGluZyAxMCAwIFIvTWF0cml4WzEgMCAwIC0xIDAgMTAyNF0+PgplbmRvYmoKMTQgMCBvYmoKPDwvVHlwZS9QYWdlL1Jlc291cmNlcyAyIDAgUi9NZWRpYUJveFswIDAgMTAyNCAxMDI0XS9CbGVlZEJveFswIDAgMTAyNCAxMDI0XS9UcmltQm94WzAgMCAxMDI0IDEwMjRdL1BhcmVudCAxIDAgUi9Db250ZW50cyAxNSAwIFI+PgplbmRvYmoKMTUgMCBvYmoKPDwvTGVuZ3RoIDg1NC9GaWx0ZXIvRmxhdGVEZWNvZGU+PgpzdHJlYW0KeJytVl1u5jYMfM8peIFqJYoUqVu0RyiMNn1wFt3s3h/FkJLtAkVSoEWAeMbW8F/S940aVar0Ex6tstDx9uXnX3/8+O39Kx3fv/xZ6fvxNZa85fdKZ4L4d24ZQKXz5Y+X319+efn2D2aplqp1eu2zUy1t+GCTQbVwvORO76/U2yCuTG9knQOdZLMXV51BXYRYuTSRFqQ3oSOQjUFnIGdLxSV187CI5xFegE5ilWXKnLg+pCCweASClzPQ5fySIqwd9/FBBf5W2BaF5TmoDUG67IFOMp8ZAahLJW47RhBDSEAmSADI61JcUh81LOJ5hBegk7hvU6NSc7mlILB4BIKXM9F2fkkR1o77o3TR5NaNVSbV0jUarlTLqOaCgr2/ErsSCwoglugkcSndfX2RycTaymitjWSj0XGhM5HVpXmozdNq9Dw8Zc9Nw1pyHv5QBwv7G52JrggeaoziivKTQnhMvlAtKq3ZUKrI3loNH2+JZJap0smaJ2BpZB1fEJFJK1XU8rU+BSARdSDjXHcLfNnxWHOZx+v2FKx4Pssmti5a6SbIDEg6mp1NtdwQb2Sa6CRTKVxns+Cmg3qzYrP6YoxJ3ehciEMjTzWDcTyP9BTHD4+5rIGjZbc6WeyEhbKpdwQPdbQ4o/6kDObOXXGY2X2YGTdMuuRwV+qG4VYbgU5S54K1ElzdqdssUbkgju29EZY79ZmSp3Z62pw52jUQRrunLdBIcWuDhPGNVg2291uK1Svy/zwITtJxmstC2N29KLOP4OJ4P4qYNUkmjN290LmQbc2tVk6rivXhSbEew7ysKU6IpzpZrF8oi3BH8FDj/llR/w9l0IorNPpWMX9SdyLgUvFetmuwhnnd6FxIQ/MUc7Yez6wC0LMK4MjxEifZuyGtB7r8P8QVp0PG/EkR8hJv2APThlgNBKATRZA+aCgOBSAVKdJdSXkkEBUaHV3ExjaZRUfL17jjLgEI7KxLcFiuuwSuHnbwPG7zoHB8CXY8//rG5rixZchOYwipzjIri5FKW0icMxHHoFmXUqdpD+6NHxqwlUpjnGpr5a3xXjOZjn7dPsDh/9bsuD7sUou/91dScRoDWQycrrExTTiOm5PQO1WcEPg64peDOtoTaGnXj72/AM0ZDXIKZW5kc3RyZWFtCmVuZG9iagoxNiAwIG9iago8PC9UaXRsZShDaXZpY1Rhc2sgTG9nbykvQ3JlYXRvcihWZWN0b3JDcmFmdCkvUHJvZHVjZXIoVmVjdG9yQ3JhZnQpL01vZERhdGUoRDoyMDI2MTIwODEzMzk1N1opL0NyZWF0aW9uRGF0ZShEOjIwMjYxMjA4MTMzOTU3Wik+PgplbmRvYmoKMTcgMCBvYmoKPDwvTGVuZ3RoIDEwNjQvVHlwZS9NZXRhZGF0YS9TdWJ0eXBlL1hNTD4+CnN0cmVhbQo8P3hwYWNrZXQgYmVnaW49Iu+7vyIgaWQ9Ilc1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCI/Pjx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9InhtcC13cml0ZXIiPjxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIiAgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiAgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iICB4bWxuczp4bXBUUGc9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC90L3BnLyIgIHhtbG5zOnBkZj0iaHR0cDovL25zLmFkb2JlLmNvbS9wZGYvMS4zLyIgPjxkYzp0aXRsZT48cmRmOkFsdD48cmRmOmxpIHhtbDpsYW5nPSJ4LWRlZmF1bHQiPkNpdmljVGFzayBMb2dvPC9yZGY6bGk+PC9yZGY6QWx0PjwvZGM6dGl0bGU+PHhtcDpDcmVhdG9yVG9vbD5WZWN0b3JDcmFmdDwveG1wOkNyZWF0b3JUb29sPjxwZGY6UHJvZHVjZXI+VmVjdG9yQ3JhZnQ8L3BkZjpQcm9kdWNlcj48eG1wOk1vZGlmeURhdGU+MjAyNi0xMi0wOFQxMzozOTo1NyswMDowMDwveG1wOk1vZGlmeURhdGU+PHhtcDpDcmVhdGVEYXRlPjIwMjYtMTItMDhUMTM6Mzk6NTcrMDA6MDA8L3htcDpDcmVhdGVEYXRlPjx4bXBUUGc6TlBhZ2VzPjE8L3htcFRQZzpOUGFnZXM+PGRjOmZvcm1hdD5hcHBsaWNhdGlvbi9wZGY8L2RjOmZvcm1hdD48eG1wTU06SW5zdGFuY2VJRD4vVndXNWJ0cEY1dU1hc1BOUldHMTJRPT08L3htcE1NOkluc3RhbmNlSUQ+PHhtcE1NOkRvY3VtZW50SUQ+L1Z3VzVidHBGNXVNYXNQTlJXRzEyUT09PC94bXBNTTpEb2N1bWVudElEPjx4bXBNTTpSZW5kaXRpb25DbGFzcz5kZWZhdWx0PC94bXBNTTpSZW5kaXRpb25DbGFzcz48cGRmOlBERlZlcnNpb24+MS43PC9wZGY6UERGVmVyc2lvbj48L3JkZjpEZXNjcmlwdGlvbj48L3JkZjpSREY+PC94OnhtcG1ldGE+PD94cGFja2V0IGVuZD0iciI/PgplbmRzdHJlYW0KZW5kb2JqCjE4IDAgb2JqCjw8L1ZpZXdlclByZWZlcmVuY2VzPDwvRGlzcGxheURvY1RpdGxlIHRydWU+Pi9UeXBlL0NhdGFsb2cvUGFnZXMgMSAwIFIvTWV0YWRhdGEgMTcgMCBSPj4KZW5kb2JqCnhyZWYKMCAxOQowMDAwMDAwMDAwIDY1NTM1IGYNCjAwMDAwMDAwMTYgMDAwMDAgbg0KMDAwMDAwMDA2OCAwMDAwMCBuDQowMDAwMDAwMTYzIDAwMDAwIG4NCjAwMDAwMDAzMDcgMDAwMDAgbg0KMDAwMDAwMDQ0NCAwMDAwMCBuDQowMDAwMDAwNTYyIDAwMDAwIG4NCjAwMDAwMDA3MDkgMDAwMDAgbg0KMDAwMDAwMDgyNCAwMDAwMCBuDQowMDAwMDAwOTUyIDAwMDAwIG4NCjAwMDAwMDEwODggMDAwMDAgbg0KMDAwMDAwMTIxNyAwMDAwMCBuDQowMDAwMDAxMzAzIDAwMDAwIG4NCjAwMDAwMDEzODkgMDAwMDAgbg0KMDAwMDAwMTQ3NiAwMDAwMCBuDQowMDAwMDAxNjIzIDAwMDAwIG4NCjAwMDAwMDI1NDYgMDAwMDAgbg0KMDAwMDAwMjY5MSAwMDAwMCBuDQowMDAwMDAzODMyIDAwMDAwIG4NCnRyYWlsZXIKPDwvU2l6ZSAxOS9Sb290IDE4IDAgUi9JbmZvIDE2IDAgUi9JRFsoL1Z3VzVidHBGNXVNYXNQTlJXRzEyUT09KSgvVndXNWJ0cEY1dU1hc1BOUldHMTJRPT0pXT4+CnN0YXJ0eHJlZgozOTM3CiUlRU9G"
+    "data": "JVBERi0xLjcKJYCAgIAKCjEgMCBvYmoKPDwvVHlwZS9QYWdlcy9Db3VudCAxL0tpZHNbMTQgMCBSXT4+CmVuZG9iagoyIDAgb2JqCjw8L1Byb2NTZXRbL1BERi9UZXh0L0ltYWdlQy9JbWFnZUJdL1BhdHRlcm48PC9wMCAxMSAwIFIvcDEgMTIgMCBSL3AyIDEzIDAgUj4+Pj4KZW5kb2JqCjMgMCBvYmoKPDwvRnVuY3Rpb25UeXBlIDIvUmFuZ2VbMCAxIDAgMSAwIDFdL0MwWzAuMTQ1MDk4MDUgMC40MzUyOTQxMiAwLjcyMTU2ODY0XS9DMVswLjExMzcyNTQ5IDAuMzU2ODYyNzUgMC42MDc4NDMxNl0vRG9tYWluWzAgMV0vTiAxPj4KZW5kb2JqCjQgMCBvYmoKPDwvRnVuY3Rpb25UeXBlIDIvUmFuZ2VbMCAxIDAgMSAwIDFdL0MwWzAuMTEzNzI1NDkgMC4zNTY4NjI3NSAwLjYwNzg0MzE2XS9DMVswLjA3MDU4ODI0IDAuMjI3NDUwOTggMC40XS9Eb21haW5bMCAxXS9OIDE+PgplbmRvYmoKNSAwIG9iago8PC9GdW5jdGlvblR5cGUgMy9Eb21haW5bMCAxXS9SYW5nZVswIDEgMCAxIDAgMV0vRnVuY3Rpb25zWzMgMCBSIDQgMCBSXS9Cb3VuZHNbMC41NV0vRW5jb2RlWzAgMSAwIDFdPj4KZW5kb2JqCjYgMCBvYmoKPDwvU2hhZGluZ1R5cGUgMi9Db2xvclNwYWNlL0RldmljZVJHQi9BbnRpQWxpYXMgZmFsc2UvRnVuY3Rpb24gNSAwIFIvQ29vcmRzWzAgMC4wMDAwMDAwMDAwMDAxMTM2ODY4NCAxMDI0IDEwMjRdL0V4dGVuZFt0cnVlIHRydWVdPj4KZW5kb2JqCjcgMCBvYmoKPDwvRnVuY3Rpb25UeXBlIDIvUmFuZ2VbMCAxIDAgMSAwIDFdL0MwWzEgMSAxXS9DMVswLjk1Njg2Mjc1IDAuOTQ1MDk4MDQgMC45MTc2NDcwNl0vRG9tYWluWzAgMV0vTiAxPj4KZW5kb2JqCjggMCBvYmoKPDwvU2hhZGluZ1R5cGUgMi9Db2xvclNwYWNlL0RldmljZVJHQi9BbnRpQWxpYXMgZmFsc2UvRnVuY3Rpb24gNyAwIFIvQ29vcmRzWzUxMiAxOTIgNTEyIDgzMl0vRXh0ZW5kW3RydWUgdHJ1ZV0+PgplbmRvYmoKOSAwIG9iago8PC9GdW5jdGlvblR5cGUgMi9SYW5nZVswIDEgMCAxIDAgMV0vQzBbMC4xNTY4NjI3NSAwLjYgMC4zNzI1NDkwM10vQzFbMC4wOTAxOTYwOCAwLjM4ODIzNTMgMC4yMzUyOTQxMl0vRG9tYWluWzAgMV0vTiAxPj4KZW5kb2JqCjEwIDAgb2JqCjw8L1NoYWRpbmdUeXBlIDIvQ29sb3JTcGFjZS9EZXZpY2VSR0IvQW50aUFsaWFzIGZhbHNlL0Z1bmN0aW9uIDkgMCBSL0Nvb3Jkc1s0MjggNDMwIDczMiA3MzRdL0V4dGVuZFt0cnVlIHRydWVdPj4KZW5kb2JqCjExIDAgb2JqCjw8L1R5cGUvUGF0dGVybi9QYXR0ZXJuVHlwZSAyL1NoYWRpbmcgNiAwIFIvTWF0cml4WzEgMCAwIC0xIDAgMTAyNF0+PgplbmRvYmoKMTIgMCBvYmoKPDwvVHlwZS9QYXR0ZXJuL1BhdHRlcm5UeXBlIDIvU2hhZGluZyA4IDAgUi9NYXRyaXhbMSAwIDAgLTEgMCAxMDI0XT4+CmVuZG9iagoxMyAwIG9iago8PC9UeXBlL1BhdHRlcm4vUGF0dGVyblR5cGUgMi9TaGFkaW5nIDEwIDAgUi9NYXRyaXhbMSAwIDAgLTEgMCAxMDI0XT4+CmVuZG9iagoxNCAwIG9iago8PC9UeXBlL1BhZ2UvUmVzb3VyY2VzIDIgMCBSL01lZGlhQm94WzAgMCAxMDI0IDEwMjRdL0JsZWVkQm94WzAgMCAxMDI0IDEwMjRdL1RyaW1Cb3hbMCAwIDEwMjQgMTAyNF0vUGFyZW50IDEgMCBSL0NvbnRlbnRzIDE1IDAgUj4+CmVuZG9iagoxNSAwIG9iago8PC9MZW5ndGggNzg1L0ZpbHRlci9GbGF0ZURlY29kZT4+CnN0cmVhbQp4nK1WW44cNwz831PwApEpviTdIjlC0HDsjx4jXvv+CIqSusewsZsPY4BRVY+KZIlqab5SJSamPzBUFqPj8eHPv79///j6hY5vH/5l+nZ8ySmP+TvTOUF+nVsGwHS+fH755+Wvl6+/CEtc2G1wHUFcagtrDKRVm7jT6ydSNZLa6UGNJdFJLWoJi5a0VyaJKOoqlkwl6EjUFFUkGjoll7abZEiMR6YBOkma7VgmJBK3NokaHYmQ5kx0p7/FKG3XfryxBD+sbM2VVWGqQ9KyJYLlVQNor0JifFkWUua0LNRy4RP1y/ICXWHZcjwyDdBJElcsxRo/aZOg0ERIcya6099ilLZrf8syWp0NtoFee/SQ5sQluHXTGtl3HlhNepCNiU5yHsUGFrUZee0kXYpzxCRD6bjQmUhZp+KSapWMiPHILEAnyegzFKgMvqUgM/ZGmM138kuKsnbd7yxAdx6djbi41drCieE6VobHRJ1Lt9GUYoyFpFVqKLFVOtCaUp2lzeeo9tIky7qBlH3NvDVaPWNhPJ5ygCP/rdl1veMq26cNtvJddjS4SUWLbXZVSSPoQd5ropO891LbaEl9GGmrpQvrIgNdXeicqMdU3NIhMyK23sySr40Mn6FAs6tbmiRjbzS7eiW/pdgUa3yvq9jJhq3cm6HDQLkksja1kAnsW7NEJ1nnAlVS60GmtaRgkk7HhTA7yMyW4pI6z4iOYyCzeL6pw1coR//4libJ2BtN+1fyW4qjbtX9O+z3tF9RfdqX7QHOkG9s+0nS/kKYHeS87W+pV86IGKd9oCf7oHB3SdNqxt5o2R8/2e/Lfn/X/ojL/5hHGdA66F4/kaGwjnMdyHDEDlUl63UjNvLOOR4UrRflaEmb9ycJGEIdiaLznHgpWnAGwng8JQBH8kuxa/rfV5TkFWUy8z8S2eiFXRrZiAV05sd4UISWYW09b4oTeClAlhEVivA18Zbg8EorefFeGUCR+5bsmt7sUs0PmoETY+B+cRcKx/0S0cnz/gzFjss7x1Eg9gd+8cC+2tr11+Y/oXfWbwplbmRzdHJlYW0KZW5kb2JqCjE2IDAgb2JqCjw8L1RpdGxlKENpdmljVGFzayBJY29uIExpZ2h0KS9DcmVhdG9yKFZlY3RvckNyYWZ0KS9Qcm9kdWNlcihWZWN0b3JDcmFmdCkvTW9kRGF0ZShEOjIwMjYxMjA4MTM0NzM3WikvQ3JlYXRpb25EYXRlKEQ6MjAyNjEyMDgxMzQ3MzdaKT4+CmVuZG9iagoxNyAwIG9iago8PC9MZW5ndGggMTA3MC9UeXBlL01ldGFkYXRhL1N1YnR5cGUvWE1MPj4Kc3RyZWFtCjw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+PHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0ieG1wLXdyaXRlciI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iICB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iICB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgIHhtbG5zOnhtcFRQZz0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3QvcGcvIiAgeG1sbnM6cGRmPSJodHRwOi8vbnMuYWRvYmUuY29tL3BkZi8xLjMvIiA+PGRjOnRpdGxlPjxyZGY6QWx0PjxyZGY6bGkgeG1sOmxhbmc9IngtZGVmYXVsdCI+Q2l2aWNUYXNrIEljb24gTGlnaHQ8L3JkZjpsaT48L3JkZjpBbHQ+PC9kYzp0aXRsZT48eG1wOkNyZWF0b3JUb29sPlZlY3RvckNyYWZ0PC94bXA6Q3JlYXRvclRvb2w+PHBkZjpQcm9kdWNlcj5WZWN0b3JDcmFmdDwvcGRmOlByb2R1Y2VyPjx4bXA6TW9kaWZ5RGF0ZT4yMDI2LTEyLTA4VDEzOjQ3OjM3KzAwOjAwPC94bXA6TW9kaWZ5RGF0ZT48eG1wOkNyZWF0ZURhdGU+MjAyNi0xMi0wOFQxMzo0NzozNyswMDowMDwveG1wOkNyZWF0ZURhdGU+PHhtcFRQZzpOUGFnZXM+MTwveG1wVFBnOk5QYWdlcz48ZGM6Zm9ybWF0PmFwcGxpY2F0aW9uL3BkZjwvZGM6Zm9ybWF0Pjx4bXBNTTpJbnN0YW5jZUlEPk9Wa1JrWm9mTDlLUG1WY2Fad09JelE9PTwveG1wTU06SW5zdGFuY2VJRD48eG1wTU06RG9jdW1lbnRJRD5PVmtSa1pvZkw5S1BtVmNhWndPSXpRPT08L3htcE1NOkRvY3VtZW50SUQ+PHhtcE1NOlJlbmRpdGlvbkNsYXNzPmRlZmF1bHQ8L3htcE1NOlJlbmRpdGlvbkNsYXNzPjxwZGY6UERGVmVyc2lvbj4xLjc8L3BkZjpQREZWZXJzaW9uPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT48P3hwYWNrZXQgZW5kPSJyIj8+CmVuZHN0cmVhbQplbmRvYmoKMTggMCBvYmoKPDwvVmlld2VyUHJlZmVyZW5jZXM8PC9EaXNwbGF5RG9jVGl0bGUgdHJ1ZT4+L1R5cGUvQ2F0YWxvZy9QYWdlcyAxIDAgUi9NZXRhZGF0YSAxNyAwIFI+PgplbmRvYmoKeHJlZgowIDE5CjAwMDAwMDAwMDAgNjU1MzUgZg0KMDAwMDAwMDAxNiAwMDAwMCBuDQowMDAwMDAwMDY4IDAwMDAwIG4NCjAwMDAwMDAxNjMgMDAwMDAgbg0KMDAwMDAwMDMwNyAwMDAwMCBuDQowMDAwMDAwNDQ0IDAwMDAwIG4NCjAwMDAwMDA1NjIgMDAwMDAgbg0KMDAwMDAwMDcwOSAwMDAwMCBuDQowMDAwMDAwODI2IDAwMDAwIG4NCjAwMDAwMDA5NTQgMDAwMDAgbg0KMDAwMDAwMTA5MCAwMDAwMCBuDQowMDAwMDAxMjE5IDAwMDAwIG4NCjAwMDAwMDEzMDUgMDAwMDAgbg0KMDAwMDAwMTM5MSAwMDAwMCBuDQowMDAwMDAxNDc4IDAwMDAwIG4NCjAwMDAwMDE2MjUgMDAwMDAgbg0KMDAwMDAwMjQ3OSAwMDAwMCBuDQowMDAwMDAyNjMwIDAwMDAwIG4NCjAwMDAwMDM3NzcgMDAwMDAgbg0KdHJhaWxlcgo8PC9TaXplIDE5L1Jvb3QgMTggMCBSL0luZm8gMTYgMCBSL0lEWyhPVmtSa1pvZkw5S1BtVmNhWndPSXpRPT0pKE9Wa1JrWm9mTDlLUG1WY2Fad09JelE9PSldPj4Kc3RhcnR4cmVmCjM4ODIKJSVFT0Y="
   },
   "document": {
     "version": 3,
-    "title": "CivicTask Logo",
+    "title": "CivicTask Icon Light",
     "units": "Pixels",
     "rulers": "artboard",
     "color_mode": "Rgb",
@@ -54,9 +54,9 @@
                             "offset": 0.0,
                             "color": {
                               "model": "rgb",
-                              "r": 0.13725491,
-                              "g": 0.41960785,
-                              "b": 0.70980394
+                              "r": 0.14509805,
+                              "g": 0.43529412,
+                              "b": 0.72156864
                             },
                             "opacity": 1.0,
                             "midpoint": 0.5
@@ -163,9 +163,9 @@
                       "type": "solid",
                       "color": {
                         "model": "rgb",
-                        "r": 0.050980393,
-                        "g": 0.16862746,
-                        "b": 0.29803923
+                        "r": 0.05490196,
+                        "g": 0.1764706,
+                        "b": 0.3137255
                       }
                     }
                   },
@@ -186,82 +186,82 @@
                       "anchors": [
                         {
                           "p": [
-                            316.0,
-                            202.0
+                            334.0,
+                            218.0
                           ],
                           "in": [
-                            254.14410801895113,
-                            202.0
+                            274.3532470182743,
+                            218.0
                           ]
                         },
                         {
                           "p": [
-                            732.0,
-                            202.0
+                            702.0,
+                            218.0
                           ],
                           "out": [
-                            793.8558919810489,
-                            202.0
+                            761.6467529817257,
+                            218.0
                           ]
                         },
                         {
                           "p": [
-                            844.0,
-                            314.0
+                            810.0,
+                            326.0
                           ],
                           "in": [
-                            844.0,
-                            252.14410801895113
+                            810.0,
+                            266.3532470182743
                           ]
                         },
                         {
                           "p": [
-                            844.0,
-                            766.0
+                            810.0,
+                            734.0
                           ],
                           "out": [
-                            844.0,
-                            827.8558919810489
+                            810.0,
+                            793.6467529817257
                           ]
                         },
                         {
                           "p": [
-                            732.0,
-                            878.0
+                            702.0,
+                            842.0
                           ],
                           "in": [
-                            793.8558919810489,
-                            878.0
+                            761.6467529817257,
+                            842.0
                           ]
                         },
                         {
                           "p": [
-                            316.0,
-                            878.0
+                            334.0,
+                            842.0
                           ],
                           "out": [
-                            254.14410801895113,
-                            878.0
+                            274.3532470182743,
+                            842.0
                           ]
                         },
                         {
                           "p": [
-                            204.0,
-                            766.0
+                            226.0,
+                            734.0
                           ],
                           "in": [
-                            204.0,
-                            827.8558919810489
+                            226.0,
+                            793.6467529817257
                           ]
                         },
                         {
                           "p": [
-                            204.0,
-                            314.0
+                            226.0,
+                            326.0
                           ],
                           "out": [
-                            204.0,
-                            252.14410801895113
+                            226.0,
+                            266.3532470182743
                           ]
                         }
                       ],
@@ -271,21 +271,21 @@
                 },
                 "live": {
                   "shape": "rectangle",
-                  "w": 640.0,
-                  "h": 676.0,
+                  "w": 584.0,
+                  "h": 624.0,
                   "radii": [
-                    112.0,
-                    112.0,
-                    112.0,
-                    112.0
+                    108.0,
+                    108.0,
+                    108.0,
+                    108.0
                   ],
                   "xf": [
                     1.0,
                     0.0,
                     0.0,
                     1.0,
-                    204.0,
-                    202.0
+                    226.0,
+                    218.0
                   ]
                 }
               }
@@ -316,9 +316,9 @@
                             "offset": 1.0,
                             "color": {
                               "model": "rgb",
-                              "r": 0.9607843,
-                              "g": 0.9490196,
-                              "b": 0.92156863
+                              "r": 0.95686275,
+                              "g": 0.94509804,
+                              "b": 0.91764706
                             },
                             "opacity": 1.0,
                             "midpoint": 0.5
@@ -345,82 +345,82 @@
                       "anchors": [
                         {
                           "p": [
-                            296.0,
-                            164.0
+                            320.0,
+                            192.0
                           ],
                           "in": [
-                            234.14410801895113,
-                            164.0
+                            260.3532470182743,
+                            192.0
                           ]
                         },
                         {
                           "p": [
-                            728.0,
-                            164.0
+                            704.0,
+                            192.0
                           ],
                           "out": [
-                            789.8558919810489,
-                            164.0
+                            763.6467529817257,
+                            192.0
                           ]
                         },
                         {
                           "p": [
-                            840.0,
-                            276.0
+                            812.0,
+                            300.0
                           ],
                           "in": [
-                            840.0,
-                            214.14410801895113
+                            812.0,
+                            240.3532470182743
                           ]
                         },
                         {
                           "p": [
-                            840.0,
-                            748.0
+                            812.0,
+                            724.0
                           ],
                           "out": [
-                            840.0,
-                            809.8558919810489
+                            812.0,
+                            783.6467529817257
                           ]
                         },
                         {
                           "p": [
-                            728.0,
-                            860.0
+                            704.0,
+                            832.0
                           ],
                           "in": [
-                            789.8558919810489,
-                            860.0
+                            763.6467529817257,
+                            832.0
                           ]
                         },
                         {
                           "p": [
-                            296.0,
-                            860.0
+                            320.0,
+                            832.0
                           ],
                           "out": [
-                            234.14410801895113,
-                            860.0
+                            260.3532470182743,
+                            832.0
                           ]
                         },
                         {
                           "p": [
-                            184.0,
-                            748.0
+                            212.0,
+                            724.0
                           ],
                           "in": [
-                            184.0,
-                            809.8558919810489
+                            212.0,
+                            783.6467529817257
                           ]
                         },
                         {
                           "p": [
-                            184.0,
-                            276.0
+                            212.0,
+                            300.0
                           ],
                           "out": [
-                            184.0,
-                            214.14410801895113
+                            212.0,
+                            240.3532470182743
                           ]
                         }
                       ],
@@ -430,21 +430,21 @@
                 },
                 "live": {
                   "shape": "rectangle",
-                  "w": 656.0,
-                  "h": 696.0,
+                  "w": 600.0,
+                  "h": 640.0,
                   "radii": [
-                    112.0,
-                    112.0,
-                    112.0,
-                    112.0
+                    108.0,
+                    108.0,
+                    108.0,
+                    108.0
                   ],
                   "xf": [
                     1.0,
                     0.0,
                     0.0,
                     1.0,
-                    184.0,
-                    164.0
+                    212.0,
+                    192.0
                   ]
                 }
               }
@@ -482,82 +482,82 @@
                       "anchors": [
                         {
                           "p": [
-                            285.0,
-                            244.0
+                            309.0,
+                            274.0
                           ],
                           "in": [
-                            275.6111592528765,
-                            244.0
+                            298.50658975321494,
+                            274.0
                           ]
                         },
                         {
                           "p": [
-                            475.0,
-                            244.0
+                            499.0,
+                            274.0
                           ],
                           "out": [
-                            484.3888407471235,
-                            244.0
+                            509.49341024678506,
+                            274.0
                           ]
                         },
                         {
                           "p": [
-                            492.0,
-                            261.0
+                            518.0,
+                            293.0
                           ],
                           "in": [
-                            492.0,
-                            251.61115925287652
+                            518.0,
+                            282.50658975321494
                           ]
                         },
                         {
                           "p": [
-                            492.0,
-                            261.0
+                            518.0,
+                            293.0
                           ],
                           "out": [
-                            492.0,
-                            270.3888407471235
+                            518.0,
+                            303.49341024678506
                           ]
                         },
                         {
                           "p": [
-                            475.0,
-                            278.0
+                            499.0,
+                            312.0
                           ],
                           "in": [
-                            484.3888407471235,
-                            278.0
+                            509.49341024678506,
+                            312.0
                           ]
                         },
                         {
                           "p": [
-                            285.0,
-                            278.0
+                            309.0,
+                            312.0
                           ],
                           "out": [
-                            275.6111592528765,
-                            278.0
+                            298.50658975321494,
+                            312.0
                           ]
                         },
                         {
                           "p": [
-                            268.0,
-                            261.0
+                            290.0,
+                            293.0
                           ],
                           "in": [
-                            268.0,
-                            270.3888407471235
+                            290.0,
+                            303.49341024678506
                           ]
                         },
                         {
                           "p": [
-                            268.0,
-                            261.0
+                            290.0,
+                            293.0
                           ],
                           "out": [
-                            268.0,
-                            251.61115925287652
+                            290.0,
+                            282.50658975321494
                           ]
                         }
                       ],
@@ -567,21 +567,21 @@
                 },
                 "live": {
                   "shape": "rectangle",
-                  "w": 224.0,
-                  "h": 34.0,
+                  "w": 228.0,
+                  "h": 38.0,
                   "radii": [
-                    17.0,
-                    17.0,
-                    17.0,
-                    17.0
+                    19.0,
+                    19.0,
+                    19.0,
+                    19.0
                   ],
                   "xf": [
                     1.0,
                     0.0,
                     0.0,
                     1.0,
-                    268.0,
-                    244.0
+                    290.0,
+                    274.0
                   ]
                 }
               }
@@ -619,61 +619,61 @@
                       "anchors": [
                         {
                           "p": [
-                            710.0,
-                            261.0
+                            690.0,
+                            293.0
                           ],
                           "in": [
-                            710.0,
-                            272.04569499661585
+                            690.0,
+                            305.1502644962775
                           ],
                           "out": [
-                            710.0,
-                            249.95430500338412
+                            690.0,
+                            280.8497355037225
                           ],
                           "kind": "Smooth"
                         },
                         {
                           "p": [
-                            730.0,
-                            241.0
+                            712.0,
+                            271.0
                           ],
                           "in": [
-                            718.9543050033841,
-                            241.0
+                            699.8497355037225,
+                            271.0
                           ],
                           "out": [
-                            741.0456949966159,
-                            241.0
+                            724.1502644962775,
+                            271.0
                           ],
                           "kind": "Smooth"
                         },
                         {
                           "p": [
-                            750.0,
-                            261.0
+                            734.0,
+                            293.0
                           ],
                           "in": [
-                            750.0,
-                            249.95430500338412
+                            734.0,
+                            280.8497355037225
                           ],
                           "out": [
-                            750.0,
-                            272.04569499661585
+                            734.0,
+                            305.1502644962775
                           ],
                           "kind": "Smooth"
                         },
                         {
                           "p": [
-                            730.0,
-                            281.0
+                            712.0,
+                            315.0
                           ],
                           "in": [
-                            741.0456949966159,
-                            281.0
+                            724.1502644962775,
+                            315.0
                           ],
                           "out": [
-                            718.9543050033841,
-                            281.0
+                            699.8497355037225,
+                            315.0
                           ],
                           "kind": "Smooth"
                         }
@@ -684,8 +684,8 @@
                 },
                 "live": {
                   "shape": "ellipse",
-                  "w": 40.0,
-                  "h": 40.0,
+                  "w": 44.0,
+                  "h": 44.0,
                   "pie": [
                     0.0,
                     360.0
@@ -695,14 +695,151 @@
                     0.0,
                     0.0,
                     1.0,
-                    710.0,
-                    241.0
+                    690.0,
+                    271.0
                   ]
                 }
               }
             },
             {
               "id": 7,
+              "appearance": {
+                "items": [
+                  {
+                    "kind": "fill",
+                    "paint": {
+                      "type": "solid",
+                      "color": {
+                        "model": "rgb",
+                        "r": 0.78431374,
+                        "g": 0.7647059,
+                        "b": 0.72156864
+                      }
+                    }
+                  },
+                  {
+                    "kind": "stroke",
+                    "paint": {
+                      "type": "none"
+                    },
+                    "width": 0.0
+                  }
+                ]
+              },
+              "kind": {
+                "type": "path",
+                "path": {
+                  "subpaths": [
+                    {
+                      "anchors": [
+                        {
+                          "p": [
+                            303.0,
+                            366.0
+                          ],
+                          "in": [
+                            295.8202982521997,
+                            366.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            581.0,
+                            366.0
+                          ],
+                          "out": [
+                            588.1797017478003,
+                            366.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            594.0,
+                            379.0
+                          ],
+                          "in": [
+                            594.0,
+                            371.8202982521997
+                          ]
+                        },
+                        {
+                          "p": [
+                            594.0,
+                            379.0
+                          ],
+                          "out": [
+                            594.0,
+                            386.1797017478003
+                          ]
+                        },
+                        {
+                          "p": [
+                            581.0,
+                            392.0
+                          ],
+                          "in": [
+                            588.1797017478003,
+                            392.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            303.0,
+                            392.0
+                          ],
+                          "out": [
+                            295.8202982521997,
+                            392.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            290.0,
+                            379.0
+                          ],
+                          "in": [
+                            290.0,
+                            386.1797017478003
+                          ]
+                        },
+                        {
+                          "p": [
+                            290.0,
+                            379.0
+                          ],
+                          "out": [
+                            290.0,
+                            371.8202982521997
+                          ]
+                        }
+                      ],
+                      "closed": true
+                    }
+                  ]
+                },
+                "live": {
+                  "shape": "rectangle",
+                  "w": 304.0,
+                  "h": 26.0,
+                  "radii": [
+                    13.0,
+                    13.0,
+                    13.0,
+                    13.0
+                  ],
+                  "xf": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    290.0,
+                    366.0
+                  ]
+                }
+              }
+            },
+            {
+              "id": 8,
               "appearance": {
                 "items": [
                   {
@@ -734,82 +871,82 @@
                       "anchors": [
                         {
                           "p": [
-                            272.0,
-                            316.0
+                            302.0,
+                            426.0
                           ],
                           "in": [
-                            269.79086100067684,
-                            316.0
+                            295.37258300203047,
+                            426.0
                           ]
                         },
                         {
                           "p": [
-                            752.0,
-                            316.0
+                            474.0,
+                            426.0
                           ],
                           "out": [
-                            754.2091389993232,
-                            316.0
+                            480.62741699796953,
+                            426.0
                           ]
                         },
                         {
                           "p": [
-                            756.0,
-                            320.0
+                            486.0,
+                            438.0
                           ],
                           "in": [
-                            756.0,
-                            317.79086100067684
+                            486.0,
+                            431.37258300203047
                           ]
                         },
                         {
                           "p": [
-                            756.0,
-                            320.0
+                            486.0,
+                            438.0
                           ],
                           "out": [
-                            756.0,
-                            322.20913899932316
+                            486.0,
+                            444.62741699796953
                           ]
                         },
                         {
                           "p": [
-                            752.0,
-                            324.0
+                            474.0,
+                            450.0
                           ],
                           "in": [
-                            754.2091389993232,
-                            324.0
+                            480.62741699796953,
+                            450.0
                           ]
                         },
                         {
                           "p": [
-                            272.0,
-                            324.0
+                            302.0,
+                            450.0
                           ],
                           "out": [
-                            269.79086100067684,
-                            324.0
+                            295.37258300203047,
+                            450.0
                           ]
                         },
                         {
                           "p": [
-                            268.0,
-                            320.0
+                            290.0,
+                            438.0
                           ],
                           "in": [
-                            268.0,
-                            322.20913899932316
+                            290.0,
+                            444.62741699796953
                           ]
                         },
                         {
                           "p": [
-                            268.0,
-                            320.0
+                            290.0,
+                            438.0
                           ],
                           "out": [
-                            268.0,
-                            317.79086100067684
+                            290.0,
+                            431.37258300203047
                           ]
                         }
                       ],
@@ -819,144 +956,7 @@
                 },
                 "live": {
                   "shape": "rectangle",
-                  "w": 488.0,
-                  "h": 8.0,
-                  "radii": [
-                    4.0,
-                    4.0,
-                    4.0,
-                    4.0
-                  ],
-                  "xf": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0,
-                    268.0,
-                    316.0
-                  ]
-                }
-              }
-            },
-            {
-              "id": 8,
-              "appearance": {
-                "items": [
-                  {
-                    "kind": "fill",
-                    "paint": {
-                      "type": "solid",
-                      "color": {
-                        "model": "rgb",
-                        "r": 0.7882353,
-                        "g": 0.76862746,
-                        "b": 0.72156864
-                      }
-                    }
-                  },
-                  {
-                    "kind": "stroke",
-                    "paint": {
-                      "type": "none"
-                    },
-                    "width": 0.0
-                  }
-                ]
-              },
-              "kind": {
-                "type": "path",
-                "path": {
-                  "subpaths": [
-                    {
-                      "anchors": [
-                        {
-                          "p": [
-                            280.0,
-                            374.0
-                          ],
-                          "in": [
-                            273.37258300203047,
-                            374.0
-                          ]
-                        },
-                        {
-                          "p": [
-                            576.0,
-                            374.0
-                          ],
-                          "out": [
-                            582.6274169979695,
-                            374.0
-                          ]
-                        },
-                        {
-                          "p": [
-                            588.0,
-                            386.0
-                          ],
-                          "in": [
-                            588.0,
-                            379.37258300203047
-                          ]
-                        },
-                        {
-                          "p": [
-                            588.0,
-                            386.0
-                          ],
-                          "out": [
-                            588.0,
-                            392.62741699796953
-                          ]
-                        },
-                        {
-                          "p": [
-                            576.0,
-                            398.0
-                          ],
-                          "in": [
-                            582.6274169979695,
-                            398.0
-                          ]
-                        },
-                        {
-                          "p": [
-                            280.0,
-                            398.0
-                          ],
-                          "out": [
-                            273.37258300203047,
-                            398.0
-                          ]
-                        },
-                        {
-                          "p": [
-                            268.0,
-                            386.0
-                          ],
-                          "in": [
-                            268.0,
-                            392.62741699796953
-                          ]
-                        },
-                        {
-                          "p": [
-                            268.0,
-                            386.0
-                          ],
-                          "out": [
-                            268.0,
-                            379.37258300203047
-                          ]
-                        }
-                      ],
-                      "closed": true
-                    }
-                  ]
-                },
-                "live": {
-                  "shape": "rectangle",
-                  "w": 320.0,
+                  "w": 196.0,
                   "h": 24.0,
                   "radii": [
                     12.0,
@@ -969,8 +969,8 @@
                     0.0,
                     0.0,
                     1.0,
-                    268.0,
-                    374.0
+                    290.0,
+                    426.0
                   ]
                 }
               }
@@ -1008,82 +1008,82 @@
                       "anchors": [
                         {
                           "p": [
-                            278.0,
-                            432.0
+                            302.0,
+                            486.0
                           ],
                           "in": [
-                            272.47715250169205,
-                            432.0
+                            295.37258300203047,
+                            486.0
                           ]
                         },
                         {
                           "p": [
-                            478.0,
-                            432.0
+                            414.0,
+                            486.0
                           ],
                           "out": [
-                            483.5228474983079,
-                            432.0
+                            420.62741699796953,
+                            486.0
                           ]
                         },
                         {
                           "p": [
-                            488.0,
-                            442.0
+                            426.0,
+                            498.0
                           ],
                           "in": [
-                            488.0,
-                            436.47715250169205
+                            426.0,
+                            491.37258300203047
                           ]
                         },
                         {
                           "p": [
-                            488.0,
-                            442.0
+                            426.0,
+                            498.0
                           ],
                           "out": [
-                            488.0,
-                            447.52284749830795
+                            426.0,
+                            504.62741699796953
                           ]
                         },
                         {
                           "p": [
-                            478.0,
-                            452.0
+                            414.0,
+                            510.0
                           ],
                           "in": [
-                            483.5228474983079,
-                            452.0
+                            420.62741699796953,
+                            510.0
                           ]
                         },
                         {
                           "p": [
-                            278.0,
-                            452.0
+                            302.0,
+                            510.0
                           ],
                           "out": [
-                            272.47715250169205,
-                            452.0
+                            295.37258300203047,
+                            510.0
                           ]
                         },
                         {
                           "p": [
-                            268.0,
-                            442.0
+                            290.0,
+                            498.0
                           ],
                           "in": [
-                            268.0,
-                            447.52284749830795
+                            290.0,
+                            504.62741699796953
                           ]
                         },
                         {
                           "p": [
-                            268.0,
-                            442.0
+                            290.0,
+                            498.0
                           ],
                           "out": [
-                            268.0,
-                            436.47715250169205
+                            290.0,
+                            491.37258300203047
                           ]
                         }
                       ],
@@ -1093,21 +1093,21 @@
                 },
                 "live": {
                   "shape": "rectangle",
-                  "w": 220.0,
-                  "h": 20.0,
+                  "w": 136.0,
+                  "h": 24.0,
                   "radii": [
-                    10.0,
-                    10.0,
-                    10.0,
-                    10.0
+                    12.0,
+                    12.0,
+                    12.0,
+                    12.0
                   ],
                   "xf": [
                     1.0,
                     0.0,
                     0.0,
                     1.0,
-                    268.0,
-                    432.0
+                    290.0,
+                    486.0
                   ]
                 }
               }
@@ -1122,9 +1122,9 @@
                       "type": "solid",
                       "color": {
                         "model": "rgb",
-                        "r": 0.8862745,
-                        "g": 0.8745098,
-                        "b": 0.84313726
+                        "r": 0.96862745,
+                        "g": 0.9607843,
+                        "b": 0.9372549
                       }
                     }
                   },
@@ -1145,198 +1145,61 @@
                       "anchors": [
                         {
                           "p": [
-                            278.0,
-                            500.0
+                            402.0,
+                            582.0
                           ],
                           "in": [
-                            272.47715250169205,
-                            500.0
-                          ]
-                        },
-                        {
-                          "p": [
-                            398.0,
-                            500.0
+                            402.0,
+                            680.3066854698812
                           ],
                           "out": [
-                            403.5228474983079,
-                            500.0
-                          ]
-                        },
-                        {
-                          "p": [
-                            408.0,
-                            510.0
-                          ],
-                          "in": [
-                            408.0,
-                            504.47715250169205
-                          ]
-                        },
-                        {
-                          "p": [
-                            408.0,
-                            510.0
-                          ],
-                          "out": [
-                            408.0,
-                            515.5228474983079
-                          ]
-                        },
-                        {
-                          "p": [
-                            398.0,
-                            520.0
-                          ],
-                          "in": [
-                            403.5228474983079,
-                            520.0
-                          ]
-                        },
-                        {
-                          "p": [
-                            278.0,
-                            520.0
-                          ],
-                          "out": [
-                            272.47715250169205,
-                            520.0
-                          ]
-                        },
-                        {
-                          "p": [
-                            268.0,
-                            510.0
-                          ],
-                          "in": [
-                            268.0,
-                            515.5228474983079
-                          ]
-                        },
-                        {
-                          "p": [
-                            268.0,
-                            510.0
-                          ],
-                          "out": [
-                            268.0,
-                            504.47715250169205
-                          ]
-                        }
-                      ],
-                      "closed": true
-                    }
-                  ]
-                },
-                "live": {
-                  "shape": "rectangle",
-                  "w": 140.0,
-                  "h": 20.0,
-                  "radii": [
-                    10.0,
-                    10.0,
-                    10.0,
-                    10.0
-                  ],
-                  "xf": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0,
-                    268.0,
-                    500.0
-                  ]
-                }
-              }
-            },
-            {
-              "id": 11,
-              "appearance": {
-                "items": [
-                  {
-                    "kind": "fill",
-                    "paint": {
-                      "type": "solid",
-                      "color": {
-                        "model": "rgb",
-                        "r": 0.98039216,
-                        "g": 0.9764706,
-                        "b": 0.9647059
-                      }
-                    }
-                  },
-                  {
-                    "kind": "stroke",
-                    "paint": {
-                      "type": "none"
-                    },
-                    "width": 0.0
-                  }
-                ]
-              },
-              "kind": {
-                "type": "path",
-                "path": {
-                  "subpaths": [
-                    {
-                      "anchors": [
-                        {
-                          "p": [
-                            436.0,
-                            656.0
-                          ],
-                          "in": [
-                            436.0,
-                            767.5615194658203
-                          ],
-                          "out": [
-                            436.0,
-                            544.4384805341797
+                            402.0,
+                            483.69331453011876
                           ],
                           "kind": "Smooth"
                         },
                         {
                           "p": [
-                            638.0,
-                            454.0
+                            580.0,
+                            404.0
                           ],
                           "in": [
-                            526.4384805341797,
-                            454.0
+                            481.69331453011876,
+                            404.0
                           ],
                           "out": [
-                            749.5615194658203,
-                            454.0
+                            678.3066854698812,
+                            404.0
                           ],
                           "kind": "Smooth"
                         },
                         {
                           "p": [
-                            840.0,
-                            656.0
+                            758.0,
+                            582.0
                           ],
                           "in": [
-                            840.0,
-                            544.4384805341797
+                            758.0,
+                            483.69331453011876
                           ],
                           "out": [
-                            840.0,
-                            767.5615194658203
+                            758.0,
+                            680.3066854698812
                           ],
                           "kind": "Smooth"
                         },
                         {
                           "p": [
-                            638.0,
-                            858.0
+                            580.0,
+                            760.0
                           ],
                           "in": [
-                            749.5615194658203,
-                            858.0
+                            678.3066854698812,
+                            760.0
                           ],
                           "out": [
-                            526.4384805341797,
-                            858.0
+                            481.69331453011876,
+                            760.0
                           ],
                           "kind": "Smooth"
                         }
@@ -1347,8 +1210,8 @@
                 },
                 "live": {
                   "shape": "ellipse",
-                  "w": 404.0,
-                  "h": 404.0,
+                  "w": 356.0,
+                  "h": 356.0,
                   "pie": [
                     0.0,
                     360.0
@@ -1358,14 +1221,14 @@
                     0.0,
                     0.0,
                     1.0,
-                    436.0,
-                    454.0
+                    402.0,
+                    404.0
                   ]
                 }
               }
             },
             {
-              "id": 12,
+              "id": 11,
               "appearance": {
                 "items": [
                   {
@@ -1419,61 +1282,61 @@
                       "anchors": [
                         {
                           "p": [
-                            464.0,
-                            656.0
+                            428.0,
+                            582.0
                           ],
                           "in": [
-                            464.0,
-                            752.0975464705581
+                            428.0,
+                            665.9472819742806
                           ],
                           "out": [
-                            464.0,
-                            559.9024535294419
+                            428.0,
+                            498.0527180257194
                           ],
                           "kind": "Smooth"
                         },
                         {
                           "p": [
-                            638.0,
-                            482.0
+                            580.0,
+                            430.0
                           ],
                           "in": [
-                            541.9024535294419,
-                            482.0
+                            496.0527180257194,
+                            430.0
                           ],
                           "out": [
-                            734.0975464705581,
-                            482.0
+                            663.9472819742806,
+                            430.0
                           ],
                           "kind": "Smooth"
                         },
                         {
                           "p": [
-                            812.0,
-                            656.0
+                            732.0,
+                            582.0
                           ],
                           "in": [
-                            812.0,
-                            559.9024535294419
+                            732.0,
+                            498.0527180257194
                           ],
                           "out": [
-                            812.0,
-                            752.0975464705581
+                            732.0,
+                            665.9472819742806
                           ],
                           "kind": "Smooth"
                         },
                         {
                           "p": [
-                            638.0,
-                            830.0
+                            580.0,
+                            734.0
                           ],
                           "in": [
-                            734.0975464705581,
-                            830.0
+                            663.9472819742806,
+                            734.0
                           ],
                           "out": [
-                            541.9024535294419,
-                            830.0
+                            496.0527180257194,
+                            734.0
                           ],
                           "kind": "Smooth"
                         }
@@ -1484,8 +1347,8 @@
                 },
                 "live": {
                   "shape": "ellipse",
-                  "w": 348.0,
-                  "h": 348.0,
+                  "w": 304.0,
+                  "h": 304.0,
                   "pie": [
                     0.0,
                     360.0
@@ -1495,14 +1358,14 @@
                     0.0,
                     0.0,
                     1.0,
-                    464.0,
-                    482.0
+                    428.0,
+                    430.0
                   ]
                 }
               }
             },
             {
-              "id": 13,
+              "id": 12,
               "appearance": {
                 "items": [
                   {
@@ -1534,38 +1397,38 @@
                       "anchors": [
                         {
                           "p": [
-                            548.0,
-                            666.0
+                            492.0,
+                            594.0
                           ]
                         },
                         {
                           "p": [
-                            614.0,
-                            732.0
+                            552.0,
+                            654.0
                           ]
                         },
                         {
                           "p": [
-                            742.0,
+                            668.0,
+                            524.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            636.0,
+                            494.0
+                          ]
+                        },
+                        {
+                          "p": [
+                            552.0,
                             588.0
                           ]
                         },
                         {
                           "p": [
-                            706.0,
-                            556.0
-                          ]
-                        },
-                        {
-                          "p": [
-                            614.0,
-                            660.0
-                          ]
-                        },
-                        {
-                          "p": [
-                            584.0,
-                            630.0
+                            524.0,
+                            560.0
                           ]
                         }
                       ],
@@ -2511,7 +2374,59 @@
     },
     "raster_effects_ppi": 72.0,
     "images": {},
-    "next_id": 14,
+    "next_id": 13,
+    "setup": {
+      "bleed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "outlineImages": false,
+      "highlightSubstitutedFonts": true,
+      "highlightSubstitutedGlyphs": false,
+      "gridSize": "medium",
+      "gridColors": [
+        {
+          "model": "rgb",
+          "r": 1.0,
+          "g": 1.0,
+          "b": 1.0
+        },
+        {
+          "model": "rgb",
+          "r": 0.8,
+          "g": 0.8,
+          "b": 0.8
+        }
+      ],
+      "simulatePaper": false,
+      "flattenerPreset": null,
+      "discardWhiteOverprint": true,
+      "language": "English: USA",
+      "quotes": {
+        "double": [
+          "“",
+          "”"
+        ],
+        "single": [
+          "‘",
+          "’"
+        ]
+      },
+      "typographersQuotes": true,
+      "superscript": {
+        "size": 58.3,
+        "position": 33.3
+      },
+      "subscript": {
+        "size": 58.3,
+        "position": 33.3
+      },
+      "smallCapsSize": 70.0,
+      "exportText": "editable",
+      "background": "white"
+    },
     "metadata": {
       "author": "",
       "authorTitle": "",
@@ -2521,7 +2436,7 @@
       "copyrightStatus": "unknown",
       "copyrightNotice": "",
       "copyrightUrl": "",
-      "created": 1796737197,
+      "created": 1796737657,
       "modified": null
     }
   },
