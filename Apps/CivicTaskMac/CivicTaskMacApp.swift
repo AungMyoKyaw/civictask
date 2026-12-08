@@ -11,6 +11,7 @@ struct CivicTaskMacApp: App {
 
     init() {
         NotificationAndAlarmBridge.shared.registerCategories()
+        GlobalHotKeyMonitor.shared.registerDefaultHotKey()
     }
 
     var body: some Scene {

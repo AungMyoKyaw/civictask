@@ -13,6 +13,10 @@ let package = Package(
             name: "TaskCore",
             targets: ["TaskCore"]
         ),
+        .executable(
+            name: "civictask",
+            targets: ["CivicTaskCLI"]
+        ),
     ],
     targets: [
         .target(
@@ -20,6 +24,10 @@ let package = Package(
             swiftSettings: [
                 .enableUpcomingFeature("ExistentialAny"),
             ]
+        ),
+        .executableTarget(
+            name: "CivicTaskCLI",
+            dependencies: ["TaskCore"]
         ),
         .testTarget(
             name: "TaskCoreTests",

@@ -1,9 +1,11 @@
 import CloudKit
 import Foundation
+import SwiftData
+import TaskCore
 
 /// Phase 3 (v2.0) CKShare boundary for multi-user public-good project lists.
-/// Keeps personal private data in SwiftData private CloudKit DB while enabling
-/// zero-server-cost collaboration through native iCloud share zones.
+/// Keeps personal private data in SwiftData private CloudKit DB while replicating
+/// shared project records and child tasks inside a dedicated CKRecordZone.
 @MainActor
 @Observable
 public final class SharedWorkspaceCoordinator {
@@ -17,18 +19,17 @@ public final class SharedWorkspaceCoordinator {
     }
 
     public private(set) var lastShareMessage: String = ""
+    public private(set) var lastShareURL: URL?
     public private(set) var isWorking: Bool = false
 
     public init() {}
 
-    /// Prepares a custom CloudKit record & CKShare descriptor for a public-good project.
-    /// Gracefully reports status when iCloud account is unavailable (unsigned dev/simulator).
     public func prepareShare(for project: ProjectItem) async -> ShareStatus {
         isWorking = true
         defer { isWorking = false }
 
         guard FileManager.default.ubiquityIdentityToken != nil else {
-            lastShareMessage = "Sign in to iCloud with a signed build to generate live CKShare links. Project marked ready for public-good sharing."
+            lastShareMessage = "Sign in to iCloud with a signed Release build to generate live CKShare links. Project marked ready for public-good sharing."
             project.isShared = true
             project.isPublicGood = true
             project.updatedAt = Date()
@@ -52,30 +53,50 @@ public final class SharedWorkspaceCoordinator {
             let zone = CKRecordZone(zoneID: zoneID)
             _ = try await container.privateCloudDatabase.save(zone)
 
-            let recordID = CKRecord.ID(recordName: "project-\(project.id.uuidString)", zoneID: zoneID)
-            let record = CKRecord(recordType: "CivicSharedProject", recordID: recordID)
-            record["title"] = project.title as CKRecordValue
-            record["isPublicGood"] = (project.isPublicGood ? 1 : 0) as CKRecordValue
-            record["updatedAt"] = Date() as CKRecordValue
+            let rootRecordID = CKRecord.ID(recordName: "project-\(project.id.uuidString)", zoneID: zoneID)
+            let rootRecord = CKRecord(recordType: "CivicSharedProject", recordID: rootRecordID)
+            rootRecord["title"] = project.title as CKRecordValue
+            rootRecord["notes"] = project.notes as CKRecordValue
+            rootRecord["isPublicGood"] = (project.isPublicGood ? 1 : 0) as CKRecordValue
+            rootRecord["updatedAt"] = Date() as CKRecordValue
 
-            let share = CKShare(rootRecord: record)
+            var recordsToSave: [CKRecord] = [rootRecord]
+
+            // Replicate child tasks parented to rootRecord so CKShare covers the entire project graph
+            for task in (project.tasks ?? []) {
+                let taskRecordID = CKRecord.ID(recordName: "task-\(task.id.uuidString)", zoneID: zoneID)
+                let taskRecord = CKRecord(recordType: "CivicSharedTask", recordID: taskRecordID)
+                taskRecord.parent = CKRecord.Reference(recordID: rootRecordID, action: .none)
+                taskRecord["projectID"] = project.id.uuidString as CKRecordValue
+                taskRecord["title"] = task.title as CKRecordValue
+                taskRecord["notes"] = task.notes as CKRecordValue
+                taskRecord["statusRaw"] = task.statusRaw as CKRecordValue
+                taskRecord["priorityRaw"] = task.priorityRaw as CKRecordValue
+                taskRecord["updatedAt"] = task.updatedAt as CKRecordValue
+                if let start = task.startDate { taskRecord["startDate"] = start as CKRecordValue }
+                if let deadline = task.deadline { taskRecord["deadline"] = deadline as CKRecordValue }
+                recordsToSave.append(taskRecord)
+            }
+
+            let share = CKShare(rootRecord: rootRecord)
             share[CKShare.SystemFieldKey.title] = "CivicTask · \(project.title)" as CKRecordValue
             share.publicPermission = .readWrite
+            recordsToSave.append(share)
 
-            let modifyResult = try await container.privateCloudDatabase.modifyRecords(saving: [record, share], deleting: [])
-            _ = modifyResult
+            _ = try await container.privateCloudDatabase.modifyRecords(saving: recordsToSave, deleting: [])
 
             project.isShared = true
             project.isPublicGood = true
             project.cloudShareRecordName = share.recordID.recordName
             project.updatedAt = Date()
-            lastShareMessage = "iCloud CKShare zone active for \(project.title)."
+            lastShareURL = share.url
+            lastShareMessage = "Synced \((project.tasks ?? []).count) tasks to iCloud CKShare zone for \(project.title)."
 
             return ShareStatus(
                 projectID: project.id,
                 isShared: true,
                 shareURL: share.url,
-                participantSummary: "Shared via iCloud CKShare"
+                participantSummary: "Shared via iCloud CKShare (\((project.tasks ?? []).count) tasks)"
             )
         } catch {
             lastShareMessage = "CKShare setup deferred: \(error.localizedDescription)"
@@ -94,6 +115,7 @@ public final class SharedWorkspaceCoordinator {
         project.isShared = false
         project.cloudShareRecordName = nil
         project.updatedAt = Date()
+        lastShareURL = nil
         lastShareMessage = "Stopped sharing \(project.title)."
     }
 }

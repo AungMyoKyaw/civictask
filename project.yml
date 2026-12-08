@@ -37,13 +37,13 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.aungmyokyaw.civictask.mac
         CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskMac.entitlements
-      configs:
-        Debug:
-          CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskMac.Debug.entitlements
         INFOPLIST_KEY_CFBundleDisplayName: CivicTask
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
         INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: CivicTask displays your Apple Calendar schedule alongside Today tasks and creates optional time-blocks.
         INFOPLIST_KEY_NSRemindersFullAccessUsageDescription: CivicTask optionally syncs tasks with your chosen Apple Reminders list.
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskMac.Debug.entitlements
     info:
       path: Apps/CivicTaskMac/Info.plist
       properties:
@@ -193,12 +193,33 @@ targets:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
 
+  CivicTaskPersistenceTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Shared/DesignSystem
+      - path: Shared/Persistence
+      - path: Shared/Bridges
+      - path: Shared/Intents
+      - path: Tests/CivicTaskPersistenceTests
+    dependencies:
+      - package: TaskCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aungmyokyaw.civictask.tests
+        GENERATE_INFOPLIST_FILE: YES
+
 schemes:
   CivicTaskMac:
     build:
       targets:
         CivicTaskMac: all
         CivicTaskMacWidgets: all
+        CivicTaskPersistenceTests: [test]
+    test:
+      targets:
+        - CivicTaskPersistenceTests
   CivicTaskiOS:
     build:
       targets:

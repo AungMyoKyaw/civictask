@@ -62,6 +62,9 @@ public struct TaskLedgerRow: View {
     public let onStartFocus: () -> Void
     public let onDelete: () -> Void
 
+    @State private var swipeOffset: CGFloat = 0
+    @State private var showQuickRescheduleTray: Bool = false
+
     public init(
         task: TaskItem,
         isSelected: Bool,
@@ -195,11 +198,62 @@ public struct TaskLedgerRow: View {
                     .strokeBorder(isSelected ? palette.cobalt.opacity(0.35) : .clear, lineWidth: 1)
             )
 
+            if showQuickRescheduleTray {
+                HStack(spacing: 8) {
+                    Text("RESCHEDULE:")
+                        .font(CivicTypography.microBadge)
+                        .foregroundStyle(palette.inkTertiary)
+                    ForEach([QuickSchedulePreset.today, .tonight, .tomorrow, .nextWeek]) { preset in
+                        Button(preset.label) {
+                            onReschedule(preset)
+                            withAnimation(.snappy) { showQuickRescheduleTray = false }
+                        }
+                        .font(CivicTypography.microBadge)
+                        .foregroundStyle(palette.cobalt)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(Capsule().fill(palette.cobaltSoft))
+                        .buttonStyle(.plain)
+                    }
+                    Spacer()
+                    Button {
+                        withAnimation(.snappy) { showQuickRescheduleTray = false }
+                    } label: {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(palette.inkTertiary)
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 6)
+                .background(palette.surfaceSubtle.opacity(0.6))
+            }
+
             Rectangle()
                 .fill(palette.hairline)
                 .frame(height: 1)
                 .padding(.leading, 40)
         }
+        .offset(x: swipeOffset)
+        .gesture(
+            DragGesture(minimumDistance: 24, coordinateSpace: .local)
+                .onChanged { value in
+                    guard abs(value.translation.width) > abs(value.translation.height) * 1.4 else { return }
+                    swipeOffset = max(-96, min(96, value.translation.width * 0.6))
+                }
+                .onEnded { value in
+                    let dx = value.translation.width
+                    withAnimation(.snappy) {
+                        swipeOffset = 0
+                        if dx > 72 {
+                            onToggleComplete()
+                        } else if dx < -72 {
+                            showQuickRescheduleTray.toggle()
+                        }
+                    }
+                }
+        )
         .contextMenu {
             Button(action: onToggleComplete) {
                 Label(task.status == .completed ? "Reopen Task" : "Complete Task", systemImage: "checkmark.circle")

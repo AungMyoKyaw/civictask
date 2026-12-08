@@ -36,6 +36,20 @@
                ReferencedContainer = "container:CivicTask.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "56EEBE3D70B91E9215BCE120"
+               BuildableName = "CivicTaskPersistenceTests.xctest"
+               BlueprintName = "CivicTaskPersistenceTests"
+               ReferencedContainer = "container:CivicTask.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -54,7 +68,20 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "56EEBE3D70B91E9215BCE120"
+               BuildableName = "CivicTaskPersistenceTests.xctest"
+               BlueprintName = "CivicTaskPersistenceTests"
+               ReferencedContainer = "container:CivicTask.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
+      <CommandLineArguments>
+      </CommandLineArguments>
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"

@@ -104,7 +104,7 @@ public struct TodayLedgerView: View {
                     task: task,
                     isSelected: nav.selectedTaskID == task.id,
                     palette: palette,
-                    onToggleComplete: { service.toggleCompletion(task) },
+                    onToggleComplete: { service.toggleCompletion(task); if task.status == .completed { nav.showUndoCompletion(for: task) } },
                     onSelect: {
                         nav.selectedTaskID = task.id
                         nav.isInspectorVisible = true
@@ -190,7 +190,7 @@ public struct InboxLedgerView: View {
                             task: task,
                             isSelected: nav.selectedTaskID == task.id,
                             palette: palette,
-                            onToggleComplete: { service.toggleCompletion(task) },
+                            onToggleComplete: { service.toggleCompletion(task); if task.status == .completed { nav.showUndoCompletion(for: task) } },
                             onSelect: {
                                 nav.selectedTaskID = task.id
                                 nav.isInspectorVisible = true
@@ -259,7 +259,7 @@ public struct UpcomingLedgerView: View {
                                 task: task,
                                 isSelected: nav.selectedTaskID == task.id,
                                 palette: palette,
-                                onToggleComplete: { service.toggleCompletion(task) },
+                                onToggleComplete: { service.toggleCompletion(task); if task.status == .completed { nav.showUndoCompletion(for: task) } },
                                 onSelect: {
                                     nav.selectedTaskID = task.id
                                     nav.isInspectorVisible = true
@@ -327,7 +327,7 @@ public struct LogbookLedgerView: View {
                                 task: task,
                                 isSelected: nav.selectedTaskID == task.id,
                                 palette: palette,
-                                onToggleComplete: { service.toggleCompletion(task) },
+                                onToggleComplete: { service.toggleCompletion(task); if task.status == .completed { nav.showUndoCompletion(for: task) } },
                                 onSelect: {
                                     nav.selectedTaskID = task.id
                                     nav.isInspectorVisible = true
@@ -389,7 +389,7 @@ public struct SmartFilterLedgerView: View {
                             task: task,
                             isSelected: nav.selectedTaskID == task.id,
                             palette: palette,
-                            onToggleComplete: { service.toggleCompletion(task) },
+                            onToggleComplete: { service.toggleCompletion(task); if task.status == .completed { nav.showUndoCompletion(for: task) } },
                             onSelect: {
                                 nav.selectedTaskID = task.id
                                 nav.isInspectorVisible = true
@@ -637,6 +637,7 @@ public struct ProjectLedgerView: View {
                             RoundedRectangle(cornerRadius: 8, style: .continuous)
                                 .strokeBorder(nav.selectedTaskID == task.id ? palette.cobalt : palette.border, lineWidth: 1)
                         )
+                        .draggable(task.id.uuidString)
                         .onTapGesture {
                             nav.selectedTaskID = task.id
                             nav.isInspectorVisible = true
@@ -670,6 +671,17 @@ public struct ProjectLedgerView: View {
             RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .strokeBorder(palette.hairline, lineWidth: 1)
         )
+        .dropDestination(for: String.self) { items, _ in
+            guard let rawID = items.first,
+                  let uuid = UUID(uuidString: rawID),
+                  let moved = (project.tasks ?? []).first(where: { $0.id == uuid }) else {
+                return false
+            }
+            moved.heading = heading
+            moved.updatedAt = Date()
+            service.saveAndNotify()
+            return true
+        }
     }
 
     private func row(for task: TaskItem, service: WorkspaceService) -> some View {
@@ -677,7 +689,7 @@ public struct ProjectLedgerView: View {
             task: task,
             isSelected: nav.selectedTaskID == task.id,
             palette: palette,
-            onToggleComplete: { service.toggleCompletion(task) },
+            onToggleComplete: { service.toggleCompletion(task); if task.status == .completed { nav.showUndoCompletion(for: task) } },
             onSelect: {
                 nav.selectedTaskID = task.id
                 nav.isInspectorVisible = true
