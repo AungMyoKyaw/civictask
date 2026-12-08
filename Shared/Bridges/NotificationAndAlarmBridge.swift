@@ -105,7 +105,13 @@ public final class NotificationAndAlarmBridge {
 
     public init() {}
 
+    private var hasAppBundle: Bool {
+        let ext = Bundle.main.bundleURL.pathExtension
+        return ext == "app" || ext == "appex"
+    }
+
     public func registerCategories() {
+        guard hasAppBundle else { return }
         let complete = UNNotificationAction(
             identifier: Self.completeActionID,
             title: "Complete Task",
@@ -128,6 +134,7 @@ public final class NotificationAndAlarmBridge {
     }
 
     public func requestNotificationPermission() async -> Bool {
+        guard hasAppBundle else { return false }
         do {
             let granted = try await UNUserNotificationCenter.current()
                 .requestAuthorization(options: [.alert, .sound, .badge])
@@ -176,6 +183,7 @@ public final class NotificationAndAlarmBridge {
     }
 
     public func cancelAlert(taskID: UUID) {
+        guard hasAppBundle else { return }
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [taskID.uuidString])
         #if canImport(AlarmKit) && os(iOS)
         if #available(iOS 26.0, *) {
@@ -191,6 +199,7 @@ public final class NotificationAndAlarmBridge {
         fireDate: Date,
         timeSensitive: Bool
     ) async {
+        guard hasAppBundle else { return }
         let content = UNMutableNotificationContent()
         content.title = timeSensitive ? "Urgent Deadline" : "CivicTask"
         content.subtitle = projectTitle ?? ""
