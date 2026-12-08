@@ -62,6 +62,11 @@ struct CivicTaskMacApp: App {
                 }
                 .keyboardShortcut("b", modifiers: [.command, .shift])
 
+                Button("Toggle Inspector") {
+                    nav.isInspectorVisible.toggle()
+                }
+                .keyboardShortcut("i", modifiers: [.command, .option])
+
                 Button("Start / Pause Focus") {
                     if FocusTimerStore.shared.isActive {
                         FocusTimerStore.shared.togglePause()
@@ -85,15 +90,6 @@ struct CivicTaskMacApp: App {
                 .keyboardShortcut(".", modifiers: .command)
             }
         }
-
-        Window("Quick Capture", id: "quick-capture-hud") {
-            QuickAddView()
-                .modelContainer(container)
-                .preferredColorScheme(settings.appearance.colorScheme)
-                .frame(width: 540)
-        }
-        .windowStyle(.hiddenTitleBar)
-        .windowResizability(.contentSize)
 
         MenuBarExtra("CivicTask", systemImage: "checkmark.circle") {
             MacMenuBarPopoverView(nav: nav)

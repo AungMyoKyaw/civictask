@@ -41,14 +41,13 @@ public struct QuickAddView: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Label("Quick Capture", systemImage: "bolt.fill")
+                Label("QUICK CAPTURE", systemImage: "bolt.fill")
                     .font(CivicTypography.sectionHeader)
                     .foregroundStyle(palette.cobalt)
                 Spacer()
-                Text("tomorrow 5pm #Project @tag !1 !alarm")
+                Text("⌘↩ to add · Esc to close")
                     .font(CivicTypography.microBadge)
                     .foregroundStyle(palette.inkTertiary)
-                    .lineLimit(1)
             }
 
             TextField(
@@ -117,23 +116,34 @@ public struct QuickAddView: View {
                 Spacer()
             }
 
-            HStack(spacing: 12) {
+            Rectangle()
+                .fill(palette.hairline)
+                .frame(height: 1)
+
+            HStack(spacing: 10) {
                 Picker("Project", selection: $selectedProjectID) {
-                    Text("Inbox / Parsed #Project").tag(Optional<UUID>.none)
+                    Text("Inbox / Auto #Project").tag(Optional<UUID>.none)
                     ForEach(projects.filter { !$0.isArchived }) { proj in
                         Text(proj.title).tag(Optional(proj.id))
                     }
                 }
                 .labelsHidden()
-                .frame(maxWidth: 220)
+                .frame(maxWidth: 200)
 
                 Spacer()
 
-                Button("Cancel") {
+                Button {
                     dismiss()
+                } label: {
+                    Text("Cancel")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(palette.inkSecondary)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6.5)
+                        .background(Capsule().fill(palette.surfaceSubtle))
                 }
+                .buttonStyle(.plain)
                 .keyboardShortcut(.cancelAction)
-                .foregroundStyle(palette.inkSecondary)
 
                 Button(action: submit) {
                     Label("Add Task", systemImage: "plus")

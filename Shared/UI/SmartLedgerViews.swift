@@ -63,9 +63,24 @@ public struct TodayLedgerView: View {
                     }
                     if !buckets.thisEvening.isEmpty {
                         LedgerSectionHeader(title: "This Evening", count: buckets.thisEvening.count, accent: palette.amber, systemImage: "moon.stars.fill", palette: palette)
-                        renderRows(buckets.thisEvening)
+                        renderRows(buckets.thisEvening, hideEveningPill: true)
                     }
                 }
+
+                Button {
+                    nav.openQuickAdd(prefill: "")
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "plus")
+                            .font(.system(size: 12, weight: .semibold))
+                        Text("Add task to Today")
+                            .font(.system(size: 13.5, weight: .medium))
+                    }
+                    .foregroundStyle(palette.inkTertiary)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 10)
+                }
+                .buttonStyle(.plain)
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 16)
@@ -87,16 +102,18 @@ public struct TodayLedgerView: View {
                     .foregroundStyle(palette.inkTertiary)
             }
             Spacer()
-            CivicPill(
-                settings.publicGoodCategory.badgeText,
-                foreground: settings.publicGoodCategory.isPublicGood ? palette.emerald : palette.inkSecondary,
-                background: settings.publicGoodCategory.isPublicGood ? palette.emeraldSoft : palette.surfaceSubtle
-            )
+            if settings.publicGoodCategory.isPublicGood {
+                CivicPill(
+                    settings.publicGoodCategory.badgeText,
+                    foreground: palette.emerald,
+                    background: palette.emeraldSoft
+                )
+            }
         }
     }
 
     @ViewBuilder
-    private func renderRows(_ dtos: [TaskDTO]) -> some View {
+    private func renderRows(_ dtos: [TaskDTO], hideEveningPill: Bool = false) -> some View {
         let service = WorkspaceService(modelContext: modelContext)
         ForEach(dtos) { dto in
             if let task = taskByID[dto.id] {
@@ -104,6 +121,7 @@ public struct TodayLedgerView: View {
                     task: task,
                     isSelected: nav.selectedTaskID == task.id,
                     palette: palette,
+                    hideEveningPill: hideEveningPill,
                     onToggleComplete: { service.toggleCompletion(task); if task.status == .completed { nav.showUndoCompletion(for: task) } },
                     onSelect: {
                         nav.selectedTaskID = task.id

@@ -2,6 +2,15 @@ import SwiftData
 import SwiftUI
 import TaskCore
 
+private struct PaletteEntry: Identifiable {
+    let id: String
+    let section: String
+    let title: String
+    let icon: String
+    let shortcut: String?
+    let action: () -> Void
+}
+
 public struct CommandPaletteView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.colorScheme) private var colorScheme
@@ -12,6 +21,7 @@ public struct CommandPaletteView: View {
     @Bindable public var nav: CivicNavigationState
 
     @State private var query: String = ""
+    @State private var highlightedIndex: Int = 0
     @FocusState private var isFocused: Bool
 
     public init(nav: CivicNavigationState) {
@@ -20,128 +30,179 @@ public struct CommandPaletteView: View {
 
     private var palette: CivicPalette { CivicPalette.current(for: colorScheme) }
 
-    public var body: some View {
+    private var entries: [PaletteEntry] {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        let matchingProjects = projects.filter { !$0.isArchived && (q.isEmpty || $0.title.localizedCaseInsensitiveContains(q)) }
-        let matchingTasks = tasks.filter { !$0.status.isClosed && (q.isEmpty || $0.title.localizedCaseInsensitiveContains(q)) }.prefix(8)
+        var list: [PaletteEntry] = [
+            PaletteEntry(id: "v-today", section: "Views & Actions", title: "Today", icon: "star.fill", shortcut: "⌘1") {
+                nav.selectedDestination = .today; dismiss()
+            },
+            PaletteEntry(id: "v-inbox", section: "Views & Actions", title: "Inbox", icon: "tray", shortcut: "⌘2") {
+                nav.selectedDestination = .inbox; dismiss()
+            },
+            PaletteEntry(id: "v-upcoming", section: "Views & Actions", title: "Upcoming", icon: "calendar", shortcut: "⌘3") {
+                nav.selectedDestination = .upcoming; dismiss()
+            },
+            PaletteEntry(id: "v-logbook", section: "Views & Actions", title: "Logbook", icon: "checkmark.circle", shortcut: "⌘4") {
+                nav.selectedDestination = .logbook; dismiss()
+            },
+            PaletteEntry(id: "a-newtask", section: "Views & Actions", title: "New Task (Quick Capture)", icon: "plus.circle", shortcut: "⌘N") {
+                dismiss(); nav.openQuickAdd()
+            },
+            PaletteEntry(id: "a-newproj", section: "Views & Actions", title: "New Project", icon: "folder.badge.plus", shortcut: "⇧⌘N") {
+                dismiss(); nav.isNewProjectSheetPresented = true
+            },
+            PaletteEntry(id: "v-templates", section: "Views & Actions", title: "Public-Good Templates", icon: "sparkles", shortcut: nil) {
+                nav.selectedDestination = .templates; dismiss()
+            },
+            PaletteEntry(id: "v-portability", section: "Views & Actions", title: "Open Data Export / Import", icon: "arrow.up.arrow.down.circle", shortcut: nil) {
+                nav.selectedDestination = .portability; dismiss()
+            },
+            PaletteEntry(id: "v-settings", section: "Views & Actions", title: "Settings & Sync", icon: "gearshape", shortcut: nil) {
+                nav.selectedDestination = .settings; dismiss()
+            },
+        ]
 
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 8) {
+        if !q.isEmpty {
+            list = list.filter { $0.title.localizedCaseInsensitiveContains(q) }
+        }
+
+        let matchingProjects = projects.filter { !$0.isArchived && (q.isEmpty || $0.title.localizedCaseInsensitiveContains(q)) }
+        for proj in matchingProjects.prefix(6) {
+            list.append(PaletteEntry(id: "p-\(proj.id.uuidString)", section: "Projects", title: proj.title, icon: proj.iconName, shortcut: proj.areaName) {
+                nav.selectedDestination = .project(proj.id)
+                dismiss()
+            })
+        }
+
+        let matchingTasks = tasks.filter { !$0.status.isClosed && (q.isEmpty || $0.title.localizedCaseInsensitiveContains(q)) }
+        for task in matchingTasks.prefix(8) {
+            list.append(PaletteEntry(id: "t-\(task.id.uuidString)", section: "Open Tasks", title: task.title, icon: "circle", shortcut: task.project?.title) {
+                nav.selectedTaskID = task.id
+                nav.isInspectorVisible = true
+                if let pid = task.project?.id {
+                    nav.selectedDestination = .project(pid)
+                }
+                dismiss()
+            })
+        }
+        return list
+    }
+
+    public var body: some View {
+        let currentEntries = entries
+
+        VStack(spacing: 0) {
+            HStack(spacing: 10) {
                 Image(systemName: "magnifyingglass")
+                    .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(palette.cobalt)
                 TextField("Jump to view, project, task, or command...", text: $query)
                     .textFieldStyle(.plain)
                     .font(.system(size: 15, weight: .medium))
                     .focused($isFocused)
-                Button("Esc") { dismiss() }
+                    .onSubmit { executeHighlighted(in: currentEntries) }
+                    .onChange(of: query) { _, _ in highlightedIndex = 0 }
+                Text("↑↓ · ↩")
                     .font(CivicTypography.microBadge)
                     .foregroundStyle(palette.inkTertiary)
-                    .buttonStyle(.plain)
             }
-            .padding(10)
-            .background(RoundedRectangle(cornerRadius: 8).fill(palette.surface))
-            .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(palette.border, lineWidth: 1))
+            .padding(.horizontal, 16)
+            .padding(.vertical, 13)
+            .background(palette.surface)
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("VIEWS & ACTIONS")
-                        .font(CivicTypography.microBadge)
-                        .foregroundStyle(palette.inkTertiary)
+            Rectangle()
+                .fill(palette.hairline)
+                .frame(height: 1)
 
-                    paletteRow("Today", icon: "star.fill", shortcut: "⌘1") {
-                        nav.selectedDestination = .today
-                        dismiss()
-                    }
-                    paletteRow("Inbox", icon: "tray", shortcut: "⌘2") {
-                        nav.selectedDestination = .inbox
-                        dismiss()
-                    }
-                    paletteRow("Upcoming", icon: "calendar", shortcut: "⌘3") {
-                        nav.selectedDestination = .upcoming
-                        dismiss()
-                    }
-                    paletteRow("Logbook", icon: "checkmark.circle", shortcut: "⌘4") {
-                        nav.selectedDestination = .logbook
-                        dismiss()
-                    }
-                    paletteRow("New Task (Quick Capture)", icon: "plus.circle", shortcut: "⌘N") {
-                        dismiss()
-                        nav.openQuickAdd()
-                    }
-                    paletteRow("New Project", icon: "folder.badge.plus", shortcut: nil) {
-                        dismiss()
-                        nav.isNewProjectSheetPresented = true
-                    }
-                    paletteRow("Public-Good Templates", icon: "sparkles", shortcut: nil) {
-                        nav.selectedDestination = .templates
-                        dismiss()
-                    }
-                    paletteRow("Open Data Export / Import", icon: "arrow.up.arrow.down.circle", shortcut: nil) {
-                        nav.selectedDestination = .portability
-                        dismiss()
-                    }
-
-                    if !matchingProjects.isEmpty {
-                        Text("PROJECTS")
-                            .font(CivicTypography.microBadge)
-                            .foregroundStyle(palette.inkTertiary)
-                            .padding(.top, 8)
-                        ForEach(matchingProjects.prefix(6)) { proj in
-                            paletteRow(proj.title, icon: proj.iconName, shortcut: nil) {
-                                nav.selectedDestination = .project(proj.id)
-                                dismiss()
-                            }
-                        }
-                    }
-
-                    if !matchingTasks.isEmpty {
-                        Text("OPEN TASKS")
-                            .font(CivicTypography.microBadge)
-                            .foregroundStyle(palette.inkTertiary)
-                            .padding(.top, 8)
-                        ForEach(Array(matchingTasks)) { task in
-                            paletteRow(task.title, icon: "circle", shortcut: task.project?.title) {
-                                nav.selectedTaskID = task.id
-                                nav.isInspectorVisible = true
-                                if let pid = task.project?.id {
-                                    nav.selectedDestination = .project(pid)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        if currentEntries.isEmpty {
+                            Text("No matching commands, projects, or tasks.")
+                                .font(.system(size: 13))
+                                .foregroundStyle(palette.inkSecondary)
+                                .padding(20)
+                        } else {
+                            ForEach(Array(currentEntries.enumerated()), id: \.element.id) { idx, entry in
+                                if idx == 0 || currentEntries[idx - 1].section != entry.section {
+                                    Text(entry.section.uppercased())
+                                        .font(CivicTypography.microBadge)
+                                        .tracking(0.6)
+                                        .foregroundStyle(palette.inkTertiary)
+                                        .padding(.horizontal, 16)
+                                        .padding(.top, idx == 0 ? 10 : 14)
+                                        .padding(.bottom, 4)
                                 }
-                                dismiss()
+
+                                let isHighlighted = idx == min(highlightedIndex, max(0, currentEntries.count - 1))
+                                Button(action: entry.action) {
+                                    HStack(spacing: 10) {
+                                        Image(systemName: entry.icon)
+                                            .font(.system(size: 13))
+                                            .foregroundStyle(isHighlighted ? palette.cobalt : palette.inkSecondary)
+                                            .frame(width: 20)
+                                        Text(entry.title)
+                                            .font(.system(size: 13.5, weight: isHighlighted ? .semibold : .regular))
+                                            .foregroundStyle(palette.inkPrimary)
+                                            .lineLimit(1)
+                                        Spacer()
+                                        if let shortcut = entry.shortcut, !shortcut.isEmpty {
+                                            Text(shortcut)
+                                                .font(CivicTypography.microBadge)
+                                                .foregroundStyle(isHighlighted ? palette.cobalt : palette.inkTertiary)
+                                        }
+                                    }
+                                    .padding(.horizontal, 14)
+                                    .padding(.vertical, 8)
+                                    .background(
+                                        RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                            .fill(isHighlighted ? palette.cobaltSoft : .clear)
+                                    )
+                                    .padding(.horizontal, 8)
+                                }
+                                .buttonStyle(.plain)
+                                .id(entry.id)
+                                .onHover { hovering in
+                                    if hovering { highlightedIndex = idx }
+                                }
                             }
                         }
+                    }
+                    .padding(.bottom, 10)
+                }
+                .onChange(of: highlightedIndex) { _, newIdx in
+                    if currentEntries.indices.contains(newIdx) {
+                        proxy.scrollTo(currentEntries[newIdx].id, anchor: .center)
                     }
                 }
             }
-            .frame(maxHeight: 340)
         }
-        .padding(16)
         .background(palette.canvas)
         .onAppear { isFocused = true }
+        .onKeyPress(.downArrow) {
+            guard !currentEntries.isEmpty else { return .ignored }
+            highlightedIndex = (highlightedIndex + 1) % currentEntries.count
+            return .handled
+        }
+        .onKeyPress(.upArrow) {
+            guard !currentEntries.isEmpty else { return .ignored }
+            highlightedIndex = (highlightedIndex - 1 + currentEntries.count) % currentEntries.count
+            return .handled
+        }
+        .onKeyPress(.return) {
+            executeHighlighted(in: currentEntries)
+            return .handled
+        }
+        .onKeyPress(.escape) {
+            dismiss()
+            return .handled
+        }
     }
 
-    private func paletteRow(_ title: String, icon: String, shortcut: String?, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: 10) {
-                Image(systemName: icon)
-                    .font(.system(size: 13))
-                    .foregroundStyle(palette.cobalt)
-                    .frame(width: 20)
-                Text(title)
-                    .font(.system(size: 13.5, weight: .medium))
-                    .foregroundStyle(palette.inkPrimary)
-                    .lineLimit(1)
-                Spacer()
-                if let shortcut {
-                    Text(shortcut)
-                        .font(CivicTypography.microBadge)
-                        .foregroundStyle(palette.inkTertiary)
-                }
-            }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 7)
-            .background(RoundedRectangle(cornerRadius: 6).fill(palette.surface))
-        }
-        .buttonStyle(.plain)
+    private func executeHighlighted(in list: [PaletteEntry]) {
+        guard !list.isEmpty else { return }
+        let safeIdx = min(max(0, highlightedIndex), list.count - 1)
+        list[safeIdx].action()
     }
 }
 

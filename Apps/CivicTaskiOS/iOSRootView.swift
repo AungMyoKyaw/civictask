@@ -139,7 +139,7 @@ struct iOSRootView: View {
                 }
                 .accessibilityLabel("Quick Capture Task")
                 .padding(.trailing, 20)
-                .padding(.bottom, 64)
+                .padding(.bottom, 58)
             }
         }
         .sheet(isPresented: $nav.isQuickAddPresented) {

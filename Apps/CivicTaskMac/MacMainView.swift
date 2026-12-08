@@ -5,7 +5,6 @@ import TaskCore
 struct MacMainView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.openWindow) private var openWindow
 
     @Query(sort: \TaskItem.sortOrder) private var tasks: [TaskItem]
     @Query(sort: \ProjectItem.sortOrder) private var projects: [ProjectItem]
@@ -29,35 +28,47 @@ struct MacMainView: View {
         tasks.filter { filterEngine.isInInbox($0.toDTO()) }.count
     }
 
+    private var activeProjectsByArea: [(area: String, items: [ProjectItem])] {
+        let active = projects.filter { !$0.isArchived }
+        let grouped = Dictionary(grouping: active) { proj in
+            let trimmed = proj.areaName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            return trimmed.isEmpty ? "Projects" : trimmed
+        }
+        return grouped
+            .map { (area: $0.key, items: $0.value.sorted { $0.sortOrder < $1.sortOrder }) }
+            .sorted { $0.area.localizedCaseInsensitiveCompare($1.area) == .orderedAscending }
+    }
+
     var body: some View {
         NavigationSplitView {
             sidebar
                 .navigationSplitViewColumnWidth(min: 220, ideal: 245, max: 300)
-        } content: {
+        } detail: {
             ZStack(alignment: .bottom) {
                 mainDestinationView
                 UndoToastBar(nav: nav, palette: palette)
             }
-            .navigationSplitViewColumnWidth(min: 400, ideal: 560)
-        } detail: {
-            if let task = selectedTask {
-                TaskInspectorView(task: task) {
-                    nav.selectedTaskID = nil
+            .inspector(isPresented: $nav.isInspectorVisible) {
+                Group {
+                    if let task = selectedTask {
+                        TaskInspectorView(task: task) {
+                            nav.selectedTaskID = nil
+                            nav.isInspectorVisible = false
+                        }
+                    } else {
+                        VStack(spacing: 10) {
+                            Image(systemName: "sidebar.right")
+                                .font(.system(size: 26, weight: .light))
+                                .foregroundStyle(palette.inkTertiary)
+                            Text("Select a task to inspect")
+                                .font(.system(size: 13.5, weight: .medium))
+                                .foregroundStyle(palette.inkSecondary)
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(palette.surface)
+                    }
                 }
-            } else {
-                VStack(spacing: 10) {
-                    Image(systemName: "sidebar.right")
-                        .font(.system(size: 28, weight: .light))
-                        .foregroundStyle(palette.inkTertiary)
-                    Text("Select a task to inspect")
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundStyle(palette.inkSecondary)
-                    Text("Press ⌘N to capture or ⌘K for Command Palette")
-                        .font(CivicTypography.microBadge)
-                        .foregroundStyle(palette.inkTertiary)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(palette.surface)
+                .inspectorColumnWidth(min: 290, ideal: 330, max: 420)
             }
         }
         .searchable(text: $nav.searchQuery, placement: .sidebar, prompt: "Filter tasks...")
@@ -71,11 +82,11 @@ struct MacMainView: View {
                 .help("Capture a new task (⌘N)")
 
                 Button {
-                    openWindow(id: "quick-capture-hud")
+                    GlobalHotKeyMonitor.shared.toggleQuickCaptureHUD()
                 } label: {
                     Label("Quick HUD", systemImage: "bolt.fill")
                 }
-                .help("Open floating Quick-Add HUD")
+                .help("Toggle Floating Quick-Add HUD (⌃⌥Space)")
 
                 Button {
                     nav.isCommandPalettePresented = true
@@ -83,6 +94,13 @@ struct MacMainView: View {
                     Label("Command Palette", systemImage: "magnifyingglass")
                 }
                 .help("Command Palette (⌘K)")
+
+                Button {
+                    nav.isInspectorVisible.toggle()
+                } label: {
+                    Label("Toggle Inspector", systemImage: "sidebar.right")
+                }
+                .help("Toggle Task Inspector (⌥⌘I)")
             }
         }
         .sheet(isPresented: $nav.isQuickAddPresented) {
@@ -115,33 +133,54 @@ struct MacMainView: View {
                 sidebarLink(.logbook, title: "Logbook", icon: "checkmark.circle", tint: palette.emerald, badge: nil)
             }
 
-            Section {
-                ForEach(projects.filter { !$0.isArchived }) { project in
-                    HStack {
-                        Image(systemName: project.iconName)
-                            .foregroundStyle(Color(hexString: project.colorHex))
-                        Text(project.title)
-                            .lineLimit(1)
-                        Spacer()
-                        if project.openTaskCount > 0 {
-                            Text("\(project.openTaskCount)")
-                                .font(CivicTypography.microBadge)
-                                .foregroundStyle(palette.inkTertiary)
+            ForEach(Array(activeProjectsByArea.enumerated()), id: \.element.area) { idx, group in
+                Section {
+                    ForEach(group.items) { project in
+                        HStack {
+                            Image(systemName: project.iconName)
+                                .foregroundStyle(Color(hexString: project.colorHex))
+                            Text(project.title)
+                                .lineLimit(1)
+                            Spacer()
+                            if project.openTaskCount > 0 {
+                                Text("\(project.openTaskCount)")
+                                    .font(CivicTypography.microBadge)
+                                    .foregroundStyle(palette.inkTertiary)
+                            }
+                        }
+                        .tag(SidebarDestination.project(project.id))
+                        .contextMenu {
+                            Button("Archive Project") {
+                                project.isArchived = true
+                                project.updatedAt = Date()
+                                WorkspaceService(modelContext: modelContext).saveAndNotify()
+                                if nav.selectedDestination == .project(project.id) {
+                                    nav.selectedDestination = .today
+                                }
+                            }
+                            Button("Delete Project", role: .destructive) {
+                                if nav.selectedDestination == .project(project.id) {
+                                    nav.selectedDestination = .today
+                                }
+                                modelContext.delete(project)
+                                WorkspaceService(modelContext: modelContext).saveAndNotify()
+                            }
                         }
                     }
-                    .tag(SidebarDestination.project(project.id))
-                }
-            } header: {
-                HStack {
-                    Text("Projects")
-                    Spacer()
-                    Button {
-                        nav.isNewProjectSheetPresented = true
-                    } label: {
-                        Image(systemName: "plus")
-                            .font(.system(size: 11, weight: .semibold))
+                } header: {
+                    HStack {
+                        Text(group.area)
+                        Spacer()
+                        if idx == 0 {
+                            Button {
+                                nav.isNewProjectSheetPresented = true
+                            } label: {
+                                Image(systemName: "plus")
+                                    .font(.system(size: 11, weight: .semibold))
+                            }
+                            .buttonStyle(.plain)
+                        }
                     }
-                    .buttonStyle(.plain)
                 }
             }
 
@@ -149,6 +188,15 @@ struct MacMainView: View {
                 ForEach(filters) { filter in
                     Label(filter.name, systemImage: filter.iconName)
                         .tag(SidebarDestination.smartFilter(filter.id))
+                        .contextMenu {
+                            Button("Delete Filter", role: .destructive) {
+                                if nav.selectedDestination == .smartFilter(filter.id) {
+                                    nav.selectedDestination = .today
+                                }
+                                modelContext.delete(filter)
+                                WorkspaceService(modelContext: modelContext).saveAndNotify()
+                            }
+                        }
                 }
             } header: {
                 HStack {

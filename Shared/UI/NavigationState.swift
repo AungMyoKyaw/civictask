@@ -25,7 +25,7 @@ public final class CivicNavigationState {
     public var isQuickAddPresented: Bool = false
     public var quickAddPrefill: String = ""
     public var quickAddDefaultProjectID: UUID?
-    public var isInspectorVisible: Bool = true
+    public var isInspectorVisible: Bool = false
     public var isCommandPalettePresented: Bool = false
     public var isNewProjectSheetPresented: Bool = false
     public var isNewFilterSheetPresented: Bool = false

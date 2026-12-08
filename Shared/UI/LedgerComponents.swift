@@ -56,6 +56,7 @@ public struct TaskLedgerRow: View {
     public let task: TaskItem
     public let isSelected: Bool
     public let palette: CivicPalette
+    public let hideEveningPill: Bool
     public let onToggleComplete: () -> Void
     public let onSelect: () -> Void
     public let onReschedule: (QuickSchedulePreset) -> Void
@@ -69,6 +70,7 @@ public struct TaskLedgerRow: View {
         task: TaskItem,
         isSelected: Bool,
         palette: CivicPalette,
+        hideEveningPill: Bool = false,
         onToggleComplete: @escaping () -> Void,
         onSelect: @escaping () -> Void,
         onReschedule: @escaping (QuickSchedulePreset) -> Void,
@@ -78,6 +80,7 @@ public struct TaskLedgerRow: View {
         self.task = task
         self.isSelected = isSelected
         self.palette = palette
+        self.hideEveningPill = hideEveningPill
         self.onToggleComplete = onToggleComplete
         self.onSelect = onSelect
         self.onReschedule = onReschedule
@@ -129,7 +132,7 @@ public struct TaskLedgerRow: View {
                                     systemImage: "bell.badge"
                                 )
                             }
-                            if task.isEvening {
+                            if task.isEvening && !hideEveningPill {
                                 CivicPill(
                                     "Evening",
                                     foreground: palette.amber,
@@ -288,7 +291,7 @@ public struct TaskLedgerRow: View {
 
     private var hasMetadata: Bool {
         task.isUrgentAlarm
-            || task.isEvening
+            || (task.isEvening && !hideEveningPill)
             || (task.startDate != nil && !Calendar.current.isDateInToday(task.startDate!))
             || task.project != nil
             || task.priority != .none
@@ -408,25 +411,35 @@ public struct CalendarOverlayStrip: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Label("APPLE CALENDAR TODAY", systemImage: "calendar")
-                    .font(CivicTypography.sectionHeader)
-                    .foregroundStyle(palette.inkSecondary)
+        if !isAuthorized {
+            HStack(spacing: 8) {
+                Image(systemName: "calendar")
+                    .font(.system(size: 11))
+                    .foregroundStyle(palette.inkTertiary)
+                Text("Overlay Apple Calendar events in Today")
+                    .font(.system(size: 12))
+                    .foregroundStyle(palette.inkTertiary)
                 Spacer()
-                if !isAuthorized {
-                    Button("Connect Calendar", action: onRequestAccess)
-                        .font(CivicTypography.microBadge)
-                        .foregroundStyle(palette.cobalt)
-                        .buttonStyle(.plain)
-                } else {
+                Button("Connect", action: onRequestAccess)
+                    .font(CivicTypography.microBadge)
+                    .foregroundStyle(palette.cobalt)
+                    .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 7)
+            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(palette.surfaceSubtle.opacity(0.55)))
+        } else if !events.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Label("APPLE CALENDAR TODAY", systemImage: "calendar")
+                        .font(CivicTypography.sectionHeader)
+                        .foregroundStyle(palette.inkSecondary)
+                    Spacer()
                     Text("\(events.count) events")
                         .font(CivicTypography.microBadge)
                         .foregroundStyle(palette.inkTertiary)
                 }
-            }
-
-            if isAuthorized && !events.isEmpty {
+                VStack(spacing: 4) {
                 VStack(spacing: 4) {
                     ForEach(events.prefix(4)) { ev in
                         HStack(spacing: 10) {
@@ -447,15 +460,16 @@ public struct CalendarOverlayStrip: View {
                     }
                 }
             }
+            .padding(12)
+            .background(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(palette.surfaceSubtle.opacity(0.75))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .strokeBorder(palette.hairline, lineWidth: 1)
+            )
         }
-        .padding(12)
-        .background(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(palette.surfaceSubtle.opacity(0.75))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .strokeBorder(palette.hairline, lineWidth: 1)
-        )
     }
+}
 }
