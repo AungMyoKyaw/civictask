@@ -75,7 +75,7 @@ struct MacMainView: View {
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
                 Button {
-                    nav.openQuickAdd()
+                    nav.triggerNewTask()
                 } label: {
                     Label("New Task", systemImage: "plus")
                 }
@@ -179,6 +179,8 @@ struct MacMainView: View {
                                     .font(.system(size: 11, weight: .semibold))
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel("New Project")
+                            .help("New Project")
                         }
                     }
                 }
@@ -209,6 +211,8 @@ struct MacMainView: View {
                             .font(.system(size: 11, weight: .semibold))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel("New Smart Filter")
+                    .help("New Smart Filter")
                 }
             }
 

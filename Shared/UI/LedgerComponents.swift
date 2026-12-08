@@ -227,6 +227,7 @@ public struct TaskLedgerRow: View {
                             .foregroundStyle(palette.inkTertiary)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel("Dismiss quick reschedule")
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 6)
@@ -301,6 +302,50 @@ public struct TaskLedgerRow: View {
     }
 }
 
+private struct WrappingFlowLayout: Layout {
+    let horizontalSpacing: CGFloat
+    let verticalSpacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let maxWidth = proposal.width ?? .infinity
+        var currentX: CGFloat = 0
+        var currentY: CGFloat = 0
+        var lineHeight: CGFloat = 0
+        var usedWidth: CGFloat = 0
+
+        for subview in subviews {
+            let size = subview.sizeThatFits(.unspecified)
+            if currentX > 0 && currentX + size.width > maxWidth {
+                currentX = 0
+                currentY += lineHeight + verticalSpacing
+                lineHeight = 0
+            }
+            usedWidth = max(usedWidth, currentX + size.width)
+            currentX += size.width + horizontalSpacing
+            lineHeight = max(lineHeight, size.height)
+        }
+        return CGSize(width: min(usedWidth, maxWidth), height: currentY + lineHeight)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var currentX = bounds.minX
+        var currentY = bounds.minY
+        var lineHeight: CGFloat = 0
+
+        for subview in subviews {
+            let size = subview.sizeThatFits(.unspecified)
+            if currentX > bounds.minX && currentX + size.width > bounds.maxX {
+                currentX = bounds.minX
+                currentY += lineHeight + verticalSpacing
+                lineHeight = 0
+            }
+            subview.place(at: CGPoint(x: currentX, y: currentY), proposal: ProposedViewSize(size))
+            currentX += size.width + horizontalSpacing
+            lineHeight = max(lineHeight, size.height)
+        }
+    }
+}
+
 public struct FlowMetaRow<Content: View>: View {
     public let spacing: CGFloat
     @ViewBuilder public let content: () -> Content
@@ -311,10 +356,8 @@ public struct FlowMetaRow<Content: View>: View {
     }
 
     public var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: spacing) {
-                content()
-            }
+        WrappingFlowLayout(horizontalSpacing: spacing, verticalSpacing: 5) {
+            content()
         }
     }
 }
@@ -366,6 +409,7 @@ public struct FocusBannerBar: View {
                         .background(Circle().fill(palette.surfaceSubtle))
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(focus.state == .running ? "Pause focus timer" : "Resume focus timer")
 
                 Button {
                     focus.stop()
@@ -377,6 +421,7 @@ public struct FocusBannerBar: View {
                         .background(Circle().fill(palette.surfaceSubtle))
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Stop focus timer")
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
@@ -440,7 +485,6 @@ public struct CalendarOverlayStrip: View {
                         .foregroundStyle(palette.inkTertiary)
                 }
                 VStack(spacing: 4) {
-                VStack(spacing: 4) {
                     ForEach(events.prefix(4)) { ev in
                         HStack(spacing: 10) {
                             Text(ev.timeLabel)
@@ -471,5 +515,4 @@ public struct CalendarOverlayStrip: View {
             )
         }
     }
-}
 }

@@ -169,6 +169,9 @@ targets:
       path: Apps/CivicTaskWatch/Info.plist
       properties:
         CivicTaskAppGroupID: group.com.aungmyokyaw.civictask
+        WKApplication: true
+        WKRunsIndependentlyOfCompanionApp: true
+        WKCompanionAppBundleIdentifier: com.aungmyokyaw.civictask
 
   CivicTaskWatchWidgets:
     type: app-extension
@@ -192,6 +195,20 @@ targets:
         CivicTaskAppGroupID: group.com.aungmyokyaw.civictask
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  CivicTaskiOSUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Tests/CivicTaskiOSUITests
+    dependencies:
+      - target: CivicTaskiOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aungmyokyaw.civictask.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: CivicTaskiOS
 
   CivicTaskPersistenceTests:
     type: bundle.unit-test
@@ -225,6 +242,10 @@ schemes:
       targets:
         CivicTaskiOS: all
         CivicTaskiOSWidgets: all
+        CivicTaskiOSUITests: [test]
+    test:
+      targets:
+        - CivicTaskiOSUITests
   CivicTaskWatch:
     build:
       targets:

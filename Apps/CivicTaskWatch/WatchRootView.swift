@@ -76,6 +76,7 @@ struct WatchRootView: View {
                 } label: {
                     Image(systemName: "plus")
                 }
+                .accessibilityLabel("Quick Capture")
             }
         }
     }

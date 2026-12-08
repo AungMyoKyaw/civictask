@@ -8,3 +8,4 @@ DerivedData/
 Signing.xcconfig
 .env
 .env.*
+.audit/

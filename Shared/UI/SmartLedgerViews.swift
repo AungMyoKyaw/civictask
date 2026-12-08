@@ -67,23 +67,19 @@ public struct TodayLedgerView: View {
                     }
                 }
 
-                Button {
-                    nav.openQuickAdd(prefill: "")
-                } label: {
-                    HStack(spacing: 8) {
-                        Image(systemName: "plus")
-                            .font(.system(size: 12, weight: .semibold))
-                        Text("Add task to Today")
-                            .font(.system(size: 13.5, weight: .medium))
-                    }
-                    .foregroundStyle(palette.inkTertiary)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 10)
-                }
-                .buttonStyle(.plain)
+                InlineTaskComposerRow(
+                    nav: nav,
+                    defaultStartDate: Calendar.current.startOfDay(for: Date()),
+                    placeholder: "New Task"
+                )
             }
             .padding(.horizontal, 20)
-            .padding(.vertical, 16)
+            .padding(.top, 16)
+            #if os(iOS)
+            .padding(.bottom, 96)
+            #else
+            .padding(.bottom, 16)
+            #endif
         }
         .background(palette.canvas)
         .task {
@@ -224,9 +220,20 @@ public struct InboxLedgerView: View {
                         )
                     }
                 }
+
+                InlineTaskComposerRow(
+                    nav: nav,
+                    defaultStartDate: nil,
+                    placeholder: "New Inbox Task"
+                )
             }
             .padding(.horizontal, 20)
-            .padding(.vertical, 16)
+            .padding(.top, 16)
+            #if os(iOS)
+            .padding(.bottom, 96)
+            #else
+            .padding(.bottom, 16)
+            #endif
         }
         .background(palette.canvas)
     }
@@ -294,9 +301,20 @@ public struct UpcomingLedgerView: View {
                         }
                     }
                 }
+
+                InlineTaskComposerRow(
+                    nav: nav,
+                    defaultStartDate: Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: Date())),
+                    placeholder: "New Upcoming Task"
+                )
             }
             .padding(.horizontal, 20)
-            .padding(.vertical, 16)
+            .padding(.top, 16)
+            #if os(iOS)
+            .padding(.bottom, 96)
+            #else
+            .padding(.bottom, 16)
+            #endif
         }
         .background(palette.canvas)
     }
@@ -490,8 +508,12 @@ public struct ProjectLedgerView: View {
                 Spacer()
 
                 Picker("Layout", selection: $nav.projectViewMode) {
-                    Image(systemName: "list.bullet").tag(ViewDisplayMode.list)
-                    Image(systemName: "square.grid.2x2").tag(ViewDisplayMode.kanban)
+                    Image(systemName: "list.bullet")
+                        .accessibilityLabel("List view")
+                        .tag(ViewDisplayMode.list)
+                    Image(systemName: "square.grid.2x2")
+                        .accessibilityLabel("Kanban board")
+                        .tag(ViewDisplayMode.kanban)
                 }
                 .pickerStyle(.segmented)
                 .frame(width: 96)
@@ -520,7 +542,11 @@ public struct ProjectLedgerView: View {
 
             HStack(spacing: 10) {
                 Button {
-                    nav.openQuickAdd(prefill: "", defaultProjectID: project.id)
+                    if nav.projectViewMode == .list {
+                        nav.triggerNewTask(prefill: "", defaultProjectID: project.id)
+                    } else {
+                        nav.openQuickAdd(prefill: "", defaultProjectID: project.id)
+                    }
                 } label: {
                     Label("Add Task", systemImage: "plus")
                         .font(CivicTypography.microBadge)
@@ -578,9 +604,21 @@ public struct ProjectLedgerView: View {
                         row(for: task, service: service)
                     }
                 }
+
+                InlineTaskComposerRow(
+                    nav: nav,
+                    defaultProject: project,
+                    defaultStartDate: nil,
+                    placeholder: "New Task in \(project.title)"
+                )
             }
             .padding(.horizontal, 20)
-            .padding(.vertical, 14)
+            .padding(.top, 14)
+            #if os(iOS)
+            .padding(.bottom, 96)
+            #else
+            .padding(.bottom, 14)
+            #endif
         }
     }
 

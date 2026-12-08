@@ -43,6 +43,7 @@ struct MacMenuBarPopoverView: View {
                         .foregroundStyle(palette.cobalt)
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Add Quick Task")
                 .disabled(quickText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
 

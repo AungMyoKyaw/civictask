@@ -25,6 +25,8 @@ public final class CivicNavigationState {
     public var isQuickAddPresented: Bool = false
     public var quickAddPrefill: String = ""
     public var quickAddDefaultProjectID: UUID?
+    public var inlineComposerTrigger: Int = 0
+    public var inlineComposerPrefill: String = ""
     public var isInspectorVisible: Bool = false
     public var isCommandPalettePresented: Bool = false
     public var isNewProjectSheetPresented: Bool = false
@@ -34,6 +36,24 @@ public final class CivicNavigationState {
     public var undoToastMessage: String?
 
     public init() {}
+
+    public var supportsInlineCapture: Bool {
+        switch selectedDestination {
+        case .today, .inbox, .upcoming, .project:
+            return true
+        default:
+            return false
+        }
+    }
+
+    public func triggerNewTask(prefill: String = "", defaultProjectID: UUID? = nil, forceSheet: Bool = false) {
+        if !forceSheet && supportsInlineCapture {
+            inlineComposerPrefill = prefill
+            inlineComposerTrigger += 1
+        } else {
+            openQuickAdd(prefill: prefill, defaultProjectID: defaultProjectID)
+        }
+    }
 
     public func openQuickAdd(prefill: String = "", defaultProjectID: UUID? = nil) {
         quickAddPrefill = prefill

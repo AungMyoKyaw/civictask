@@ -126,13 +126,13 @@ public extension Color {
 }
 
 public enum CivicTypography {
-    public static let screenTitle = Font.system(size: 24, weight: .bold, design: .default)
-    public static let sectionHeader = Font.system(size: 11, weight: .bold, design: .monospaced)
-    public static let taskTitle = Font.system(size: 14, weight: .medium, design: .default)
-    public static let noteBody = Font.system(size: 14, weight: .regular, design: .default)
-    public static let ledgerMeta = Font.system(size: 11, weight: .medium, design: .monospaced)
-    public static let microBadge = Font.system(size: 10, weight: .semibold, design: .monospaced)
-    public static let timerHero = Font.system(size: 28, weight: .bold, design: .monospaced)
+    public static let screenTitle = Font.title2.weight(.bold)
+    public static let sectionHeader = Font.caption2.weight(.bold).monospaced()
+    public static let taskTitle = Font.subheadline.weight(.medium)
+    public static let noteBody = Font.subheadline
+    public static let ledgerMeta = Font.caption2.weight(.medium).monospaced()
+    public static let microBadge = Font.caption2.weight(.semibold).monospaced()
+    public static let timerHero = Font.title.weight(.bold).monospaced()
 }
 
 public struct CivicCheckbox: View {
@@ -172,7 +172,11 @@ public struct CivicCheckbox: View {
                         .frame(width: size, height: size)
                 }
             }
+            #if os(iOS)
+            .frame(minWidth: max(size, 44), minHeight: max(size, 44))
+            #else
             .frame(minWidth: max(size, 28), minHeight: max(size, 28))
+            #endif
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

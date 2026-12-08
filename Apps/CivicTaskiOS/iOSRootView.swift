@@ -40,6 +40,7 @@ struct iOSRootView: View {
                                 } label: {
                                     Image(systemName: "magnifyingglass")
                                 }
+                                .accessibilityLabel("Command Palette")
                             }
                         }
                 }
@@ -123,12 +124,25 @@ struct iOSRootView: View {
                 .tag(4)
             }
             .tint(palette.cobalt)
+            .onChange(of: activeTab) { _, tab in
+                switch tab {
+                case 0: nav.selectedDestination = .today
+                case 1: nav.selectedDestination = .inbox
+                case 2: nav.selectedDestination = .upcoming
+                case 4: nav.selectedDestination = .settings
+                default: break
+                }
+            }
 
             VStack(alignment: .trailing, spacing: 10) {
                 UndoToastBar(nav: nav, palette: palette)
 
                 Button {
-                    nav.openQuickAdd()
+                    if activeTab == 0 || activeTab == 1 || activeTab == 2 {
+                        nav.triggerNewTask()
+                    } else {
+                        nav.openQuickAdd()
+                    }
                 } label: {
                     Image(systemName: "plus")
                         .font(.system(size: 22, weight: .bold))
@@ -219,6 +233,7 @@ struct iOSProjectsListView: View {
                 } label: {
                     Image(systemName: "folder.badge.plus")
                 }
+                .accessibilityLabel("New Project")
             }
         }
     }

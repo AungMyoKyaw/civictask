@@ -310,6 +310,7 @@ public struct TaskInspectorView: View {
                             .foregroundStyle(palette.inkTertiary)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel("Delete subtask \(sub.title)")
                 }
             }
 

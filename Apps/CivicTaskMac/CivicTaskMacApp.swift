@@ -32,7 +32,7 @@ struct CivicTaskMacApp: App {
         .commands {
             CommandGroup(after: .newItem) {
                 Button("New Task") {
-                    nav.openQuickAdd()
+                    nav.triggerNewTask()
                 }
                 .keyboardShortcut("n", modifiers: .command)
 

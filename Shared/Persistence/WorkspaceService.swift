@@ -22,9 +22,15 @@ public final class WorkspaceService {
     @discardableResult
     public func createTask(
         fromNaturalLanguage input: String,
+        notes: String = "",
         defaultProject: ProjectItem? = nil,
         defaultHeading: SectionHeading? = nil,
         defaultStartDate: Date? = nil,
+        explicitDeadline: Date? = nil,
+        explicitIsEvening: Bool? = nil,
+        explicitIsUrgentAlarm: Bool? = nil,
+        explicitPriority: TaskPriority? = nil,
+        extraTags: [String] = [],
         ignoredTokenIDs: Set<String> = []
     ) -> TaskItem {
         let draft = parser.parse(input, ignoredTokenIDs: ignoredTokenIDs)
@@ -36,24 +42,44 @@ public final class WorkspaceService {
         }
 
         let resolvedStart = draft.startDate ?? defaultStartDate
-        let status: TaskStatus = (project == nil && resolvedStart == nil && draft.deadline == nil) ? .inbox : .active
+        let resolvedDeadline = explicitDeadline ?? draft.deadline
+        let resolvedEvening = explicitIsEvening ?? draft.isEvening
+        let resolvedUrgent = explicitIsUrgentAlarm ?? draft.isUrgentAlarm
+        let resolvedPriority: TaskPriority = {
+            if let explicitPriority, explicitPriority != .none {
+                return explicitPriority
+            }
+            return draft.priority
+        }()
+        let status: TaskStatus = (project == nil && resolvedStart == nil && resolvedDeadline == nil) ? .inbox : .active
 
         let item = TaskItem(
             title: draft.cleanTitle.isEmpty ? "Untitled Task" : draft.cleanTitle,
+            notes: notes.trimmingCharacters(in: .whitespacesAndNewlines),
             status: status,
             startDate: resolvedStart,
-            deadline: draft.deadline,
-            isEvening: draft.isEvening,
-            isUrgentAlarm: draft.isUrgentAlarm,
-            priority: draft.priority,
+            deadline: resolvedDeadline,
+            isEvening: resolvedEvening,
+            isUrgentAlarm: resolvedUrgent,
+            priority: resolvedPriority,
             recurrence: draft.recurrence,
             sortOrder: nextSortOrder(),
             project: project,
             heading: project?.id == defaultHeading?.project?.id ? defaultHeading : nil
         )
 
-        if !draft.tags.isEmpty {
-            item.tags = draft.tags.map { findOrCreateTag(named: $0) }
+        var mergedTagNames: [String] = []
+        var seen = Set<String>()
+        for raw in draft.tags + extraTags {
+            let cleaned = raw.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: "@#")))
+            let key = cleaned.lowercased()
+            if !cleaned.isEmpty && !seen.contains(key) {
+                seen.insert(key)
+                mergedTagNames.append(cleaned)
+            }
+        }
+        if !mergedTagNames.isEmpty {
+            item.tags = mergedTagNames.map { findOrCreateTag(named: $0) }
         }
 
         modelContext.insert(item)

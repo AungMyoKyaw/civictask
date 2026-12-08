@@ -20,5 +20,11 @@
 	<string>1</string>
 	<key>CivicTaskAppGroupID</key>
 	<string>group.com.aungmyokyaw.civictask</string>
+	<key>WKApplication</key>
+	<true/>
+	<key>WKCompanionAppBundleIdentifier</key>
+	<string>com.aungmyokyaw.civictask</string>
+	<key>WKRunsIndependentlyOfCompanionApp</key>
+	<true/>
 </dict>
 </plist>
