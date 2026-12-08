@@ -2,7 +2,7 @@
 
 Native **macOS**, **iOS**, and **watchOS** task manager built with Swift and SwiftUI — **100% free for personal use and public-good initiatives**.
 
-> **Current Status:** Specification & Architecture Phase (`docs-only`). Source code scaffolding is intentionally deferred until PRD and architecture review are complete.
+> **Current Status:** Implemented across macOS (`CivicTaskMac`), iOS (`CivicTaskiOS`), and standalone watchOS (`CivicTaskWatch`) with shared `TaskCore` Swift 6 package, WidgetKit extensions, Focus Live Activities, AlarmKit urgent alarms, EventKit Calendar/Reminders bridge, VectorCraft App Icon, and zero-warning XcodeGen builds.
 
 ## Core Mission
 

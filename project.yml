@@ -1,0 +1,205 @@
+name: CivicTask
+options:
+  bundleIdPrefix: com.aungmyokyaw
+  deploymentTarget:
+    macOS: "15.0"
+    iOS: "18.0"
+    watchOS: "11.0"
+  createIntermediateGroups: true
+  xcodeVersion: "16.0"
+
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+
+packages:
+  TaskCore:
+    path: Packages/TaskCore
+
+targets:
+  CivicTaskMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Shared/DesignSystem
+      - path: Shared/Persistence
+      - path: Shared/Bridges
+      - path: Shared/Intents
+      - path: Shared/UI
+      - path: Apps/CivicTaskMac
+      - path: Config/PrivacyInfo.xcprivacy
+    dependencies:
+      - package: TaskCore
+      - target: CivicTaskMacWidgets
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aungmyokyaw.civictask.mac
+        CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskMac.entitlements
+        INFOPLIST_KEY_CFBundleDisplayName: CivicTask
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: CivicTask displays your Apple Calendar schedule alongside Today tasks and creates optional time-blocks.
+        INFOPLIST_KEY_NSRemindersFullAccessUsageDescription: CivicTask optionally syncs tasks with your chosen Apple Reminders list.
+    info:
+      path: Apps/CivicTaskMac/Info.plist
+      properties:
+        CivicTaskAppGroupID: group.com.aungmyokyaw.civictask
+        CKSharingSupported: true
+        CFBundleURLTypes:
+          - CFBundleURLName: com.aungmyokyaw.civictask
+            CFBundleURLSchemes:
+              - civictask
+
+  CivicTaskMacWidgets:
+    type: app-extension
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Shared/DesignSystem
+      - path: Shared/Persistence
+      - path: Shared/Bridges
+      - path: Shared/Intents
+      - path: Apps/CivicTaskMacWidgets
+    dependencies:
+      - package: TaskCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aungmyokyaw.civictask.mac.widgets
+        CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskWidget.entitlements
+    info:
+      path: Apps/CivicTaskMacWidgets/Info.plist
+      properties:
+        CivicTaskAppGroupID: group.com.aungmyokyaw.civictask
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  CivicTaskiOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Shared/DesignSystem
+      - path: Shared/Persistence
+      - path: Shared/Bridges
+      - path: Shared/Intents
+      - path: Shared/UI
+      - path: Apps/CivicTaskiOS
+      - path: Config/PrivacyInfo.xcprivacy
+    dependencies:
+      - package: TaskCore
+      - target: CivicTaskiOSWidgets
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aungmyokyaw.civictask
+        CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskiOS.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_CFBundleDisplayName: CivicTask
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: CivicTask displays your Apple Calendar schedule alongside Today tasks and creates optional time-blocks.
+        INFOPLIST_KEY_NSRemindersFullAccessUsageDescription: CivicTask optionally syncs tasks with your chosen Apple Reminders list.
+    info:
+      path: Apps/CivicTaskiOS/Info.plist
+      properties:
+        CivicTaskAppGroupID: group.com.aungmyokyaw.civictask
+        CKSharingSupported: true
+        NSSupportsLiveActivities: true
+        NSAlarmKitUsageDescription: CivicTask uses AlarmKit to trigger urgent deadline alarms that break through Focus and Silent modes.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.aungmyokyaw.civictask
+            CFBundleURLSchemes:
+              - civictask
+
+  CivicTaskiOSWidgets:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Shared/DesignSystem
+      - path: Shared/Persistence
+      - path: Shared/Bridges
+      - path: Shared/Intents
+      - path: Apps/CivicTaskiOSWidgets
+    dependencies:
+      - package: TaskCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aungmyokyaw.civictask.widgets
+        CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskWidget.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+    info:
+      path: Apps/CivicTaskiOSWidgets/Info.plist
+      properties:
+        CivicTaskAppGroupID: group.com.aungmyokyaw.civictask
+        NSSupportsLiveActivities: true
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  CivicTaskWatch:
+    type: application
+    platform: watchOS
+    deploymentTarget: "11.0"
+    sources:
+      - path: Shared/DesignSystem
+      - path: Shared/Persistence
+      - path: Shared/Bridges
+      - path: Shared/Intents
+      - path: Apps/CivicTaskWatch
+      - path: Config/PrivacyInfo.xcprivacy
+    dependencies:
+      - package: TaskCore
+      - target: CivicTaskWatchWidgets
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aungmyokyaw.civictask.watchkitapp
+        CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskWatch.entitlements
+        INFOPLIST_KEY_CFBundleDisplayName: CivicTask
+        INFOPLIST_KEY_WKApplication: YES
+        INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: YES
+    info:
+      path: Apps/CivicTaskWatch/Info.plist
+      properties:
+        CivicTaskAppGroupID: group.com.aungmyokyaw.civictask
+
+  CivicTaskWatchWidgets:
+    type: app-extension
+    platform: watchOS
+    deploymentTarget: "11.0"
+    sources:
+      - path: Shared/DesignSystem
+      - path: Shared/Persistence
+      - path: Shared/Bridges
+      - path: Shared/Intents
+      - path: Apps/CivicTaskWatchWidgets
+    dependencies:
+      - package: TaskCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aungmyokyaw.civictask.watchkitapp.widgets
+        CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskWidget.entitlements
+    info:
+      path: Apps/CivicTaskWatchWidgets/Info.plist
+      properties:
+        CivicTaskAppGroupID: group.com.aungmyokyaw.civictask
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+schemes:
+  CivicTaskMac:
+    build:
+      targets:
+        CivicTaskMac: all
+        CivicTaskMacWidgets: all
+  CivicTaskiOS:
+    build:
+      targets:
+        CivicTaskiOS: all
+        CivicTaskiOSWidgets: all
+  CivicTaskWatch:
+    build:
+      targets:
+        CivicTaskWatch: all
+        CivicTaskWatchWidgets: all

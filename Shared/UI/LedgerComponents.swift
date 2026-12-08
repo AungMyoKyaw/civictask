@@ -1,0 +1,407 @@
+import SwiftData
+import SwiftUI
+import TaskCore
+
+public struct LedgerSectionHeader: View {
+    public let title: String
+    public let count: Int
+    public let accent: Color?
+    public let systemImage: String?
+    public let palette: CivicPalette
+
+    public init(
+        title: String,
+        count: Int,
+        accent: Color? = nil,
+        systemImage: String? = nil,
+        palette: CivicPalette
+    ) {
+        self.title = title
+        self.count = count
+        self.accent = accent
+        self.systemImage = systemImage
+        self.palette = palette
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                if let systemImage {
+                    Image(systemName: systemImage)
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(accent ?? palette.inkTertiary)
+                }
+                Text(title.uppercased())
+                    .font(CivicTypography.sectionHeader)
+                    .tracking(0.8)
+                    .foregroundStyle(accent ?? palette.inkSecondary)
+                Text("\(count)")
+                    .font(CivicTypography.microBadge)
+                    .foregroundStyle(palette.inkTertiary)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 1.5)
+                    .background(Capsule().fill(palette.surfaceSubtle))
+                Spacer()
+            }
+            Rectangle()
+                .fill(palette.hairline)
+                .frame(height: 1)
+        }
+        .padding(.top, 14)
+        .padding(.bottom, 4)
+    }
+}
+
+public struct TaskLedgerRow: View {
+    public let task: TaskItem
+    public let isSelected: Bool
+    public let palette: CivicPalette
+    public let onToggleComplete: () -> Void
+    public let onSelect: () -> Void
+    public let onReschedule: (QuickSchedulePreset) -> Void
+    public let onStartFocus: () -> Void
+    public let onDelete: () -> Void
+
+    public init(
+        task: TaskItem,
+        isSelected: Bool,
+        palette: CivicPalette,
+        onToggleComplete: @escaping () -> Void,
+        onSelect: @escaping () -> Void,
+        onReschedule: @escaping (QuickSchedulePreset) -> Void,
+        onStartFocus: @escaping () -> Void,
+        onDelete: @escaping () -> Void
+    ) {
+        self.task = task
+        self.isSelected = isSelected
+        self.palette = palette
+        self.onToggleComplete = onToggleComplete
+        self.onSelect = onSelect
+        self.onReschedule = onReschedule
+        self.onStartFocus = onStartFocus
+        self.onDelete = onDelete
+    }
+
+    public var body: some View {
+        VStack(spacing: 0) {
+            HStack(alignment: .top, spacing: 10) {
+                CivicCheckbox(
+                    isCompleted: task.status == .completed,
+                    strokeColor: checkboxStrokeColor,
+                    emerald: palette.emerald,
+                    size: 19,
+                    action: onToggleComplete
+                )
+                .padding(.top, 1)
+
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Text(task.title)
+                            .font(CivicTypography.taskTitle)
+                            .foregroundStyle(task.status == .completed ? palette.inkTertiary : palette.inkPrimary)
+                            .strikethrough(task.status == .completed, color: palette.inkTertiary)
+                            .lineLimit(2)
+
+                        Spacer(minLength: 8)
+
+                        if let deadline = task.deadline {
+                            let isOverdue = deadline < Calendar.current.startOfDay(for: Date()) && !task.status.isClosed
+                            CivicPill(
+                                "Due " + NaturalLanguageParser.shortDateLabel(deadline),
+                                foreground: palette.crimson,
+                                background: palette.crimsonSoft,
+                                border: isOverdue ? palette.crimson.opacity(0.45) : nil,
+                                systemImage: "flag.fill"
+                            )
+                        }
+                    }
+
+                    if hasMetadata {
+                        FlowMetaRow(spacing: 6) {
+                            if task.isUrgentAlarm {
+                                CivicPill(
+                                    "Alarm",
+                                    foreground: palette.crimson,
+                                    background: palette.crimsonSoft,
+                                    systemImage: "bell.badge"
+                                )
+                            }
+                            if task.isEvening {
+                                CivicPill(
+                                    "Evening",
+                                    foreground: palette.amber,
+                                    background: palette.amberSoft,
+                                    systemImage: "moon.stars"
+                                )
+                            }
+                            if let startDate = task.startDate, !Calendar.current.isDateInToday(startDate) {
+                                CivicPill(
+                                    NaturalLanguageParser.shortDateLabel(startDate),
+                                    foreground: palette.inkSecondary,
+                                    background: palette.surfaceSubtle,
+                                    systemImage: "calendar"
+                                )
+                            }
+                            if let project = task.project {
+                                CivicPill(
+                                    "#\(project.title)",
+                                    foreground: palette.inkSecondary,
+                                    background: palette.surfaceSubtle
+                                )
+                            }
+                            if let badge = task.priority.shortBadge {
+                                CivicPill(
+                                    badge,
+                                    foreground: palette.color(for: task.priority),
+                                    background: palette.surfaceSubtle
+                                )
+                            }
+                            if let rule = task.recurrence {
+                                CivicPill(
+                                    rule.humanSummary,
+                                    foreground: palette.inkTertiary,
+                                    background: palette.surfaceSubtle,
+                                    systemImage: "arrow.trianglehead.2.clockwise"
+                                )
+                            }
+                            let subTotal = (task.subtasks ?? []).count
+                            if subTotal > 0 {
+                                CivicPill(
+                                    "\(task.completedSubtaskCount)/\(subTotal)",
+                                    foreground: palette.inkSecondary,
+                                    background: palette.surfaceSubtle,
+                                    systemImage: "checklist"
+                                )
+                            }
+                            ForEach((task.tags ?? []).prefix(3), id: \.id) { tag in
+                                Text("@\(tag.name)")
+                                    .font(CivicTypography.microBadge)
+                                    .foregroundStyle(palette.inkTertiary)
+                            }
+                        }
+                    }
+                }
+                .contentShape(Rectangle())
+                .onTapGesture(perform: onSelect)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .background(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(isSelected ? palette.cobaltSoft.opacity(0.65) : .clear)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .strokeBorder(isSelected ? palette.cobalt.opacity(0.35) : .clear, lineWidth: 1)
+            )
+
+            Rectangle()
+                .fill(palette.hairline)
+                .frame(height: 1)
+                .padding(.leading, 40)
+        }
+        .contextMenu {
+            Button(action: onToggleComplete) {
+                Label(task.status == .completed ? "Reopen Task" : "Complete Task", systemImage: "checkmark.circle")
+            }
+            Button(action: onStartFocus) {
+                Label("Start Focus Session", systemImage: "timer")
+            }
+            Divider()
+            Menu("Reschedule") {
+                ForEach(QuickSchedulePreset.allCases) { preset in
+                    Button(preset.label) {
+                        onReschedule(preset)
+                    }
+                }
+            }
+            Divider()
+            Button(role: .destructive, action: onDelete) {
+                Label("Delete Task", systemImage: "trash")
+            }
+        }
+    }
+
+    private var checkboxStrokeColor: Color {
+        if task.isUrgentAlarm || task.priority == .high {
+            return palette.crimson
+        }
+        if task.priority == .medium {
+            return palette.amber
+        }
+        return palette.inkTertiary
+    }
+
+    private var hasMetadata: Bool {
+        task.isUrgentAlarm
+            || task.isEvening
+            || (task.startDate != nil && !Calendar.current.isDateInToday(task.startDate!))
+            || task.project != nil
+            || task.priority != .none
+            || task.recurrence != nil
+            || !(task.subtasks ?? []).isEmpty
+            || !(task.tags ?? []).isEmpty
+    }
+}
+
+public struct FlowMetaRow<Content: View>: View {
+    public let spacing: CGFloat
+    @ViewBuilder public let content: () -> Content
+
+    public init(spacing: CGFloat = 6, @ViewBuilder content: @escaping () -> Content) {
+        self.spacing = spacing
+        self.content = content
+    }
+
+    public var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: spacing) {
+                content()
+            }
+        }
+    }
+}
+
+public struct FocusBannerBar: View {
+    public let palette: CivicPalette
+    @State private var focus = FocusTimerStore.shared
+
+    public init(palette: CivicPalette) {
+        self.palette = palette
+    }
+
+    public var body: some View {
+        if focus.isActive {
+            HStack(spacing: 12) {
+                Image(systemName: "timer")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(palette.amber)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(focus.activeTaskTitle)
+                        .font(CivicTypography.taskTitle)
+                        .foregroundStyle(palette.inkPrimary)
+                        .lineLimit(1)
+                    if !focus.activeProjectTitle.isEmpty {
+                        Text("#\(focus.activeProjectTitle)")
+                            .font(CivicTypography.microBadge)
+                            .foregroundStyle(palette.inkSecondary)
+                    }
+                }
+
+                Spacer()
+
+                Text(focus.formattedRemaining)
+                    .font(CivicTypography.ledgerMeta)
+                    .monospacedDigit()
+                    .foregroundStyle(palette.amber)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(Capsule().fill(palette.amberSoft))
+
+                Button {
+                    focus.togglePause()
+                } label: {
+                    Image(systemName: focus.state == .running ? "pause.fill" : "play.fill")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(palette.inkPrimary)
+                        .frame(width: 28, height: 28)
+                        .background(Circle().fill(palette.surfaceSubtle))
+                }
+                .buttonStyle(.plain)
+
+                Button {
+                    focus.stop()
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(palette.inkSecondary)
+                        .frame(width: 28, height: 28)
+                        .background(Circle().fill(palette.surfaceSubtle))
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .background(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(palette.surface)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .strokeBorder(palette.amber.opacity(0.45), lineWidth: 1)
+            )
+        }
+    }
+}
+
+public struct CalendarOverlayStrip: View {
+    public let events: [CalendarOverlayEvent]
+    public let palette: CivicPalette
+    public let onRequestAccess: () -> Void
+    public let isAuthorized: Bool
+
+    public init(
+        events: [CalendarOverlayEvent],
+        palette: CivicPalette,
+        isAuthorized: Bool,
+        onRequestAccess: @escaping () -> Void
+    ) {
+        self.events = events
+        self.palette = palette
+        self.isAuthorized = isAuthorized
+        self.onRequestAccess = onRequestAccess
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Label("APPLE CALENDAR TODAY", systemImage: "calendar")
+                    .font(CivicTypography.sectionHeader)
+                    .foregroundStyle(palette.inkSecondary)
+                Spacer()
+                if !isAuthorized {
+                    Button("Connect Calendar", action: onRequestAccess)
+                        .font(CivicTypography.microBadge)
+                        .foregroundStyle(palette.cobalt)
+                        .buttonStyle(.plain)
+                } else {
+                    Text("\(events.count) events")
+                        .font(CivicTypography.microBadge)
+                        .foregroundStyle(palette.inkTertiary)
+                }
+            }
+
+            if isAuthorized && !events.isEmpty {
+                VStack(spacing: 4) {
+                    ForEach(events.prefix(4)) { ev in
+                        HStack(spacing: 10) {
+                            Text(ev.timeLabel)
+                                .font(CivicTypography.ledgerMeta)
+                                .foregroundStyle(palette.cobalt)
+                                .frame(width: 52, alignment: .leading)
+                            Text(ev.title)
+                                .font(.system(size: 13))
+                                .foregroundStyle(palette.inkPrimary)
+                                .lineLimit(1)
+                            Spacer()
+                            Text(ev.calendarTitle)
+                                .font(CivicTypography.microBadge)
+                                .foregroundStyle(palette.inkTertiary)
+                        }
+                        .padding(.vertical, 3)
+                    }
+                }
+            }
+        }
+        .padding(12)
+        .background(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(palette.surfaceSubtle.opacity(0.75))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .strokeBorder(palette.hairline, lineWidth: 1)
+        )
+    }
+}

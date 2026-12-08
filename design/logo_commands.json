@@ -1,0 +1,313 @@
+[
+  {
+    "command": "file.new",
+    "params": {
+      "name": "CivicTask Logo",
+      "width": 1024,
+      "height": 1024,
+      "units": "Pixels",
+      "colorMode": "rgb",
+      "backgroundContents": "transparent"
+    }
+  },
+  {
+    "command": "shape.rectangle",
+    "params": {
+      "x": 0,
+      "y": 0,
+      "width": 1024,
+      "height": 1024
+    }
+  },
+  {
+    "command": "paint.setStroke",
+    "params": {
+      "none": true
+    }
+  },
+  {
+    "command": "paint.setFill",
+    "params": {
+      "gradient": {
+        "kind": "linear",
+        "angle": -45,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#236BB5"
+          },
+          {
+            "offset": 0.55,
+            "color": "#1D5B9B"
+          },
+          {
+            "offset": 1,
+            "color": "#123A66"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "command": "shape.rectangle",
+    "params": {
+      "x": 204,
+      "y": 202,
+      "width": 640,
+      "height": 676,
+      "radius": 112
+    }
+  },
+  {
+    "command": "paint.setStroke",
+    "params": {
+      "none": true
+    }
+  },
+  {
+    "command": "paint.setFill",
+    "params": {
+      "color": "#0D2B4C"
+    }
+  },
+  {
+    "command": "shape.rectangle",
+    "params": {
+      "x": 184,
+      "y": 164,
+      "width": 656,
+      "height": 696,
+      "radius": 112
+    }
+  },
+  {
+    "command": "paint.setStroke",
+    "params": {
+      "none": true
+    }
+  },
+  {
+    "command": "paint.setFill",
+    "params": {
+      "gradient": {
+        "kind": "linear",
+        "angle": -90,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#FFFFFF"
+          },
+          {
+            "offset": 1,
+            "color": "#F5F2EB"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "command": "shape.rectangle",
+    "params": {
+      "x": 268,
+      "y": 244,
+      "width": 224,
+      "height": 34,
+      "radius": 17
+    }
+  },
+  {
+    "command": "paint.setStroke",
+    "params": {
+      "none": true
+    }
+  },
+  {
+    "command": "paint.setFill",
+    "params": {
+      "color": "#1D5B9B"
+    }
+  },
+  {
+    "command": "shape.ellipse",
+    "params": {
+      "x": 710,
+      "y": 241,
+      "width": 40,
+      "height": 40
+    }
+  },
+  {
+    "command": "paint.setStroke",
+    "params": {
+      "none": true
+    }
+  },
+  {
+    "command": "paint.setFill",
+    "params": {
+      "color": "#D98A00"
+    }
+  },
+  {
+    "command": "shape.rectangle",
+    "params": {
+      "x": 268,
+      "y": 316,
+      "width": 488,
+      "height": 8,
+      "radius": 4
+    }
+  },
+  {
+    "command": "paint.setStroke",
+    "params": {
+      "none": true
+    }
+  },
+  {
+    "command": "paint.setFill",
+    "params": {
+      "color": "#E2DFD7"
+    }
+  },
+  {
+    "command": "shape.rectangle",
+    "params": {
+      "x": 268,
+      "y": 374,
+      "width": 320,
+      "height": 24,
+      "radius": 12
+    }
+  },
+  {
+    "command": "paint.setStroke",
+    "params": {
+      "none": true
+    }
+  },
+  {
+    "command": "paint.setFill",
+    "params": {
+      "color": "#C9C4B8"
+    }
+  },
+  {
+    "command": "shape.rectangle",
+    "params": {
+      "x": 268,
+      "y": 432,
+      "width": 220,
+      "height": 20,
+      "radius": 10
+    }
+  },
+  {
+    "command": "paint.setStroke",
+    "params": {
+      "none": true
+    }
+  },
+  {
+    "command": "paint.setFill",
+    "params": {
+      "color": "#E2DFD7"
+    }
+  },
+  {
+    "command": "shape.rectangle",
+    "params": {
+      "x": 268,
+      "y": 500,
+      "width": 140,
+      "height": 20,
+      "radius": 10
+    }
+  },
+  {
+    "command": "paint.setStroke",
+    "params": {
+      "none": true
+    }
+  },
+  {
+    "command": "paint.setFill",
+    "params": {
+      "color": "#E2DFD7"
+    }
+  },
+  {
+    "command": "shape.ellipse",
+    "params": {
+      "x": 436,
+      "y": 454,
+      "width": 404,
+      "height": 404
+    }
+  },
+  {
+    "command": "paint.setStroke",
+    "params": {
+      "none": true
+    }
+  },
+  {
+    "command": "paint.setFill",
+    "params": {
+      "color": "#FAF9F6"
+    }
+  },
+  {
+    "command": "shape.ellipse",
+    "params": {
+      "x": 464,
+      "y": 482,
+      "width": 348,
+      "height": 348
+    }
+  },
+  {
+    "command": "paint.setStroke",
+    "params": {
+      "none": true
+    }
+  },
+  {
+    "command": "paint.setFill",
+    "params": {
+      "gradient": {
+        "kind": "linear",
+        "angle": -45,
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#28995F"
+          },
+          {
+            "offset": 1,
+            "color": "#17633C"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "command": "path.create",
+    "params": {
+      "closed": true,
+      "d": "M 548 666 L 614 732 L 742 588 L 706 556 L 614 660 L 584 630 Z"
+    }
+  },
+  {
+    "command": "paint.setStroke",
+    "params": {
+      "none": true
+    }
+  },
+  {
+    "command": "paint.setFill",
+    "params": {
+      "color": "#FFFFFF"
+    }
+  }
+]

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="linear-gradient-1" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#236bb5"/>
+      <stop offset="0.55" stop-color="#1d5b9b"/>
+      <stop offset="1" stop-color="#123a66"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="512" y1="164" x2="512" y2="860" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f5f2eb"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="464" y1="482" x2="812" y2="830" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#28995f"/>
+      <stop offset="1" stop-color="#17633c"/>
+    </linearGradient>
+  </defs>
+  <title>CivicTask Logo</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <rect x="0" y="0" width="1024" height="1024" fill="url(#linear-gradient-1)"/>
+    <path d="M316 202 L732 202 C793.856 202 844 252.144 844 314 L844 766 C844 827.856 793.856 878 732 878 L316 878 C254.144 878 204 827.856 204 766 L204 314 C204 252.144 254.144 202 316 202 Z" fill="#0d2b4c"/>
+    <path d="M296 164 L728 164 C789.856 164 840 214.144 840 276 L840 748 C840 809.856 789.856 860 728 860 L296 860 C234.144 860 184 809.856 184 748 L184 276 C184 214.144 234.144 164 296 164 Z" fill="url(#linear-gradient-2)"/>
+    <path d="M285 244 L475 244 C484.389 244 492 251.611 492 261 L492 261 C492 270.389 484.389 278 475 278 L285 278 C275.611 278 268 270.389 268 261 L268 261 C268 251.611 275.611 244 285 244 Z" fill="#1d5b9b"/>
+    <circle cx="730" cy="261" r="20" fill="#d98a00"/>
+    <path d="M272 316 L752 316 C754.209 316 756 317.791 756 320 L756 320 C756 322.209 754.209 324 752 324 L272 324 C269.791 324 268 322.209 268 320 L268 320 C268 317.791 269.791 316 272 316 Z" fill="#e2dfd7"/>
+    <path d="M280 374 L576 374 C582.627 374 588 379.373 588 386 L588 386 C588 392.627 582.627 398 576 398 L280 398 C273.373 398 268 392.627 268 386 L268 386 C268 379.373 273.373 374 280 374 Z" fill="#c9c4b8"/>
+    <path d="M278 432 L478 432 C483.523 432 488 436.477 488 442 L488 442 C488 447.523 483.523 452 478 452 L278 452 C272.477 452 268 447.523 268 442 L268 442 C268 436.477 272.477 432 278 432 Z" fill="#e2dfd7"/>
+    <path d="M278 500 L398 500 C403.523 500 408 504.477 408 510 L408 510 C408 515.523 403.523 520 398 520 L278 520 C272.477 520 268 515.523 268 510 L268 510 C268 504.477 272.477 500 278 500 Z" fill="#e2dfd7"/>
+    <circle cx="638" cy="656" r="202" fill="#faf9f6"/>
+    <circle cx="638" cy="656" r="174" fill="url(#linear-gradient-3)"/>
+    <polygon points="548,666 614,732 742,588 706,556 614,660 584,630" fill="#ffffff"/>
+  </g>
+</svg>

@@ -1,0 +1,225 @@
+import SwiftData
+import SwiftUI
+import TaskCore
+
+struct iOSRootView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.colorScheme) private var colorScheme
+
+    @Query(sort: \TaskItem.sortOrder) private var tasks: [TaskItem]
+    @Query(sort: \ProjectItem.sortOrder) private var projects: [ProjectItem]
+    @Query(sort: \SmartFilterItem.sortOrder) private var filters: [SmartFilterItem]
+
+    @Bindable var nav: CivicNavigationState
+    @State private var activeTab: Int = 0
+
+    private var palette: CivicPalette { CivicPalette.current(for: colorScheme) }
+
+    private var inspectedTaskBinding: Binding<TaskItem?> {
+        Binding(
+            get: {
+                guard let id = nav.selectedTaskID else { return nil }
+                return tasks.first(where: { $0.id == id })
+            },
+            set: { newTask in
+                nav.selectedTaskID = newTask?.id
+            }
+        )
+    }
+
+    var body: some View {
+        ZStack(alignment: .bottomTrailing) {
+            TabView(selection: $activeTab) {
+                NavigationStack {
+                    TodayLedgerView(nav: nav)
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbar {
+                            ToolbarItem(placement: .topBarTrailing) {
+                                Button {
+                                    nav.isCommandPalettePresented = true
+                                } label: {
+                                    Image(systemName: "magnifyingglass")
+                                }
+                            }
+                        }
+                }
+                .tabItem {
+                    Label("Today", systemImage: "star.fill")
+                }
+                .tag(0)
+
+                NavigationStack {
+                    InboxLedgerView(nav: nav)
+                        .navigationBarTitleDisplayMode(.inline)
+                }
+                .tabItem {
+                    Label("Inbox", systemImage: "tray")
+                }
+                .tag(1)
+
+                NavigationStack {
+                    UpcomingLedgerView(nav: nav)
+                        .navigationBarTitleDisplayMode(.inline)
+                }
+                .tabItem {
+                    Label("Upcoming", systemImage: "calendar")
+                }
+                .tag(2)
+
+                NavigationStack {
+                    iOSProjectsListView(nav: nav)
+                }
+                .tabItem {
+                    Label("Projects", systemImage: "folder")
+                }
+                .tag(3)
+
+                NavigationStack {
+                    List {
+                        Section("Smart Filters") {
+                            ForEach(filters) { filter in
+                                NavigationLink {
+                                    SmartFilterLedgerView(filter: filter, nav: nav)
+                                } label: {
+                                    Label(filter.name, systemImage: filter.iconName)
+                                }
+                            }
+                            Button {
+                                nav.isNewFilterSheetPresented = true
+                            } label: {
+                                Label("New Smart Filter", systemImage: "plus.circle")
+                                    .foregroundStyle(palette.cobalt)
+                            }
+                        }
+
+                        Section("Workspace") {
+                            NavigationLink {
+                                LogbookLedgerView(nav: nav)
+                            } label: {
+                                Label("Logbook", systemImage: "checkmark.circle")
+                            }
+                            NavigationLink {
+                                PublicGoodTemplatesView(nav: nav)
+                            } label: {
+                                Label("Public-Good Templates", systemImage: "sparkles")
+                            }
+                            NavigationLink {
+                                PortabilityView()
+                            } label: {
+                                Label("Open Data & Export", systemImage: "arrow.up.arrow.down.circle")
+                            }
+                            NavigationLink {
+                                SettingsAndIntegrationsView()
+                            } label: {
+                                Label("Settings & Integrations", systemImage: "gearshape")
+                            }
+                        }
+                    }
+                    .navigationTitle("More")
+                }
+                .tabItem {
+                    Label("More", systemImage: "ellipsis.circle")
+                }
+                .tag(4)
+            }
+            .tint(palette.cobalt)
+
+            VStack(alignment: .trailing, spacing: 10) {
+                UndoToastBar(nav: nav, palette: palette)
+
+                Button {
+                    nav.openQuickAdd()
+                } label: {
+                    Image(systemName: "plus")
+                        .font(.system(size: 22, weight: .bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 56, height: 56)
+                        .background(Circle().fill(palette.cobalt))
+                        .shadow(color: palette.cobalt.opacity(0.32), radius: 10, y: 4)
+                }
+                .accessibilityLabel("Quick Capture Task")
+                .padding(.trailing, 20)
+                .padding(.bottom, 64)
+            }
+        }
+        .sheet(isPresented: $nav.isQuickAddPresented) {
+            QuickAddView(
+                initialText: nav.quickAddPrefill,
+                defaultProjectID: nav.quickAddDefaultProjectID
+            )
+            .presentationDetents([.medium, .large])
+        }
+        .sheet(item: inspectedTaskBinding) { task in
+            NavigationStack {
+                TaskInspectorView(task: task) {
+                    nav.selectedTaskID = nil
+                }
+                .navigationTitle("Task Details")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Done") { nav.selectedTaskID = nil }
+                    }
+                }
+            }
+        }
+        .sheet(isPresented: $nav.isCommandPalettePresented) {
+            CommandPaletteView(nav: nav)
+                .presentationDetents([.medium, .large])
+        }
+        .sheet(isPresented: $nav.isNewProjectSheetPresented) {
+            NewProjectSheet(nav: nav)
+                .presentationDetents([.medium])
+        }
+        .sheet(isPresented: $nav.isNewFilterSheetPresented) {
+            NewSmartFilterSheet(nav: nav)
+                .presentationDetents([.medium])
+        }
+    }
+}
+
+struct iOSProjectsListView: View {
+    @Environment(\.colorScheme) private var colorScheme
+    @Query(sort: \ProjectItem.sortOrder) private var projects: [ProjectItem]
+    @Bindable var nav: CivicNavigationState
+
+    private var palette: CivicPalette { CivicPalette.current(for: colorScheme) }
+
+    var body: some View {
+        List {
+            ForEach(projects.filter { !$0.isArchived }) { project in
+                NavigationLink {
+                    ProjectLedgerView(project: project, nav: nav)
+                } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: project.iconName)
+                            .foregroundStyle(Color(hexString: project.colorHex))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(project.title)
+                                .font(.system(size: 15, weight: .medium))
+                            if let area = project.areaName, !area.isEmpty {
+                                Text(area)
+                                    .font(CivicTypography.microBadge)
+                                    .foregroundStyle(palette.inkTertiary)
+                            }
+                        }
+                        Spacer()
+                        Text("\(project.openTaskCount)")
+                            .font(CivicTypography.ledgerMeta)
+                            .foregroundStyle(palette.inkTertiary)
+                    }
+                }
+            }
+        }
+        .navigationTitle("Projects")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    nav.isNewProjectSheetPresented = true
+                } label: {
+                    Image(systemName: "folder.badge.plus")
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,1254 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		06A4FC6A9AAF8694901119FA /* CivicModelContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E979B35D0066239518B7C56B /* CivicModelContainer.swift */; };
+		0A9264BB245332FCC8701347 /* CivicTaskiOSWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 50921C8578815179751FEBD8 /* CivicTaskiOSWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		0ABCA12B53B211ED6C83C6C8 /* MacMainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C76229BB32FF77823EE49494 /* MacMainView.swift */; };
+		0D86648F36A1E717C2EEA1E5 /* CivicSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 776394DE763531B6851A1AE1 /* CivicSettings.swift */; };
+		0F8C244BBBEDF68239FC86BC /* SharedWorkspaceCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9F59660F46A9054B3D09166 /* SharedWorkspaceCoordinator.swift */; };
+		118695FDCF66D173471B4312 /* SharedWorkspaceCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9F59660F46A9054B3D09166 /* SharedWorkspaceCoordinator.swift */; };
+		13A28385A5F89263AB1A60EC /* NotificationAndAlarmBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADC7B673B68BA57D61C924EC /* NotificationAndAlarmBridge.swift */; };
+		141AF08BC94A8E4A04A03660 /* CivicSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 776394DE763531B6851A1AE1 /* CivicSettings.swift */; };
+		157E34CF7C005BFC270D1E4C /* CivicSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 776394DE763531B6851A1AE1 /* CivicSettings.swift */; };
+		18251B2E6EA83057968FDC95 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 85FB1EF1C87E4C3A696A4E69 /* PrivacyInfo.xcprivacy */; };
+		18C9E9C9A526EF1E438B5804 /* CivicModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3C6EF91FEAB2E453570E8E7 /* CivicModels.swift */; };
+		1E974EC7B4332118CBF2E58D /* LedgerComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8184B84C8FBEB72474978A8E /* LedgerComponents.swift */; };
+		1EA34C323B01F458395A7C47 /* CivicSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 776394DE763531B6851A1AE1 /* CivicSettings.swift */; };
+		205CAEFB1EF8AB6042A8D788 /* iOSRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 503A26B7719C28393003C646 /* iOSRootView.swift */; };
+		208EC74443112C541E65421B /* CivicModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3C6EF91FEAB2E453570E8E7 /* CivicModels.swift */; };
+		226F57A35C8710363E264454 /* CivicSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 776394DE763531B6851A1AE1 /* CivicSettings.swift */; };
+		28AD580C203862F1C21F954E /* NotificationAndAlarmBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADC7B673B68BA57D61C924EC /* NotificationAndAlarmBridge.swift */; };
+		2CA32E1C852CB5DAC32EF839 /* TaskCore in Frameworks */ = {isa = PBXBuildFile; productRef = B0E8333EEEB8893733B9419C /* TaskCore */; };
+		34D6EC39EC16D152FC32B317 /* CivicTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F7FE7BA9EEEDA8F177EDAB0 /* CivicTheme.swift */; };
+		35C4CD0556E4FB72CF404A1C /* CivicTaskIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0C16BFF4CD84BCA2212B2CF /* CivicTaskIntents.swift */; };
+		37FE7AEB98BD6F82223C8A0C /* EventKitBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FD149E58BB40E155A2CA88B /* EventKitBridge.swift */; };
+		39CF5C89E57C75C781D923E4 /* WatchRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3B4690BC4D103AC334123CA /* WatchRootView.swift */; };
+		3CF07D5A38D1A57FB13D9272 /* CivicTaskWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32E15AB1145F111E02498562 /* CivicTaskWatchApp.swift */; };
+		49F92B7678A4820DB323D69C /* LedgerComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8184B84C8FBEB72474978A8E /* LedgerComponents.swift */; };
+		4A650F5FB3D9A77C8A045011 /* TaskCore in Frameworks */ = {isa = PBXBuildFile; productRef = 44B95B6B4D9428DBC433CBFB /* TaskCore */; };
+		4B8DA3B3C7218FA548A3CB37 /* QuickAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BFA8B6AC1EC6D2FF8C0851 /* QuickAddView.swift */; };
+		4C3A196E017AEC0844E2788D /* NotificationAndAlarmBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADC7B673B68BA57D61C924EC /* NotificationAndAlarmBridge.swift */; };
+		4E684B50E89A6658041A5779 /* CivicModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3C6EF91FEAB2E453570E8E7 /* CivicModels.swift */; };
+		4F5C5ABA026F626A182C4ED5 /* CivicModelContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E979B35D0066239518B7C56B /* CivicModelContainer.swift */; };
+		53203263CC781F4A375ADCF4 /* CivicTaskMacWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 175153A2EF17D93DD8D4AF9E /* CivicTaskMacWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		53FE72E65FCD9F00C7FA3084 /* CivicModelContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E979B35D0066239518B7C56B /* CivicModelContainer.swift */; };
+		58BA7AC2DDD495BB4624425E /* EventKitBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FD149E58BB40E155A2CA88B /* EventKitBridge.swift */; };
+		5BB4A99320F54691EDBABCE5 /* CivicTaskIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0C16BFF4CD84BCA2212B2CF /* CivicTaskIntents.swift */; };
+		5E960149E89D623D997AE858 /* FocusTimerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F5C2152E758073E1D1D6B29 /* FocusTimerStore.swift */; };
+		6066C2324AE3DA1AA990C78D /* UtilityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF059DCEAC2339ED79614681 /* UtilityViews.swift */; };
+		621DCEC5F269F291E598AB23 /* CivicTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F7FE7BA9EEEDA8F177EDAB0 /* CivicTheme.swift */; };
+		649421BDA094EBDC4AD464BB /* CivicTaskMacWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE47BC4F6908B1A6277602C /* CivicTaskMacWidgets.swift */; };
+		65968697FB41D79007C3943C /* SmartLedgerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8B89122DF407E96BF21B75B /* SmartLedgerViews.swift */; };
+		69AB1C737C9118CD96CEF97C /* WorkspaceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C59402D93DF2E037FB7F3754 /* WorkspaceService.swift */; };
+		6BA30F7F94B0B78839536A61 /* FocusTimerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F5C2152E758073E1D1D6B29 /* FocusTimerStore.swift */; };
+		708203178360ABA269AE8CF1 /* WorkspaceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C59402D93DF2E037FB7F3754 /* WorkspaceService.swift */; };
+		7208C9FE5C6459EC8FF6AE55 /* CivicModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3C6EF91FEAB2E453570E8E7 /* CivicModels.swift */; };
+		75441097045E8FBD97A8E08F /* TaskCore in Frameworks */ = {isa = PBXBuildFile; productRef = D4D118BE1DF8ACE83E405116 /* TaskCore */; };
+		778E3B7A3522F9F866F48717 /* NavigationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62B03F4BA8FC935CA3F5AD27 /* NavigationState.swift */; };
+		7811EFCD3466D162CEEA41DC /* NotificationAndAlarmBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADC7B673B68BA57D61C924EC /* NotificationAndAlarmBridge.swift */; };
+		7D516170803AB7BE0E8BE5F8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 869A23157BA44DB4E84E75B6 /* Assets.xcassets */; };
+		8032B32802A34113D559E544 /* FocusTimerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F5C2152E758073E1D1D6B29 /* FocusTimerStore.swift */; };
+		826CC90B316E7FA49C075FF0 /* SharedWorkspaceCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9F59660F46A9054B3D09166 /* SharedWorkspaceCoordinator.swift */; };
+		84C2F09A7FD522F4123CA79E /* SharedWorkspaceCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9F59660F46A9054B3D09166 /* SharedWorkspaceCoordinator.swift */; };
+		8505F71FCCA4A4398853B10B /* NotificationAndAlarmBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADC7B673B68BA57D61C924EC /* NotificationAndAlarmBridge.swift */; };
+		8530B54DEC8FABE4F0FC83ED /* NavigationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62B03F4BA8FC935CA3F5AD27 /* NavigationState.swift */; };
+		855A68FCE6C951B2C62B47BA /* TaskInspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A3709EF67CFE8F166E25BBF /* TaskInspectorView.swift */; };
+		85E475A5E7565854CC17066C /* TaskCore in Frameworks */ = {isa = PBXBuildFile; productRef = 005503B9FAB6CCE10115C4DA /* TaskCore */; };
+		891DC36E5EAE81D419539B9F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 85FB1EF1C87E4C3A696A4E69 /* PrivacyInfo.xcprivacy */; };
+		893DA273645CB9A1445DB017 /* WorkspaceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C59402D93DF2E037FB7F3754 /* WorkspaceService.swift */; };
+		8E5E70FD71BA1976EE14ED90 /* CivicTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F7FE7BA9EEEDA8F177EDAB0 /* CivicTheme.swift */; };
+		8EABC54E78174C0BFBCF8D4E /* QuickAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BFA8B6AC1EC6D2FF8C0851 /* QuickAddView.swift */; };
+		90799C02D5F3D480C133CF2A /* CivicTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F7FE7BA9EEEDA8F177EDAB0 /* CivicTheme.swift */; };
+		9C77EB10A2581592EFB4CFD6 /* CivicTaskiOSWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFC55DF48C645C40A1236A /* CivicTaskiOSWidgets.swift */; };
+		9F43CA57C65305CFE24724BD /* TaskInspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A3709EF67CFE8F166E25BBF /* TaskInspectorView.swift */; };
+		A03230BBF1E91E9B46A6B806 /* FocusTimerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F5C2152E758073E1D1D6B29 /* FocusTimerStore.swift */; };
+		A06AF9534F5900EB1474439B /* EventKitBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FD149E58BB40E155A2CA88B /* EventKitBridge.swift */; };
+		A2A46C010BFE6390EE7C2EB8 /* WorkspaceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C59402D93DF2E037FB7F3754 /* WorkspaceService.swift */; };
+		A3A10C21709C21B4E181392A /* EventKitBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FD149E58BB40E155A2CA88B /* EventKitBridge.swift */; };
+		A43C68E66BA0D506E349FAA9 /* CivicTaskIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0C16BFF4CD84BCA2212B2CF /* CivicTaskIntents.swift */; };
+		A85EBDF72EAA8FA5EE7D0856 /* CivicModelContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E979B35D0066239518B7C56B /* CivicModelContainer.swift */; };
+		ACE428ADAEC45AEA0B19C2DE /* EventKitBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FD149E58BB40E155A2CA88B /* EventKitBridge.swift */; };
+		B1736DE45D756D9911911DD0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 85FB1EF1C87E4C3A696A4E69 /* PrivacyInfo.xcprivacy */; };
+		B4794E7C201394F0ECE8BB8D /* CivicSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 776394DE763531B6851A1AE1 /* CivicSettings.swift */; };
+		B8C2D8BC1F35EA6456646A3F /* CommandPaletteAndSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3955B1E2ED681E6AA6A7DA39 /* CommandPaletteAndSheets.swift */; };
+		BDFE4B4B1BDBCE5A22993B67 /* CivicTaskIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0C16BFF4CD84BCA2212B2CF /* CivicTaskIntents.swift */; };
+		C1EF3CCF30A4499437885441 /* CivicTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F7FE7BA9EEEDA8F177EDAB0 /* CivicTheme.swift */; };
+		C25500233FEAB1109CE80D4B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B9970CD2B2105AFEBF69CCD0 /* Assets.xcassets */; };
+		C453B28CA1E8FE7A33714D3F /* SharedWorkspaceCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9F59660F46A9054B3D09166 /* SharedWorkspaceCoordinator.swift */; };
+		C7D1CBCA0753E13BBD0D4DB1 /* CivicModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3C6EF91FEAB2E453570E8E7 /* CivicModels.swift */; };
+		C7EF6E61E57D4867EE9D00E6 /* CivicModelContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E979B35D0066239518B7C56B /* CivicModelContainer.swift */; };
+		CAA4BF1DFD176AF3397236D4 /* CivicTaskIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0C16BFF4CD84BCA2212B2CF /* CivicTaskIntents.swift */; };
+		CB2231844D6618B8611E6E42 /* CivicTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F7FE7BA9EEEDA8F177EDAB0 /* CivicTheme.swift */; };
+		CB646A8970E7AA137E71B4C0 /* SharedWorkspaceCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9F59660F46A9054B3D09166 /* SharedWorkspaceCoordinator.swift */; };
+		CC930C484D9736BE0715A7DA /* CivicTaskiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B6BA28B5E5A0E20990F4BD9 /* CivicTaskiOSApp.swift */; };
+		CE4AC4884C2DC1EF58C6F5DE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DB962420BDB72BCBF7E8FE8F /* Assets.xcassets */; };
+		D374CDE500E6AC69C6593904 /* NotificationAndAlarmBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADC7B673B68BA57D61C924EC /* NotificationAndAlarmBridge.swift */; };
+		D68F16050217D5D947592A11 /* CommandPaletteAndSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3955B1E2ED681E6AA6A7DA39 /* CommandPaletteAndSheets.swift */; };
+		D6D812A5DE3BF46A3409F27A /* WorkspaceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C59402D93DF2E037FB7F3754 /* WorkspaceService.swift */; };
+		D6F0929145561F3F2370A2A2 /* CivicTaskWatchWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CD07B8A0C48CDB1855ECBE7E /* CivicTaskWatchWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D744DC66E2B47E45D68E8868 /* CivicTaskIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0C16BFF4CD84BCA2212B2CF /* CivicTaskIntents.swift */; };
+		D75AA3EA36680E38E0AEAB29 /* TaskCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8EF2EB365E8270835A3B9AA2 /* TaskCore */; };
+		DA29B88F8196C3871F0A6693 /* TaskCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9292A2624F31E8B2BC242B69 /* TaskCore */; };
+		E1B3065FC589890824940BAE /* UtilityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF059DCEAC2339ED79614681 /* UtilityViews.swift */; };
+		E7A6212B694682AA913B465F /* WorkspaceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C59402D93DF2E037FB7F3754 /* WorkspaceService.swift */; };
+		E7A8198D6B3E8BC8A31AAB23 /* CivicModelContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E979B35D0066239518B7C56B /* CivicModelContainer.swift */; };
+		E7B3B783033F9D3CBC5EDE49 /* CivicTaskWatchWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAAC16B14E55ACCD8FF9DBF3 /* CivicTaskWatchWidgets.swift */; };
+		ED8FBD3C5A6DD2F89E9CFCB4 /* FocusTimerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F5C2152E758073E1D1D6B29 /* FocusTimerStore.swift */; };
+		F0C96DFFF20E49A6B62D2ED0 /* EventKitBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FD149E58BB40E155A2CA88B /* EventKitBridge.swift */; };
+		F485729F16CC8938037AD065 /* MacMenuBarPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DED2007EC6429A4CE80B23F /* MacMenuBarPopoverView.swift */; };
+		F686D47D77773C286B2F202A /* CivicModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3C6EF91FEAB2E453570E8E7 /* CivicModels.swift */; };
+		F7796367FF768AC10C51B6FB /* CivicTaskMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E086676EB5AFD160DC8313DB /* CivicTaskMacApp.swift */; };
+		FAD86053C35B0D4C89B2D903 /* SmartLedgerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8B89122DF407E96BF21B75B /* SmartLedgerViews.swift */; };
+		FB3D4A0A9CDA4839DC1DF1F2 /* FocusTimerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F5C2152E758073E1D1D6B29 /* FocusTimerStore.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4F414583B5AFCC09355789CC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2EECD356B33D78A96C428802 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6428FA0CD7284FF2B069BC26;
+			remoteInfo = CivicTaskMacWidgets;
+		};
+		836E2B1D6587AC3E1F28C7BA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2EECD356B33D78A96C428802 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D99198F3E58968286CC0EA5A;
+			remoteInfo = CivicTaskWatchWidgets;
+		};
+		B3CB8DF152AC826B7306FDA5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2EECD356B33D78A96C428802 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F7C85B73410CD6B671E75B60;
+			remoteInfo = CivicTaskiOSWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6295FACCF42C707A07E7129F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				53203263CC781F4A375ADCF4 /* CivicTaskMacWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B662AAAD6475A74AABB29C8E /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D6F0929145561F3F2370A2A2 /* CivicTaskWatchWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C86B46B5FEA7DD46F5B9BED6 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				0A9264BB245332FCC8701347 /* CivicTaskiOSWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		05E386423215FE6368BFD6A2 /* TaskCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = TaskCore; path = Packages/TaskCore; sourceTree = SOURCE_ROOT; };
+		175153A2EF17D93DD8D4AF9E /* CivicTaskMacWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CivicTaskMacWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		19BFA8B6AC1EC6D2FF8C0851 /* QuickAddView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddView.swift; sourceTree = "<group>"; };
+		1FD149E58BB40E155A2CA88B /* EventKitBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventKitBridge.swift; sourceTree = "<group>"; };
+		32E15AB1145F111E02498562 /* CivicTaskWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CivicTaskWatchApp.swift; sourceTree = "<group>"; };
+		3955B1E2ED681E6AA6A7DA39 /* CommandPaletteAndSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandPaletteAndSheets.swift; sourceTree = "<group>"; };
+		3FA646ECA376E2C487750995 /* CivicTaskWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CivicTaskWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4274721CD557942436D0F4A3 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		4698287EE258DFA5827EBF29 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		47CC693F66F66BB54B9738D8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		4A3709EF67CFE8F166E25BBF /* TaskInspectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskInspectorView.swift; sourceTree = "<group>"; };
+		503A26B7719C28393003C646 /* iOSRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSRootView.swift; sourceTree = "<group>"; };
+		50921C8578815179751FEBD8 /* CivicTaskiOSWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = CivicTaskiOSWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5DE47BC4F6908B1A6277602C /* CivicTaskMacWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CivicTaskMacWidgets.swift; sourceTree = "<group>"; };
+		5F7FE7BA9EEEDA8F177EDAB0 /* CivicTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CivicTheme.swift; sourceTree = "<group>"; };
+		62B03F4BA8FC935CA3F5AD27 /* NavigationState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationState.swift; sourceTree = "<group>"; };
+		63FE6AC56862E34BECF4E481 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		73938160EE64EE3C8018A432 /* CivicTaskiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CivicTaskiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		776394DE763531B6851A1AE1 /* CivicSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CivicSettings.swift; sourceTree = "<group>"; };
+		7DD866ED3299DE9A90A08F78 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		80B8739A7F67C4D58737D19F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8184B84C8FBEB72474978A8E /* LedgerComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerComponents.swift; sourceTree = "<group>"; };
+		85FB1EF1C87E4C3A696A4E69 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		869A23157BA44DB4E84E75B6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8F5C2152E758073E1D1D6B29 /* FocusTimerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTimerStore.swift; sourceTree = "<group>"; };
+		9B6BA28B5E5A0E20990F4BD9 /* CivicTaskiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CivicTaskiOSApp.swift; sourceTree = "<group>"; };
+		9DED2007EC6429A4CE80B23F /* MacMenuBarPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacMenuBarPopoverView.swift; sourceTree = "<group>"; };
+		ADC7B673B68BA57D61C924EC /* NotificationAndAlarmBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationAndAlarmBridge.swift; sourceTree = "<group>"; };
+		AF833CE6865ED3FBF6312DCC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B8B89122DF407E96BF21B75B /* SmartLedgerViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartLedgerViews.swift; sourceTree = "<group>"; };
+		B9970CD2B2105AFEBF69CCD0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B9F59660F46A9054B3D09166 /* SharedWorkspaceCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedWorkspaceCoordinator.swift; sourceTree = "<group>"; };
+		C0FFC55DF48C645C40A1236A /* CivicTaskiOSWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CivicTaskiOSWidgets.swift; sourceTree = "<group>"; };
+		C3C6EF91FEAB2E453570E8E7 /* CivicModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CivicModels.swift; sourceTree = "<group>"; };
+		C59402D93DF2E037FB7F3754 /* WorkspaceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceService.swift; sourceTree = "<group>"; };
+		C76229BB32FF77823EE49494 /* MacMainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacMainView.swift; sourceTree = "<group>"; };
+		CD07B8A0C48CDB1855ECBE7E /* CivicTaskWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CivicTaskWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DB962420BDB72BCBF7E8FE8F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E086676EB5AFD160DC8313DB /* CivicTaskMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CivicTaskMacApp.swift; sourceTree = "<group>"; };
+		E48483F1E69EE254B6D98F9C /* CivicTaskMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CivicTaskMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E979B35D0066239518B7C56B /* CivicModelContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CivicModelContainer.swift; sourceTree = "<group>"; };
+		EAAC16B14E55ACCD8FF9DBF3 /* CivicTaskWatchWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CivicTaskWatchWidgets.swift; sourceTree = "<group>"; };
+		F0C16BFF4CD84BCA2212B2CF /* CivicTaskIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CivicTaskIntents.swift; sourceTree = "<group>"; };
+		F3B4690BC4D103AC334123CA /* WatchRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRootView.swift; sourceTree = "<group>"; };
+		FF059DCEAC2339ED79614681 /* UtilityViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UtilityViews.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		69301D42BDB8B865F2FAC83D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D75AA3EA36680E38E0AEAB29 /* TaskCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7C256F6D275ACF3CCD8E0B0D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4A650F5FB3D9A77C8A045011 /* TaskCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9C402ED8883A1EA980A4A38A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				75441097045E8FBD97A8E08F /* TaskCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A0B4FE51430124EF09B88C59 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2CA32E1C852CB5DAC32EF839 /* TaskCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BD67226460F7640B0E042DF3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA29B88F8196C3871F0A6693 /* TaskCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9CC48E1088039DE44B7C136 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				85E475A5E7565854CC17066C /* TaskCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		015070713A1CE585365E5EFE /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				4274721CD557942436D0F4A3 /* Base.xcconfig */,
+				85FB1EF1C87E4C3A696A4E69 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		15C4A3B54BE1EA4FCF113F8B /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				5F7FE7BA9EEEDA8F177EDAB0 /* CivicTheme.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		214A6D0D341B570209B90D2C = {
+			isa = PBXGroup;
+			children = (
+				C74B75122181BD30ABB15F54 /* Apps */,
+				015070713A1CE585365E5EFE /* Config */,
+				77416D98FB03D171AFAFD0D9 /* Packages */,
+				6A3DD9EC83F8F37385F0F8DF /* Shared */,
+				6617F3AAA8401FCDA78A91EE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		22BB42AB2C9D035CE555FB62 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				3955B1E2ED681E6AA6A7DA39 /* CommandPaletteAndSheets.swift */,
+				8184B84C8FBEB72474978A8E /* LedgerComponents.swift */,
+				62B03F4BA8FC935CA3F5AD27 /* NavigationState.swift */,
+				19BFA8B6AC1EC6D2FF8C0851 /* QuickAddView.swift */,
+				B8B89122DF407E96BF21B75B /* SmartLedgerViews.swift */,
+				4A3709EF67CFE8F166E25BBF /* TaskInspectorView.swift */,
+				FF059DCEAC2339ED79614681 /* UtilityViews.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		287E13D9D5D4260BE2A23300 /* CivicTaskWatch */ = {
+			isa = PBXGroup;
+			children = (
+				B9970CD2B2105AFEBF69CCD0 /* Assets.xcassets */,
+				32E15AB1145F111E02498562 /* CivicTaskWatchApp.swift */,
+				AF833CE6865ED3FBF6312DCC /* Info.plist */,
+				F3B4690BC4D103AC334123CA /* WatchRootView.swift */,
+			);
+			path = CivicTaskWatch;
+			sourceTree = "<group>";
+		};
+		50A5EAE01C5EB434E3AA4C97 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				F0C16BFF4CD84BCA2212B2CF /* CivicTaskIntents.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
+		5379201D4B347F03AFA9D087 /* CivicTaskMacWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				5DE47BC4F6908B1A6277602C /* CivicTaskMacWidgets.swift */,
+				80B8739A7F67C4D58737D19F /* Info.plist */,
+			);
+			path = CivicTaskMacWidgets;
+			sourceTree = "<group>";
+		};
+		62B3A31A6DC1B4B200DA1C7E /* CivicTaskiOS */ = {
+			isa = PBXGroup;
+			children = (
+				869A23157BA44DB4E84E75B6 /* Assets.xcassets */,
+				9B6BA28B5E5A0E20990F4BD9 /* CivicTaskiOSApp.swift */,
+				4698287EE258DFA5827EBF29 /* Info.plist */,
+				503A26B7719C28393003C646 /* iOSRootView.swift */,
+			);
+			path = CivicTaskiOS;
+			sourceTree = "<group>";
+		};
+		6617F3AAA8401FCDA78A91EE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				73938160EE64EE3C8018A432 /* CivicTaskiOS.app */,
+				50921C8578815179751FEBD8 /* CivicTaskiOSWidgets.appex */,
+				E48483F1E69EE254B6D98F9C /* CivicTaskMac.app */,
+				175153A2EF17D93DD8D4AF9E /* CivicTaskMacWidgets.appex */,
+				3FA646ECA376E2C487750995 /* CivicTaskWatch.app */,
+				CD07B8A0C48CDB1855ECBE7E /* CivicTaskWatchWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6A3DD9EC83F8F37385F0F8DF /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				DCAB068922419B53C55755F9 /* Bridges */,
+				15C4A3B54BE1EA4FCF113F8B /* DesignSystem */,
+				50A5EAE01C5EB434E3AA4C97 /* Intents */,
+				E21838C2434161489292F9E6 /* Persistence */,
+				22BB42AB2C9D035CE555FB62 /* UI */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		77416D98FB03D171AFAFD0D9 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				05E386423215FE6368BFD6A2 /* TaskCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		8D6895634EDD06A9E4C6A7FA /* CivicTaskWatchWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				EAAC16B14E55ACCD8FF9DBF3 /* CivicTaskWatchWidgets.swift */,
+				7DD866ED3299DE9A90A08F78 /* Info.plist */,
+			);
+			path = CivicTaskWatchWidgets;
+			sourceTree = "<group>";
+		};
+		92BBFE3B488A4D3DEB2590D0 /* CivicTaskMac */ = {
+			isa = PBXGroup;
+			children = (
+				DB962420BDB72BCBF7E8FE8F /* Assets.xcassets */,
+				E086676EB5AFD160DC8313DB /* CivicTaskMacApp.swift */,
+				63FE6AC56862E34BECF4E481 /* Info.plist */,
+				C76229BB32FF77823EE49494 /* MacMainView.swift */,
+				9DED2007EC6429A4CE80B23F /* MacMenuBarPopoverView.swift */,
+			);
+			path = CivicTaskMac;
+			sourceTree = "<group>";
+		};
+		C74B75122181BD30ABB15F54 /* Apps */ = {
+			isa = PBXGroup;
+			children = (
+				62B3A31A6DC1B4B200DA1C7E /* CivicTaskiOS */,
+				E16B80737928BD2826E78C44 /* CivicTaskiOSWidgets */,
+				92BBFE3B488A4D3DEB2590D0 /* CivicTaskMac */,
+				5379201D4B347F03AFA9D087 /* CivicTaskMacWidgets */,
+				287E13D9D5D4260BE2A23300 /* CivicTaskWatch */,
+				8D6895634EDD06A9E4C6A7FA /* CivicTaskWatchWidgets */,
+			);
+			path = Apps;
+			sourceTree = "<group>";
+		};
+		DCAB068922419B53C55755F9 /* Bridges */ = {
+			isa = PBXGroup;
+			children = (
+				1FD149E58BB40E155A2CA88B /* EventKitBridge.swift */,
+				8F5C2152E758073E1D1D6B29 /* FocusTimerStore.swift */,
+				ADC7B673B68BA57D61C924EC /* NotificationAndAlarmBridge.swift */,
+			);
+			path = Bridges;
+			sourceTree = "<group>";
+		};
+		E16B80737928BD2826E78C44 /* CivicTaskiOSWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				C0FFC55DF48C645C40A1236A /* CivicTaskiOSWidgets.swift */,
+				47CC693F66F66BB54B9738D8 /* Info.plist */,
+			);
+			path = CivicTaskiOSWidgets;
+			sourceTree = "<group>";
+		};
+		E21838C2434161489292F9E6 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				E979B35D0066239518B7C56B /* CivicModelContainer.swift */,
+				C3C6EF91FEAB2E453570E8E7 /* CivicModels.swift */,
+				776394DE763531B6851A1AE1 /* CivicSettings.swift */,
+				B9F59660F46A9054B3D09166 /* SharedWorkspaceCoordinator.swift */,
+				C59402D93DF2E037FB7F3754 /* WorkspaceService.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3068CE4F7F4FA7F2094B4E17 /* CivicTaskMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A6DE67482E77424D76FA3325 /* Build configuration list for PBXNativeTarget "CivicTaskMac" */;
+			buildPhases = (
+				479FB532C3051D1468474290 /* Sources */,
+				770C14210334AAD591696D27 /* Resources */,
+				A0B4FE51430124EF09B88C59 /* Frameworks */,
+				6295FACCF42C707A07E7129F /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4E13EA71DBBDD6A4E46D4A48 /* PBXTargetDependency */,
+			);
+			name = CivicTaskMac;
+			packageProductDependencies = (
+				B0E8333EEEB8893733B9419C /* TaskCore */,
+			);
+			productName = CivicTaskMac;
+			productReference = E48483F1E69EE254B6D98F9C /* CivicTaskMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		414B657B6F4F05DEB04ACFD3 /* CivicTaskiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 517516229BE08C4E31EFC78D /* Build configuration list for PBXNativeTarget "CivicTaskiOS" */;
+			buildPhases = (
+				1E2DA3C9C29A5812CB642F75 /* Sources */,
+				61A20C832F1C6BF1611B0495 /* Resources */,
+				69301D42BDB8B865F2FAC83D /* Frameworks */,
+				C86B46B5FEA7DD46F5B9BED6 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3A40AD066DC86FB77ABA30E5 /* PBXTargetDependency */,
+			);
+			name = CivicTaskiOS;
+			packageProductDependencies = (
+				8EF2EB365E8270835A3B9AA2 /* TaskCore */,
+			);
+			productName = CivicTaskiOS;
+			productReference = 73938160EE64EE3C8018A432 /* CivicTaskiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6428FA0CD7284FF2B069BC26 /* CivicTaskMacWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DB5492C20D1922B9E3EFD7C8 /* Build configuration list for PBXNativeTarget "CivicTaskMacWidgets" */;
+			buildPhases = (
+				6972D636E669B886D726E0EE /* Sources */,
+				7C256F6D275ACF3CCD8E0B0D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CivicTaskMacWidgets;
+			packageProductDependencies = (
+				44B95B6B4D9428DBC433CBFB /* TaskCore */,
+			);
+			productName = CivicTaskMacWidgets;
+			productReference = 175153A2EF17D93DD8D4AF9E /* CivicTaskMacWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		D99198F3E58968286CC0EA5A /* CivicTaskWatchWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 252E79EF71DD2056B4769324 /* Build configuration list for PBXNativeTarget "CivicTaskWatchWidgets" */;
+			buildPhases = (
+				B2540FA22CEC431DB5A6A6B7 /* Sources */,
+				BD67226460F7640B0E042DF3 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CivicTaskWatchWidgets;
+			packageProductDependencies = (
+				9292A2624F31E8B2BC242B69 /* TaskCore */,
+			);
+			productName = CivicTaskWatchWidgets;
+			productReference = CD07B8A0C48CDB1855ECBE7E /* CivicTaskWatchWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		F6F15D292EA1EB4DB788D794 /* CivicTaskWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B6E5041D5071B2ABED44CD00 /* Build configuration list for PBXNativeTarget "CivicTaskWatch" */;
+			buildPhases = (
+				616FBB7F94E94E401512EFED /* Sources */,
+				F31F0E06F1C40E47F76226BC /* Resources */,
+				9C402ED8883A1EA980A4A38A /* Frameworks */,
+				B662AAAD6475A74AABB29C8E /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6F68344E54524504F759BF9A /* PBXTargetDependency */,
+			);
+			name = CivicTaskWatch;
+			packageProductDependencies = (
+				D4D118BE1DF8ACE83E405116 /* TaskCore */,
+			);
+			productName = CivicTaskWatch;
+			productReference = 3FA646ECA376E2C487750995 /* CivicTaskWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F7C85B73410CD6B671E75B60 /* CivicTaskiOSWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 83DB2DE837A963C2F791FDBF /* Build configuration list for PBXNativeTarget "CivicTaskiOSWidgets" */;
+			buildPhases = (
+				1B2DDC79F49138364795512E /* Sources */,
+				D9CC48E1088039DE44B7C136 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CivicTaskiOSWidgets;
+			packageProductDependencies = (
+				005503B9FAB6CCE10115C4DA /* TaskCore */,
+			);
+			productName = CivicTaskiOSWidgets;
+			productReference = 50921C8578815179751FEBD8 /* CivicTaskiOSWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2EECD356B33D78A96C428802 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3068CE4F7F4FA7F2094B4E17 = {
+						DevelopmentTeam = "";
+					};
+					414B657B6F4F05DEB04ACFD3 = {
+						DevelopmentTeam = "";
+					};
+					6428FA0CD7284FF2B069BC26 = {
+						DevelopmentTeam = "";
+					};
+					D99198F3E58968286CC0EA5A = {
+						DevelopmentTeam = "";
+					};
+					F6F15D292EA1EB4DB788D794 = {
+						DevelopmentTeam = "";
+					};
+					F7C85B73410CD6B671E75B60 = {
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = 2D14C3ACBB9C3228F0C10AEE /* Build configuration list for PBXProject "CivicTask" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 214A6D0D341B570209B90D2C;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				0E6C863A8FD656CEC6BCBE29 /* XCLocalSwiftPackageReference "Packages/TaskCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6617F3AAA8401FCDA78A91EE /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3068CE4F7F4FA7F2094B4E17 /* CivicTaskMac */,
+				6428FA0CD7284FF2B069BC26 /* CivicTaskMacWidgets */,
+				414B657B6F4F05DEB04ACFD3 /* CivicTaskiOS */,
+				F7C85B73410CD6B671E75B60 /* CivicTaskiOSWidgets */,
+				F6F15D292EA1EB4DB788D794 /* CivicTaskWatch */,
+				D99198F3E58968286CC0EA5A /* CivicTaskWatchWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		61A20C832F1C6BF1611B0495 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D516170803AB7BE0E8BE5F8 /* Assets.xcassets in Resources */,
+				891DC36E5EAE81D419539B9F /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		770C14210334AAD591696D27 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CE4AC4884C2DC1EF58C6F5DE /* Assets.xcassets in Resources */,
+				B1736DE45D756D9911911DD0 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F31F0E06F1C40E47F76226BC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C25500233FEAB1109CE80D4B /* Assets.xcassets in Resources */,
+				18251B2E6EA83057968FDC95 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1B2DDC79F49138364795512E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E7A8198D6B3E8BC8A31AAB23 /* CivicModelContainer.swift in Sources */,
+				208EC74443112C541E65421B /* CivicModels.swift in Sources */,
+				226F57A35C8710363E264454 /* CivicSettings.swift in Sources */,
+				CAA4BF1DFD176AF3397236D4 /* CivicTaskIntents.swift in Sources */,
+				9C77EB10A2581592EFB4CFD6 /* CivicTaskiOSWidgets.swift in Sources */,
+				621DCEC5F269F291E598AB23 /* CivicTheme.swift in Sources */,
+				58BA7AC2DDD495BB4624425E /* EventKitBridge.swift in Sources */,
+				6BA30F7F94B0B78839536A61 /* FocusTimerStore.swift in Sources */,
+				7811EFCD3466D162CEEA41DC /* NotificationAndAlarmBridge.swift in Sources */,
+				C453B28CA1E8FE7A33714D3F /* SharedWorkspaceCoordinator.swift in Sources */,
+				E7A6212B694682AA913B465F /* WorkspaceService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1E2DA3C9C29A5812CB642F75 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				06A4FC6A9AAF8694901119FA /* CivicModelContainer.swift in Sources */,
+				4E684B50E89A6658041A5779 /* CivicModels.swift in Sources */,
+				141AF08BC94A8E4A04A03660 /* CivicSettings.swift in Sources */,
+				35C4CD0556E4FB72CF404A1C /* CivicTaskIntents.swift in Sources */,
+				CC930C484D9736BE0715A7DA /* CivicTaskiOSApp.swift in Sources */,
+				8E5E70FD71BA1976EE14ED90 /* CivicTheme.swift in Sources */,
+				D68F16050217D5D947592A11 /* CommandPaletteAndSheets.swift in Sources */,
+				F0C96DFFF20E49A6B62D2ED0 /* EventKitBridge.swift in Sources */,
+				5E960149E89D623D997AE858 /* FocusTimerStore.swift in Sources */,
+				49F92B7678A4820DB323D69C /* LedgerComponents.swift in Sources */,
+				8530B54DEC8FABE4F0FC83ED /* NavigationState.swift in Sources */,
+				D374CDE500E6AC69C6593904 /* NotificationAndAlarmBridge.swift in Sources */,
+				4B8DA3B3C7218FA548A3CB37 /* QuickAddView.swift in Sources */,
+				CB646A8970E7AA137E71B4C0 /* SharedWorkspaceCoordinator.swift in Sources */,
+				65968697FB41D79007C3943C /* SmartLedgerViews.swift in Sources */,
+				855A68FCE6C951B2C62B47BA /* TaskInspectorView.swift in Sources */,
+				6066C2324AE3DA1AA990C78D /* UtilityViews.swift in Sources */,
+				D6D812A5DE3BF46A3409F27A /* WorkspaceService.swift in Sources */,
+				205CAEFB1EF8AB6042A8D788 /* iOSRootView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		479FB532C3051D1468474290 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4F5C5ABA026F626A182C4ED5 /* CivicModelContainer.swift in Sources */,
+				F686D47D77773C286B2F202A /* CivicModels.swift in Sources */,
+				1EA34C323B01F458395A7C47 /* CivicSettings.swift in Sources */,
+				BDFE4B4B1BDBCE5A22993B67 /* CivicTaskIntents.swift in Sources */,
+				F7796367FF768AC10C51B6FB /* CivicTaskMacApp.swift in Sources */,
+				90799C02D5F3D480C133CF2A /* CivicTheme.swift in Sources */,
+				B8C2D8BC1F35EA6456646A3F /* CommandPaletteAndSheets.swift in Sources */,
+				A3A10C21709C21B4E181392A /* EventKitBridge.swift in Sources */,
+				ED8FBD3C5A6DD2F89E9CFCB4 /* FocusTimerStore.swift in Sources */,
+				1E974EC7B4332118CBF2E58D /* LedgerComponents.swift in Sources */,
+				0ABCA12B53B211ED6C83C6C8 /* MacMainView.swift in Sources */,
+				F485729F16CC8938037AD065 /* MacMenuBarPopoverView.swift in Sources */,
+				778E3B7A3522F9F866F48717 /* NavigationState.swift in Sources */,
+				8505F71FCCA4A4398853B10B /* NotificationAndAlarmBridge.swift in Sources */,
+				8EABC54E78174C0BFBCF8D4E /* QuickAddView.swift in Sources */,
+				0F8C244BBBEDF68239FC86BC /* SharedWorkspaceCoordinator.swift in Sources */,
+				FAD86053C35B0D4C89B2D903 /* SmartLedgerViews.swift in Sources */,
+				9F43CA57C65305CFE24724BD /* TaskInspectorView.swift in Sources */,
+				E1B3065FC589890824940BAE /* UtilityViews.swift in Sources */,
+				69AB1C737C9118CD96CEF97C /* WorkspaceService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		616FBB7F94E94E401512EFED /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C7EF6E61E57D4867EE9D00E6 /* CivicModelContainer.swift in Sources */,
+				C7D1CBCA0753E13BBD0D4DB1 /* CivicModels.swift in Sources */,
+				B4794E7C201394F0ECE8BB8D /* CivicSettings.swift in Sources */,
+				A43C68E66BA0D506E349FAA9 /* CivicTaskIntents.swift in Sources */,
+				3CF07D5A38D1A57FB13D9272 /* CivicTaskWatchApp.swift in Sources */,
+				CB2231844D6618B8611E6E42 /* CivicTheme.swift in Sources */,
+				A06AF9534F5900EB1474439B /* EventKitBridge.swift in Sources */,
+				A03230BBF1E91E9B46A6B806 /* FocusTimerStore.swift in Sources */,
+				28AD580C203862F1C21F954E /* NotificationAndAlarmBridge.swift in Sources */,
+				826CC90B316E7FA49C075FF0 /* SharedWorkspaceCoordinator.swift in Sources */,
+				39CF5C89E57C75C781D923E4 /* WatchRootView.swift in Sources */,
+				A2A46C010BFE6390EE7C2EB8 /* WorkspaceService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6972D636E669B886D726E0EE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A85EBDF72EAA8FA5EE7D0856 /* CivicModelContainer.swift in Sources */,
+				7208C9FE5C6459EC8FF6AE55 /* CivicModels.swift in Sources */,
+				157E34CF7C005BFC270D1E4C /* CivicSettings.swift in Sources */,
+				D744DC66E2B47E45D68E8868 /* CivicTaskIntents.swift in Sources */,
+				649421BDA094EBDC4AD464BB /* CivicTaskMacWidgets.swift in Sources */,
+				34D6EC39EC16D152FC32B317 /* CivicTheme.swift in Sources */,
+				ACE428ADAEC45AEA0B19C2DE /* EventKitBridge.swift in Sources */,
+				8032B32802A34113D559E544 /* FocusTimerStore.swift in Sources */,
+				13A28385A5F89263AB1A60EC /* NotificationAndAlarmBridge.swift in Sources */,
+				118695FDCF66D173471B4312 /* SharedWorkspaceCoordinator.swift in Sources */,
+				708203178360ABA269AE8CF1 /* WorkspaceService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B2540FA22CEC431DB5A6A6B7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				53FE72E65FCD9F00C7FA3084 /* CivicModelContainer.swift in Sources */,
+				18C9E9C9A526EF1E438B5804 /* CivicModels.swift in Sources */,
+				0D86648F36A1E717C2EEA1E5 /* CivicSettings.swift in Sources */,
+				5BB4A99320F54691EDBABCE5 /* CivicTaskIntents.swift in Sources */,
+				E7B3B783033F9D3CBC5EDE49 /* CivicTaskWatchWidgets.swift in Sources */,
+				C1EF3CCF30A4499437885441 /* CivicTheme.swift in Sources */,
+				37FE7AEB98BD6F82223C8A0C /* EventKitBridge.swift in Sources */,
+				FB3D4A0A9CDA4839DC1DF1F2 /* FocusTimerStore.swift in Sources */,
+				4C3A196E017AEC0844E2788D /* NotificationAndAlarmBridge.swift in Sources */,
+				84C2F09A7FD522F4123CA79E /* SharedWorkspaceCoordinator.swift in Sources */,
+				893DA273645CB9A1445DB017 /* WorkspaceService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3A40AD066DC86FB77ABA30E5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F7C85B73410CD6B671E75B60 /* CivicTaskiOSWidgets */;
+			targetProxy = B3CB8DF152AC826B7306FDA5 /* PBXContainerItemProxy */;
+		};
+		4E13EA71DBBDD6A4E46D4A48 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6428FA0CD7284FF2B069BC26 /* CivicTaskMacWidgets */;
+			targetProxy = 4F414583B5AFCC09355789CC /* PBXContainerItemProxy */;
+		};
+		6F68344E54524504F759BF9A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D99198F3E58968286CC0EA5A /* CivicTaskWatchWidgets */;
+			targetProxy = 836E2B1D6587AC3E1F28C7BA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		09C1BF827E83B2051571A17E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskWidget.entitlements;
+				INFOPLIST_FILE = Apps/CivicTaskWatchWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aungmyokyaw.civictask.watchkitapp.widgets;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		189E1EE6103A9841BAF7CBAB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskWidget.entitlements;
+				INFOPLIST_FILE = Apps/CivicTaskWatchWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aungmyokyaw.civictask.watchkitapp.widgets;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		2B8762F5A88A2F561DA460B7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Apps/CivicTaskMac/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = CivicTask;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "CivicTask displays your Apple Calendar schedule alongside Today tasks and creates optional time-blocks.";
+				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "CivicTask optionally syncs tasks with your chosen Apple Reminders list.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aungmyokyaw.civictask.mac;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		3A613E2E32D7686407B885A1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Apps/CivicTaskiOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = CivicTask;
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "CivicTask displays your Apple Calendar schedule alongside Today tasks and creates optional time-blocks.";
+				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "CivicTask optionally syncs tasks with your chosen Apple Reminders list.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aungmyokyaw.civictask;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		690A39DB54CB9AB2DD73720D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskWidget.entitlements;
+				INFOPLIST_FILE = Apps/CivicTaskiOSWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aungmyokyaw.civictask.widgets;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		797C2BFC956C6CADCF7E0234 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskWatch.entitlements;
+				INFOPLIST_FILE = Apps/CivicTaskWatch/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = CivicTask;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aungmyokyaw.civictask.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		7E047DEBFC7707B616D9A241 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Apps/CivicTaskiOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = CivicTask;
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "CivicTask displays your Apple Calendar schedule alongside Today tasks and creates optional time-blocks.";
+				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "CivicTask optionally syncs tasks with your chosen Apple Reminders list.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aungmyokyaw.civictask;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9573A0983CB8682639A29EAD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskWatch.entitlements;
+				INFOPLIST_FILE = Apps/CivicTaskWatch/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = CivicTask;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aungmyokyaw.civictask.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		C40D76C076666BCFE43533EB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Apps/CivicTaskMacWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aungmyokyaw.civictask.mac.widgets;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		C5E73CA0C7A87943B048778F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Apps/CivicTaskMac/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = CivicTask;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "CivicTask displays your Apple Calendar schedule alongside Today tasks and creates optional time-blocks.";
+				INFOPLIST_KEY_NSRemindersFullAccessUsageDescription = "CivicTask optionally syncs tasks with your chosen Apple Reminders list.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aungmyokyaw.civictask.mac;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		CC681926858346BC8DC17B75 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4274721CD557942436D0F4A3 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		D592805F409B7550D988B965 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskWidget.entitlements;
+				INFOPLIST_FILE = Apps/CivicTaskiOSWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aungmyokyaw.civictask.widgets;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D67A7D1DB926A13C6DE78930 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskWidget.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Apps/CivicTaskMacWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.aungmyokyaw.civictask.mac.widgets;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		E89E270D018E820DC36B1FE9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4274721CD557942436D0F4A3 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		252E79EF71DD2056B4769324 /* Build configuration list for PBXNativeTarget "CivicTaskWatchWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				09C1BF827E83B2051571A17E /* Debug */,
+				189E1EE6103A9841BAF7CBAB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2D14C3ACBB9C3228F0C10AEE /* Build configuration list for PBXProject "CivicTask" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E89E270D018E820DC36B1FE9 /* Debug */,
+				CC681926858346BC8DC17B75 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		517516229BE08C4E31EFC78D /* Build configuration list for PBXNativeTarget "CivicTaskiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7E047DEBFC7707B616D9A241 /* Debug */,
+				3A613E2E32D7686407B885A1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		83DB2DE837A963C2F791FDBF /* Build configuration list for PBXNativeTarget "CivicTaskiOSWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D592805F409B7550D988B965 /* Debug */,
+				690A39DB54CB9AB2DD73720D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A6DE67482E77424D76FA3325 /* Build configuration list for PBXNativeTarget "CivicTaskMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2B8762F5A88A2F561DA460B7 /* Debug */,
+				C5E73CA0C7A87943B048778F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B6E5041D5071B2ABED44CD00 /* Build configuration list for PBXNativeTarget "CivicTaskWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				797C2BFC956C6CADCF7E0234 /* Debug */,
+				9573A0983CB8682639A29EAD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DB5492C20D1922B9E3EFD7C8 /* Build configuration list for PBXNativeTarget "CivicTaskMacWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D67A7D1DB926A13C6DE78930 /* Debug */,
+				C40D76C076666BCFE43533EB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		0E6C863A8FD656CEC6BCBE29 /* XCLocalSwiftPackageReference "Packages/TaskCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/TaskCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		005503B9FAB6CCE10115C4DA /* TaskCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TaskCore;
+		};
+		44B95B6B4D9428DBC433CBFB /* TaskCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TaskCore;
+		};
+		8EF2EB365E8270835A3B9AA2 /* TaskCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TaskCore;
+		};
+		9292A2624F31E8B2BC242B69 /* TaskCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TaskCore;
+		};
+		B0E8333EEEB8893733B9419C /* TaskCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TaskCore;
+		};
+		D4D118BE1DF8ACE83E405116 /* TaskCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TaskCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 2EECD356B33D78A96C428802 /* Project object */;
+}

@@ -1,0 +1,45 @@
+name: CivicTask CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Run TaskCore Swift 6 Unit Tests
+        run: swift test --package-path Packages/TaskCore
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build CivicTaskMac
+        run: |
+          xcodebuild build \
+            -project CivicTask.xcodeproj \
+            -scheme CivicTaskMac \
+            -destination 'platform=macOS' \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build CivicTaskiOS
+        run: |
+          xcodebuild build \
+            -project CivicTask.xcodeproj \
+            -scheme CivicTaskiOS \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build CivicTaskWatch
+        run: |
+          xcodebuild build \
+            -project CivicTask.xcodeproj \
+            -scheme CivicTaskWatch \
+            -destination 'generic/platform=watchOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO
