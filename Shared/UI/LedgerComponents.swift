@@ -326,8 +326,13 @@ public struct TaskLedgerRow: View {
                     onSelect()
                 }
             }
+            #if os(iOS)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 10)
+            #else
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
+            #endif
             .background(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .fill(isSelected ? palette.cobaltSoft.opacity(0.65) : .clear)
@@ -373,7 +378,11 @@ public struct TaskLedgerRow: View {
             Rectangle()
                 .fill(palette.hairline)
                 .frame(height: 1)
+                #if os(iOS)
+                .padding(.leading, 38)
+                #else
                 .padding(.leading, 40)
+                #endif
         }
         .draggable(task.id.uuidString)
         .offset(x: swipeOffset)
@@ -696,9 +705,11 @@ public struct CalendarOverlayStrip: View {
                 Image(systemName: "calendar")
                     .font(.system(size: 11))
                     .foregroundStyle(palette.inkTertiary)
-                Text("Overlay Apple Calendar events in Today")
-                    .font(.system(size: 12))
+                Text("Show Apple Calendar in Today")
+                    .font(.system(size: 12.5))
                     .foregroundStyle(palette.inkSecondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.9)
                 Spacer()
                 Button("Connect", action: onRequestAccess)
                     .font(CivicTypography.microBadge)

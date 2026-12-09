@@ -87,11 +87,13 @@ public struct TodayLedgerView: View {
                         )
                     }
                 }
+                #if os(iOS)
+                .padding(.horizontal, 16)
+                .padding(.top, 4)
+                .padding(.bottom, 28)
+                #else
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
-                #if os(iOS)
-                .padding(.bottom, 96)
-                #else
                 .padding(.bottom, 16)
                 #endif
             }
@@ -204,12 +206,14 @@ public struct TodayLedgerView: View {
                         .font(.system(size: 12, weight: .semibold))
                     Text("New Task")
                         .font(.system(size: 13, weight: .medium))
+                    #if os(macOS)
                     Text("⌘N")
                         .font(CivicTypography.microBadge)
                         .foregroundStyle(palette.cobalt.opacity(0.75))
                         .padding(.horizontal, 5)
                         .padding(.vertical, 1.5)
                         .background(Capsule().fill(palette.cobalt.opacity(0.12)))
+                    #endif
                 }
                 .foregroundStyle(palette.cobalt)
                 .padding(.horizontal, 14)

@@ -12,8 +12,13 @@ struct iOSRootView: View {
 
     @Bindable var nav: CivicNavigationState
     @State private var activeTab: Int = 0
+    private let filterEngine = SmartFilterEngine()
 
     private var palette: CivicPalette { CivicPalette.current(for: colorScheme) }
+
+    private var inboxCount: Int {
+        tasks.filter { filterEngine.isInInbox($0.toDTO()) }.count
+    }
 
     private var inspectedTaskBinding: Binding<TaskItem?> {
         Binding(
@@ -28,20 +33,13 @@ struct iOSRootView: View {
     }
 
     var body: some View {
-        ZStack(alignment: .bottomTrailing) {
+        ZStack(alignment: .bottom) {
             TabView(selection: $activeTab) {
                 NavigationStack {
                     TodayLedgerView(nav: nav)
                         .navigationBarTitleDisplayMode(.inline)
                         .toolbar {
-                            ToolbarItem(placement: .topBarTrailing) {
-                                Button {
-                                    nav.isCommandPalettePresented = true
-                                } label: {
-                                    Image(systemName: "magnifyingglass")
-                                }
-                                .accessibilityLabel("Command Palette")
-                            }
+                            ledgerToolbarItems(inlineCompose: true)
                         }
                 }
                 .tabItem {
@@ -52,15 +50,22 @@ struct iOSRootView: View {
                 NavigationStack {
                     InboxLedgerView(nav: nav)
                         .navigationBarTitleDisplayMode(.inline)
+                        .toolbar {
+                            ledgerToolbarItems(inlineCompose: true)
+                        }
                 }
                 .tabItem {
                     Label("Inbox", systemImage: "tray")
                 }
+                .badge(inboxCount)
                 .tag(1)
 
                 NavigationStack {
                     UpcomingLedgerView(nav: nav)
                         .navigationBarTitleDisplayMode(.inline)
+                        .toolbar {
+                            ledgerToolbarItems(inlineCompose: false)
+                        }
                 }
                 .tabItem {
                     Label("Upcoming", systemImage: "calendar")
@@ -80,21 +85,27 @@ struct iOSRootView: View {
                         Section("Views") {
                             NavigationLink {
                                 AnytimeLedgerView(nav: nav)
+                                    .navigationBarTitleDisplayMode(.inline)
+                                    .toolbar { ledgerToolbarItems(inlineCompose: false) }
                             } label: {
                                 Label("Anytime", systemImage: "square.stack.3d.up")
                             }
                             NavigationLink {
                                 SomedayLedgerView(nav: nav)
+                                    .navigationBarTitleDisplayMode(.inline)
+                                    .toolbar { ledgerToolbarItems(inlineCompose: false) }
                             } label: {
                                 Label("Someday", systemImage: "archivebox")
                             }
                             NavigationLink {
                                 TagsBrowserView(nav: nav)
+                                    .navigationBarTitleDisplayMode(.inline)
                             } label: {
                                 Label("Tags", systemImage: "tag")
                             }
                             NavigationLink {
                                 LogbookLedgerView(nav: nav)
+                                    .navigationBarTitleDisplayMode(.inline)
                             } label: {
                                 Label("Logbook", systemImage: "checkmark.circle")
                             }
@@ -104,6 +115,7 @@ struct iOSRootView: View {
                             ForEach(filters) { filter in
                                 NavigationLink {
                                     SmartFilterLedgerView(filter: filter, nav: nav)
+                                        .navigationBarTitleDisplayMode(.inline)
                                 } label: {
                                     Label(filter.name, systemImage: filter.iconName)
                                 }
@@ -130,6 +142,16 @@ struct iOSRootView: View {
                         }
                     }
                     .navigationTitle("Browse")
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button {
+                                nav.openQuickAdd()
+                            } label: {
+                                Image(systemName: "plus")
+                            }
+                            .accessibilityLabel("New Task")
+                        }
+                    }
                 }
                 .tabItem {
                     Label("Browse", systemImage: "ellipsis.circle")
@@ -146,27 +168,8 @@ struct iOSRootView: View {
                 }
             }
 
-            VStack(alignment: .trailing, spacing: 10) {
-                UndoToastBar(nav: nav, palette: palette)
-
-                Button {
-                    if activeTab == 0 || activeTab == 1 || activeTab == 2 {
-                        nav.triggerNewTask()
-                    } else {
-                        nav.openQuickAdd()
-                    }
-                } label: {
-                    Image(systemName: "plus")
-                        .font(.system(size: 22, weight: .bold))
-                        .foregroundStyle(.white)
-                        .frame(width: 56, height: 56)
-                        .background(Circle().fill(palette.cobalt))
-                        .shadow(color: palette.cobalt.opacity(0.32), radius: 10, y: 4)
-                }
-                .accessibilityLabel("Quick Capture Task")
-                .padding(.trailing, 20)
-                .padding(.bottom, 58)
-            }
+            UndoToastBar(nav: nav, palette: palette)
+                .padding(.bottom, 76)
         }
         .sheet(isPresented: $nav.isQuickAddPresented) {
             QuickAddView(
@@ -214,22 +217,63 @@ struct iOSRootView: View {
             PortabilityView()
         }
     }
+
+    @ToolbarContentBuilder
+    private func ledgerToolbarItems(inlineCompose: Bool) -> some ToolbarContent {
+        ToolbarItemGroup(placement: .topBarTrailing) {
+            Button {
+                nav.isCommandPalettePresented = true
+            } label: {
+                Image(systemName: "magnifyingglass")
+            }
+            .accessibilityLabel("Search & Commands")
+
+            Button {
+                if inlineCompose {
+                    nav.triggerNewTask()
+                } else {
+                    nav.openQuickAdd()
+                }
+            } label: {
+                Image(systemName: "plus")
+                    .fontWeight(.semibold)
+            }
+            .accessibilityLabel("New Task")
+        }
+    }
 }
 
 struct iOSProjectsListView: View {
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.colorScheme) private var colorScheme
     @Query(sort: \ProjectItem.sortOrder) private var projects: [ProjectItem]
     @Bindable var nav: CivicNavigationState
 
     private var palette: CivicPalette { CivicPalette.current(for: colorScheme) }
 
+    private var activeProjects: [ProjectItem] {
+        projects.filter { !$0.isArchived }
+    }
+
     var body: some View {
         List {
-            ForEach(projects.filter { !$0.isArchived }) { project in
+            ForEach(activeProjects) { project in
                 NavigationLink {
                     ProjectLedgerView(project: project, nav: nav)
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbar {
+                            ToolbarItem(placement: .topBarTrailing) {
+                                Button {
+                                    nav.openQuickAdd(defaultProjectID: project.id)
+                                } label: {
+                                    Image(systemName: "plus")
+                                        .fontWeight(.semibold)
+                                }
+                                .accessibilityLabel("New Task in \(project.title)")
+                            }
+                        }
                 } label: {
-                    HStack(spacing: 10) {
+                    HStack(spacing: 12) {
                         ProjectProgressRing(
                             progress: project.completionProgress,
                             tint: Color(hexString: project.colorHex),
@@ -245,22 +289,48 @@ struct iOSProjectsListView: View {
                             }
                         }
                         Spacer()
-                        Text("\(project.openTaskCount)")
-                            .font(CivicTypography.ledgerMeta)
-                            .foregroundStyle(palette.inkTertiary)
+                        if project.openTaskCount > 0 {
+                            Text("\(project.openTaskCount)")
+                                .font(CivicTypography.ledgerMeta)
+                                .foregroundStyle(palette.inkTertiary)
+                        }
                     }
+                }
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                    Button(role: .destructive) {
+                        modelContext.delete(project)
+                        WorkspaceService(modelContext: modelContext).saveAndNotify()
+                    } label: {
+                        Label("Delete", systemImage: "trash")
+                    }
+                    Button {
+                        project.isArchived = true
+                        project.updatedAt = Date()
+                        WorkspaceService(modelContext: modelContext).saveAndNotify()
+                    } label: {
+                        Label("Archive", systemImage: "archivebox")
+                    }
+                    .tint(palette.amber)
                 }
             }
         }
         .navigationTitle("Projects")
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
                 Button {
                     nav.isNewProjectSheetPresented = true
                 } label: {
                     Image(systemName: "folder.badge.plus")
                 }
                 .accessibilityLabel("New Project")
+
+                Button {
+                    nav.openQuickAdd()
+                } label: {
+                    Image(systemName: "plus")
+                        .fontWeight(.semibold)
+                }
+                .accessibilityLabel("New Task")
             }
         }
     }

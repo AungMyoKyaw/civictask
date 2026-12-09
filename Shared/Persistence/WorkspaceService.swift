@@ -756,7 +756,7 @@ public final class WorkspaceService {
         t1.tags = [tagFocus]
 
         let t2 = TaskItem(
-            title: "Drag this task onto a sidebar project or Day Timeline slot",
+            title: "Tap a task to inspect subtasks, notes, or reschedule",
             notes: "Reorder tasks by dragging, or click the checklist pill to expand subtasks inline.",
             status: .active,
             startDate: today,

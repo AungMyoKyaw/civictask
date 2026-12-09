@@ -201,12 +201,14 @@ public struct InlineTaskComposerRow: View {
 
                 Spacer()
 
+                #if os(macOS)
                 Text("⌘N")
                     .font(CivicTypography.microBadge)
                     .foregroundStyle(palette.inkTertiary.opacity(0.75))
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
                     .background(Capsule().fill(palette.surfaceSubtle))
+                #endif
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 9)
@@ -222,11 +224,7 @@ public struct InlineTaskComposerRow: View {
                 Circle()
                     .strokeBorder(checkboxStrokeColor, lineWidth: 1.75)
                     .frame(width: 19, height: 19)
-                    #if os(iOS)
-                    .frame(minWidth: 44, minHeight: 44)
-                    #else
-                    .frame(minWidth: 28, minHeight: 28)
-                    #endif
+                    .frame(width: 24, height: 24)
                     .padding(.top, 1)
 
                 VStack(alignment: .leading, spacing: 6) {

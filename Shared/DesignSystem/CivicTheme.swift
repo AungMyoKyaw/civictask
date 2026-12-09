@@ -172,12 +172,12 @@ public struct CivicCheckbox: View {
                         .frame(width: size, height: size)
                 }
             }
+            .frame(width: max(size + 4, 24), height: max(size + 4, 24))
             #if os(iOS)
-            .frame(minWidth: max(size, 44), minHeight: max(size, 44))
+            .contentShape(Rectangle().inset(by: -10))
             #else
-            .frame(minWidth: max(size, 28), minHeight: max(size, 28))
-            #endif
             .contentShape(Rectangle())
+            #endif
         }
         .buttonStyle(.plain)
         .accessibilityLabel(isCompleted ? "Mark incomplete" : "Mark complete")
