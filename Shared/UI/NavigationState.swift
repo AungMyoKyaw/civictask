@@ -108,7 +108,7 @@ public final class CivicNavigationState {
 
     public var supportsInlineCapture: Bool {
         switch selectedDestination {
-        case .today, .inbox, .upcoming, .anytime, .someday, .project:
+        case .today, .inbox, .upcoming, .anytime, .project:
             return true
         default:
             return false

@@ -91,6 +91,8 @@ struct MacMainView: View {
                     UndoToastBar(nav: nav, palette: palette)
                 }
             }
+            .focusable()
+            .focusEffectDisabled()
             .onKeyPress(.downArrow) {
                 nav.moveSelection(by: 1, in: visibleOrderedTaskIDs)
                 return .handled
@@ -98,6 +100,13 @@ struct MacMainView: View {
             .onKeyPress(.upArrow) {
                 nav.moveSelection(by: -1, in: visibleOrderedTaskIDs)
                 return .handled
+            }
+            .onKeyPress(.return) {
+                if nav.selectedTaskID != nil {
+                    nav.isInspectorVisible = true
+                    return .handled
+                }
+                return .ignored
             }
             .onKeyPress(.escape) {
                 if !nav.effectiveSelectedTaskIDs.isEmpty {

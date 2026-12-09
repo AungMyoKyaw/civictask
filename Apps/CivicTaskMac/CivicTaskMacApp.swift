@@ -15,7 +15,7 @@ struct CivicTaskMacApp: App {
     }
 
     var body: some Scene {
-        WindowGroup("CivicTask") {
+        Window("CivicTask", id: "main") {
             MacMainView(nav: nav)
                 .modelContainer(container)
                 .preferredColorScheme(settings.appearance.colorScheme)
@@ -30,18 +30,25 @@ struct CivicTaskMacApp: App {
                 }
         }
         .commands {
-            CommandGroup(after: .newItem) {
+            CommandGroup(replacing: .newItem) {
                 Button("New Task") {
                     nav.triggerNewTask()
                 }
                 .keyboardShortcut("n", modifiers: .command)
 
-                Button("New Project") {
+                Button("Quick Capture…") {
+                    nav.openQuickAdd()
+                }
+                .keyboardShortcut("n", modifiers: [.command, .option])
+
+                Button("New Project…") {
                     nav.isNewProjectSheetPresented = true
                 }
                 .keyboardShortcut("n", modifiers: [.command, .shift])
 
-                Button("Command Palette") {
+                Divider()
+
+                Button("Command Palette…") {
                     nav.isCommandPalettePresented = true
                 }
                 .keyboardShortcut("k", modifiers: .command)
@@ -56,14 +63,24 @@ struct CivicTaskMacApp: App {
 
             CommandGroup(replacing: .undoRedo) {
                 Button("Undo") {
-                    CivicModelContainer.sharedUndoManager.undo()
-                    try? container.mainContext.save()
+                    if let textView = NSApp.keyWindow?.firstResponder as? NSTextView,
+                       let textUndo = textView.undoManager, textUndo.canUndo {
+                        textUndo.undo()
+                    } else if CivicModelContainer.sharedUndoManager.canUndo {
+                        CivicModelContainer.sharedUndoManager.undo()
+                        try? container.mainContext.save()
+                    }
                 }
                 .keyboardShortcut("z", modifiers: .command)
 
                 Button("Redo") {
-                    CivicModelContainer.sharedUndoManager.redo()
-                    try? container.mainContext.save()
+                    if let textView = NSApp.keyWindow?.firstResponder as? NSTextView,
+                       let textUndo = textView.undoManager, textUndo.canRedo {
+                        textUndo.redo()
+                    } else if CivicModelContainer.sharedUndoManager.canRedo {
+                        CivicModelContainer.sharedUndoManager.redo()
+                        try? container.mainContext.save()
+                    }
                 }
                 .keyboardShortcut("z", modifiers: [.command, .shift])
             }
@@ -129,7 +146,7 @@ struct CivicTaskMacApp: App {
                         nav.clearSelection()
                     }
                 }
-                .keyboardShortcut(".", modifiers: .command)
+                .keyboardShortcut("c", modifiers: [.command, .shift])
 
                 Button("When / Schedule…") {
                     guard !nav.effectiveSelectedTaskIDs.isEmpty else { return }
