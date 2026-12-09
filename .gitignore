@@ -9,3 +9,5 @@ Signing.xcconfig
 .env
 .env.*
 .audit/
+dist/
+.build/

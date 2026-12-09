@@ -47,6 +47,7 @@ targets:
     info:
       path: Apps/CivicTaskMac/Info.plist
       properties:
+        ITSAppUsesNonExemptEncryption: false
         CivicTaskAppGroupID: group.com.aungmyokyaw.civictask
         CKSharingSupported: true
         CFBundleURLTypes:
@@ -112,6 +113,7 @@ targets:
     info:
       path: Apps/CivicTaskiOS/Info.plist
       properties:
+        ITSAppUsesNonExemptEncryption: false
         CivicTaskAppGroupID: group.com.aungmyokyaw.civictask
         CKSharingSupported: true
         NSSupportsLiveActivities: true
@@ -179,6 +181,7 @@ targets:
     info:
       path: Apps/CivicTaskWatch/Info.plist
       properties:
+        ITSAppUsesNonExemptEncryption: false
         CivicTaskAppGroupID: group.com.aungmyokyaw.civictask
         WKApplication: true
         WKRunsIndependentlyOfCompanionApp: true

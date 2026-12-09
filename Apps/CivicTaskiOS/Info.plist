@@ -33,6 +33,8 @@
 	<true/>
 	<key>CivicTaskAppGroupID</key>
 	<string>group.com.aungmyokyaw.civictask</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSAlarmKitUsageDescription</key>
 	<string>CivicTask uses AlarmKit to trigger urgent deadline alarms that break through Focus and Silent modes.</string>
 	<key>NSSupportsLiveActivities</key>

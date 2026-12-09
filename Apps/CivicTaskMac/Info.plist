@@ -33,5 +33,7 @@
 	<true/>
 	<key>CivicTaskAppGroupID</key>
 	<string>group.com.aungmyokyaw.civictask</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>

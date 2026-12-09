@@ -20,6 +20,8 @@
 	<string>1</string>
 	<key>CivicTaskAppGroupID</key>
 	<string>group.com.aungmyokyaw.civictask</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>WKApplication</key>
 	<true/>
 	<key>WKCompanionAppBundleIdentifier</key>
