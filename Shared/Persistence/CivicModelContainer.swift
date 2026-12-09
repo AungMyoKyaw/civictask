@@ -44,6 +44,7 @@ public enum CivicModelContainer {
     /// Automatically degrades to local App Group storage (or local Documents store) when running
     /// unsigned in Simulator/CI without CloudKit entitlements, so builds and tests never crash.
     public static func makeShared(enableCloudKit: Bool = true) -> ModelContainer {
+        ensureApplicationSupportDirectoryExists()
         let appGroupID = resolvedAppGroupID()
 
         if enableCloudKit, hasCloudKitEntitlement() {
@@ -107,7 +108,16 @@ public enum CivicModelContainer {
         }
     }
 
+    private static func ensureApplicationSupportDirectoryExists() {
+        if let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
+            try? FileManager.default.createDirectory(at: appSupport, withIntermediateDirectories: true)
+        }
+    }
+
     private static func resolvedAppGroupID() -> String? {
+        #if DEBUG && !os(macOS)
+        return nil
+        #else
         if let configured = Bundle.main.object(forInfoDictionaryKey: "CivicTaskAppGroupID") as? String,
            !configured.isEmpty,
            !configured.contains("$("),
@@ -118,9 +128,14 @@ public enum CivicModelContainer {
             return CivicConstants.appGroupID
         }
         return nil
+        #endif
     }
 
     private static func hasCloudKitEntitlement() -> Bool {
-        FileManager.default.ubiquityIdentityToken != nil
+        #if DEBUG
+        return false
+        #else
+        return FileManager.default.ubiquityIdentityToken != nil
+        #endif
     }
 }
