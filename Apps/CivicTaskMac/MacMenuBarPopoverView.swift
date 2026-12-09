@@ -6,6 +6,7 @@ import TaskCore
 struct MacMenuBarPopoverView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.openWindow) private var openWindow
     @Query(sort: \TaskItem.sortOrder) private var tasks: [TaskItem]
 
     @Bindable var nav: CivicNavigationState
@@ -89,6 +90,7 @@ struct MacMenuBarPopoverView: View {
 
             HStack {
                 Button("Open App") {
+                    openWindow(id: "main")
                     NSApp.activate(ignoringOtherApps: true)
                 }
                 .font(.system(size: 12, weight: .medium))

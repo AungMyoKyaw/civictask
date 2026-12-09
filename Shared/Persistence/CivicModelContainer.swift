@@ -5,6 +5,21 @@ public enum CivicModelContainer {
     @MainActor
     public static let sharedUndoManager = UndoManager()
 
+    private static let syncStatusLock = NSLock()
+    nonisolated(unsafe) private static var _activeSyncStatus: String = "Initializing…"
+
+    public static var activeSyncStatus: String {
+        syncStatusLock.lock()
+        defer { syncStatusLock.unlock() }
+        return _activeSyncStatus
+    }
+
+    private static func setActiveSyncStatus(_ status: String) {
+        syncStatusLock.lock()
+        _activeSyncStatus = status
+        syncStatusLock.unlock()
+    }
+
     @MainActor
     public static let shared: ModelContainer = {
         let container = makeShared()
@@ -41,6 +56,7 @@ public enum CivicModelContainer {
                 cloudKitDatabase: .private(CivicConstants.cloudKitContainerID)
             )
             if let container = try? ModelContainer(for: schema, configurations: [cloudConfig]) {
+                setActiveSyncStatus("iCloud Sync Active (CloudKit Private DB)")
                 return container
             }
         }
@@ -55,6 +71,7 @@ public enum CivicModelContainer {
                 cloudKitDatabase: .none
             )
             if let container = try? ModelContainer(for: schema, configurations: [groupLocalConfig]) {
+                setActiveSyncStatus("Local App Group (Sign Release build with Apple Team to enable iCloud)")
                 return container
             }
         }
@@ -67,8 +84,10 @@ public enum CivicModelContainer {
             cloudKitDatabase: .none
         )
         do {
+            setActiveSyncStatus("Local Storage Only (Unsigned Debug Build)")
             return try ModelContainer(for: schema, configurations: [fallbackConfig])
         } catch {
+            setActiveSyncStatus("In-Memory Fallback")
             return makeInMemory()
         }
     }

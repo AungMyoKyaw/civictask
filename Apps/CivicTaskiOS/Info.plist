@@ -37,5 +37,9 @@
 	<string>CivicTask uses AlarmKit to trigger urgent deadline alarms that break through Focus and Silent modes.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 </dict>
 </plist>

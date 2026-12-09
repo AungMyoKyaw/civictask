@@ -112,6 +112,8 @@ targets:
         CivicTaskAppGroupID: group.com.aungmyokyaw.civictask
         CKSharingSupported: true
         NSSupportsLiveActivities: true
+        UIBackgroundModes:
+          - remote-notification
         NSAlarmKitUsageDescription: CivicTask uses AlarmKit to trigger urgent deadline alarms that break through Focus and Silent modes.
         CFBundleURLTypes:
           - CFBundleURLName: com.aungmyokyaw.civictask

@@ -264,7 +264,7 @@ public struct SettingsAndIntegrationsView: View {
     @ViewBuilder
     private var syncSection: some View {
         Section("iCloud Sync & Storage") {
-            LabeledContent("iCloud Status", value: FileManager.default.ubiquityIdentityToken != nil ? "Signed In" : "Local Only")
+            LabeledContent("iCloud Status", value: CivicModelContainer.activeSyncStatus)
             LabeledContent("CloudKit Container", value: CivicConstants.cloudKitContainerID)
             if !syncStatus.isEmpty {
                 Text(syncStatus)
