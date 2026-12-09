@@ -40,7 +40,7 @@ concurrency:
 jobs:
   verify:
     name: Verify Release Tests
-    runs-on: macos-26
+    runs-on: macos-15
     outputs:
       version: ${{ steps.meta.outputs.version }}
       build_number: ${{ steps.meta.outputs.build_number }}
@@ -77,7 +77,7 @@ jobs:
     name: Upload to Mac App Store
     needs: verify
     if: ${{ github.event_name == 'push' || inputs.upload_app_store }}
-    runs-on: macos-26
+    runs-on: macos-15
     env:
       VERSION: ${{ needs.verify.outputs.version }}
       BUILD_NUMBER: ${{ needs.verify.outputs.build_number }}
@@ -184,7 +184,7 @@ jobs:
     name: Build & Publish Universal DMG
     needs: verify
     if: ${{ github.event_name == 'push' || inputs.publish_github_release }}
-    runs-on: macos-26
+    runs-on: macos-15
     env:
       VERSION: ${{ needs.verify.outputs.version }}
       TAG: ${{ needs.verify.outputs.tag }}
