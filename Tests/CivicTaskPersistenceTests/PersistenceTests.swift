@@ -18,8 +18,8 @@ struct PersistenceTests {
         let tasks = try context.fetch(FetchDescriptor<TaskItem>())
         let filters = try context.fetch(FetchDescriptor<SmartFilterItem>())
 
-        #expect(projects.count == 3)
-        #expect(tasks.count == 5)
+        #expect(projects.count == 2)
+        #expect(tasks.count == 4)
         #expect(filters.count == 2)
     }
 
@@ -77,13 +77,13 @@ struct PersistenceTests {
         let cleanService = WorkspaceService(modelContext: cleanContext)
 
         let importedTasks = try cleanService.importJSONData(exportedData)
-        #expect(importedTasks == 5)
+        #expect(importedTasks == 4)
 
         let importedProjects = try cleanContext.fetch(FetchDescriptor<ProjectItem>())
         let importedFilters = try cleanContext.fetch(FetchDescriptor<SmartFilterItem>())
         let importedSessions = try cleanContext.fetch(FetchDescriptor<FocusSessionItem>())
 
-        #expect(importedProjects.count == 3)
+        #expect(importedProjects.count == 2)
         #expect(importedFilters.count == 2)
         #expect(importedSessions.count == 1)
     }
@@ -102,5 +102,30 @@ struct PersistenceTests {
 
         let projects = try context.fetch(FetchDescriptor<ProjectItem>())
         #expect(projects.count == 6)
+    }
+
+    @Test("Drag reordering, Someday status, attachments, and batch completion work cleanly")
+    func testReorderSomedayAttachmentsAndBatch() throws {
+        let container = CivicModelContainer.makeInMemory()
+        let context = ModelContext(container)
+        let service = WorkspaceService(modelContext: context)
+
+        let t1 = service.createTask(fromNaturalLanguage: "First task")
+        let t2 = service.createTask(fromNaturalLanguage: "Second task")
+        let t3 = service.createTask(fromNaturalLanguage: "Third task")
+
+        service.reorderTask(t3.id, before: t1.id, in: [t1, t2, t3])
+        #expect(t3.sortOrder < t1.sortOrder)
+
+        service.moveTaskToSomeday(t2)
+        #expect(t2.status == .someday)
+
+        let att = service.addAttachment(to: t1, fileName: "spec.pdf", contentType: "com.adobe.pdf", data: Data("hello".utf8))
+        #expect(att.byteCount == 5)
+        #expect(t1.sortedAttachments.count == 1)
+
+        service.batchComplete([t1, t3])
+        #expect(t1.status == .completed)
+        #expect(t3.status == .completed)
     }
 }

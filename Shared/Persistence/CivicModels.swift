@@ -72,6 +72,12 @@ public final class ProjectItem {
         (tasks ?? []).filter { $0.status == .completed }.count
     }
 
+    public var completionProgress: Double {
+        let total = openTaskCount + completedTaskCount
+        guard total > 0 else { return 0 }
+        return Double(completedTaskCount) / Double(total)
+    }
+
     public func toDTO() -> ProjectDTO {
         ProjectDTO(
             id: id,
@@ -181,6 +187,37 @@ public final class SubtaskItem {
 }
 
 @Model
+public final class AttachmentItem {
+    public var id: UUID = UUID()
+    public var fileName: String = ""
+    public var contentType: String = "public.data"
+    public var byteCount: Int = 0
+    public var createdAt: Date = Date()
+
+    @Attribute(.externalStorage)
+    public var data: Data = Data()
+
+    public var task: TaskItem?
+
+    public init(
+        id: UUID = UUID(),
+        fileName: String,
+        contentType: String = "public.data",
+        data: Data = Data(),
+        createdAt: Date = Date(),
+        task: TaskItem? = nil
+    ) {
+        self.id = id
+        self.fileName = fileName
+        self.contentType = contentType
+        self.data = data
+        self.byteCount = data.count
+        self.createdAt = createdAt
+        self.task = task
+    }
+}
+
+@Model
 public final class TaskItem {
     public var id: UUID = UUID()
     public var title: String = ""
@@ -205,6 +242,9 @@ public final class TaskItem {
 
     @Relationship(deleteRule: .cascade, inverse: \SubtaskItem.task)
     public var subtasks: [SubtaskItem]?
+
+    @Relationship(deleteRule: .cascade, inverse: \AttachmentItem.task)
+    public var attachments: [AttachmentItem]?
 
     public var tags: [TagItem]?
 
@@ -280,6 +320,10 @@ public final class TaskItem {
 
     public var completedSubtaskCount: Int {
         (subtasks ?? []).filter(\.isCompleted).count
+    }
+
+    public var sortedAttachments: [AttachmentItem] {
+        (attachments ?? []).sorted { $0.createdAt < $1.createdAt }
     }
 
     public func toDTO() -> TaskDTO {

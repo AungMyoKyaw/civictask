@@ -10,23 +10,30 @@ public struct QuickAddView: View {
     @Query(sort: \ProjectItem.sortOrder) private var projects: [ProjectItem]
 
     @State private var rawInput: String
+    @State private var notesInput: String
     @State private var ignoredTokenIDs: Set<String> = []
     @State private var selectedProjectID: UUID?
+    @State private var autofillAttached: Bool = false
     @FocusState private var isInputFocused: Bool
 
     private let parser = NaturalLanguageParser()
     private let defaultStartDate: Date?
+    private let autofillContext: AutofillContext?
     private let onCreated: ((TaskItem) -> Void)?
 
     public init(
         initialText: String = "",
+        initialNotes: String = "",
         defaultProjectID: UUID? = nil,
         defaultStartDate: Date? = nil,
+        autofillContext: AutofillContext? = nil,
         onCreated: ((TaskItem) -> Void)? = nil
     ) {
         self._rawInput = State(initialValue: initialText)
+        self._notesInput = State(initialValue: initialNotes)
         self._selectedProjectID = State(initialValue: defaultProjectID)
         self.defaultStartDate = defaultStartDate
+        self.autofillContext = autofillContext
         self.onCreated = onCreated
     }
 
@@ -51,7 +58,7 @@ public struct QuickAddView: View {
             }
 
             TextField(
-                "Submit grant narrative tomorrow 17:00 #CivicGrant @funding !1 !alarm",
+                "Review PR tomorrow 5pm #Work @focus !1 !alarm",
                 text: $rawInput,
                 axis: .vertical
             )
@@ -104,6 +111,29 @@ public struct QuickAddView: View {
                             .buttonStyle(.plain)
                         }
                     }
+                }
+            }
+
+            if let autofill = autofillContext {
+                HStack(spacing: 8) {
+                    Button {
+                        if rawInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                            rawInput = autofill.title
+                        }
+                        if !notesInput.contains(autofill.urlString) {
+                            notesInput = notesInput.isEmpty ? autofill.urlString : "\(notesInput)\n\(autofill.urlString)"
+                        }
+                        autofillAttached = true
+                    } label: {
+                        CivicPill(
+                            autofillAttached ? "Linked from \(autofill.sourceApp)" : "Autofill: \(autofill.title.prefix(34))",
+                            foreground: autofillAttached ? palette.emerald : palette.cobalt,
+                            background: autofillAttached ? palette.emeraldSoft : palette.cobaltSoft,
+                            systemImage: autofillAttached ? "checkmark.circle.fill" : "link.badge.plus"
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    Spacer()
                 }
             }
 
@@ -204,6 +234,7 @@ public struct QuickAddView: View {
         let explicitProject = selectedProjectID.flatMap { id in projects.first(where: { $0.id == id }) }
         let created = service.createTask(
             fromNaturalLanguage: trimmed,
+            notes: notesInput,
             defaultProject: explicitProject,
             defaultStartDate: defaultStartDate,
             ignoredTokenIDs: ignoredTokenIDs

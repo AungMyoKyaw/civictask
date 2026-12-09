@@ -212,5 +212,39 @@ struct TaskCoreTests {
         let focusRoute = CivicTaskRoute.startFocus(taskID: id, minutes: 30)
         let encoded = DeepLinkCodec.url(for: focusRoute)
         #expect(DeepLinkCodec.parse(encoded) == focusRoute)
+
+        let anytimeURL = URL(string: "civictask://view/anytime")!
+        #expect(DeepLinkCodec.parse(anytimeURL) == .view(.anytime))
+        let somedayURL = URL(string: "civictask://view/someday")!
+        #expect(DeepLinkCodec.parse(somedayURL) == .view(.someday))
+    }
+
+    @Test("SmartFilterEngine handles Anytime, Someday, Tag filtering, and Upcoming day groups")
+    func testAnytimeSomedayAndUpcomingGroups() {
+        let engine = SmartFilterEngine()
+        let ref = makeDate(2026, 12, 8, hour: 10, minute: 0)
+        let projID = UUID()
+
+        let inboxTask = TaskDTO(title: "Unprocessed", status: .inbox)
+        let undatedProjectTask = TaskDTO(title: "Anytime work", status: .active, projectID: projID, tagNames: ["deep"])
+        let somedayTask = TaskDTO(title: "Learn Rust", status: .someday, projectID: projID, tagNames: ["learning"])
+        let tomorrowTask = TaskDTO(title: "Dentist", status: .active, startDate: makeDate(2026, 12, 9, hour: 14))
+        let nextWeekTask = TaskDTO(title: "Quarterly review", status: .active, startDate: makeDate(2026, 12, 18, hour: 9))
+        let laterTask = TaskDTO(title: "Annual tax prep", status: .active, startDate: makeDate(2027, 1, 15, hour: 9))
+
+        let all = [inboxTask, undatedProjectTask, somedayTask, tomorrowTask, nextWeekTask, laterTask]
+
+        #expect(engine.isInInbox(inboxTask) == true)
+        #expect(engine.isInInbox(somedayTask) == false)
+        #expect(engine.anytimeTasks(all, referenceDate: ref, calendar: utcCalendar).map(\.title) == ["Anytime work"])
+        #expect(engine.somedayTasks(all).map(\.title) == ["Learn Rust"])
+        #expect(engine.tasks(withTag: "deep", in: all).map(\.title) == ["Anytime work"])
+
+        let groups = engine.groupUpcoming(all, referenceDate: ref, calendar: utcCalendar)
+        #expect(groups.first?.title == "Tomorrow")
+        #expect(groups.first?.tasks.map(\.title) == ["Dentist"])
+        #expect(groups.contains(where: { $0.id == "next-week" && $0.tasks.map(\.title) == ["Quarterly review"] }))
+        #expect(groups.contains(where: { $0.id == "later" && $0.tasks.map(\.title) == ["Annual tax prep"] }))
+        #expect(ProductivityTemplates.personal.count == 4)
     }
 }

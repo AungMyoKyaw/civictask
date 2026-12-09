@@ -67,6 +67,7 @@ public final class EventKitBridge {
     public static let shared = EventKitBridge()
 
     public private(set) var todayEvents: [CalendarOverlayEvent] = []
+    public private(set) var upcomingEventsByDay: [Date: [CalendarOverlayEvent]] = [:]
     public private(set) var calendarAuthorized: Bool = false
     public private(set) var remindersAuthorized: Bool = false
     public private(set) var lastStatusMessage: String = ""
@@ -120,6 +121,38 @@ public final class EventKitBridge {
                 )
             }
         self.todayEvents = events
+        #endif
+    }
+
+    public func refreshUpcomingEvents(days: Int = 7, referenceDate: Date = Date()) async {
+        #if canImport(EventKit) && !os(watchOS)
+        let status = EKEventStore.authorizationStatus(for: .event)
+        guard status == .fullAccess else {
+            calendarAuthorized = false
+            return
+        }
+        calendarAuthorized = true
+        let cal = Calendar.current
+        let start = cal.startOfDay(for: referenceDate)
+        guard let end = cal.date(byAdding: .day, value: max(1, days) + 1, to: start) else { return }
+        let predicate = eventStore.predicateForEvents(withStart: start, end: end, calendars: nil)
+        let allEvents = eventStore.events(matching: predicate).sorted { $0.startDate < $1.startDate }
+
+        var grouped: [Date: [CalendarOverlayEvent]] = [:]
+        for ev in allEvents {
+            let day = cal.startOfDay(for: ev.startDate)
+            let mapped = CalendarOverlayEvent(
+                id: ev.eventIdentifier ?? UUID().uuidString,
+                title: ev.title ?? "Untitled Event",
+                startDate: ev.startDate,
+                endDate: ev.endDate,
+                isAllDay: ev.isAllDay,
+                calendarTitle: ev.calendar.title
+            )
+            grouped[day, default: []].append(mapped)
+        }
+        self.upcomingEventsByDay = grouped
+        self.todayEvents = grouped[start] ?? []
         #endif
     }
 
@@ -225,6 +258,48 @@ public final class EventKitBridge {
         }
         #else
         return nil
+        #endif
+    }
+
+    public func fetchAllReminders(listName: String) async -> [ImportedReminderItem] {
+        #if canImport(EventKit) && !os(watchOS)
+        if !remindersAuthorized {
+            let granted = await requestRemindersAccess()
+            guard granted else { return [] }
+        }
+        let allCalendars = eventStore.calendars(for: .reminder)
+        let matched = allCalendars.filter { $0.title.caseInsensitiveCompare(listName) == .orderedSame }
+        let calendarsToQuery = matched.isEmpty ? nil : matched
+        let predicate = eventStore.predicateForReminders(in: calendarsToQuery)
+
+        let store = self.eventStore
+        return await withCheckedContinuation { continuation in
+            store.fetchReminders(matching: predicate) { reminders in
+                let mapped = (reminders ?? []).map { rem in
+                    ImportedReminderItem(
+                        identifier: rem.calendarItemIdentifier,
+                        title: rem.title ?? "Untitled Reminder",
+                        notes: rem.notes ?? "",
+                        dueDate: rem.dueDateComponents?.date,
+                        isCompleted: rem.isCompleted,
+                        priority: rem.priority
+                    )
+                }
+                continuation.resume(returning: mapped)
+            }
+        }
+        #else
+        return []
+        #endif
+    }
+
+    public func setReminderCompleted(identifier: String, isCompleted: Bool) async {
+        #if canImport(EventKit) && !os(watchOS)
+        guard EKEventStore.authorizationStatus(for: .reminder) == .fullAccess else { return }
+        guard let item = eventStore.calendarItem(withIdentifier: identifier) as? EKReminder else { return }
+        item.isCompleted = isCompleted
+        item.completionDate = isCompleted ? Date() : nil
+        try? eventStore.save(item, commit: true)
         #endif
     }
 }

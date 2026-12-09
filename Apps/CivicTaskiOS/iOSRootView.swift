@@ -77,6 +77,29 @@ struct iOSRootView: View {
 
                 NavigationStack {
                     List {
+                        Section("Views") {
+                            NavigationLink {
+                                AnytimeLedgerView(nav: nav)
+                            } label: {
+                                Label("Anytime", systemImage: "square.stack.3d.up")
+                            }
+                            NavigationLink {
+                                SomedayLedgerView(nav: nav)
+                            } label: {
+                                Label("Someday", systemImage: "archivebox")
+                            }
+                            NavigationLink {
+                                TagsBrowserView(nav: nav)
+                            } label: {
+                                Label("Tags", systemImage: "tag")
+                            }
+                            NavigationLink {
+                                LogbookLedgerView(nav: nav)
+                            } label: {
+                                Label("Logbook", systemImage: "checkmark.circle")
+                            }
+                        }
+
                         Section("Smart Filters") {
                             ForEach(filters) { filter in
                                 NavigationLink {
@@ -93,21 +116,11 @@ struct iOSRootView: View {
                             }
                         }
 
-                        Section("Workspace") {
-                            NavigationLink {
-                                LogbookLedgerView(nav: nav)
-                            } label: {
-                                Label("Logbook", systemImage: "checkmark.circle")
-                            }
-                            NavigationLink {
-                                PublicGoodTemplatesView(nav: nav)
-                            } label: {
-                                Label("Public-Good Templates", systemImage: "sparkles")
-                            }
+                        Section("Settings & Data") {
                             NavigationLink {
                                 PortabilityView()
                             } label: {
-                                Label("Open Data & Export", systemImage: "arrow.up.arrow.down.circle")
+                                Label("Import & Export", systemImage: "arrow.up.arrow.down.circle")
                             }
                             NavigationLink {
                                 SettingsAndIntegrationsView()
@@ -116,10 +129,10 @@ struct iOSRootView: View {
                             }
                         }
                     }
-                    .navigationTitle("More")
+                    .navigationTitle("Browse")
                 }
                 .tabItem {
-                    Label("More", systemImage: "ellipsis.circle")
+                    Label("Browse", systemImage: "ellipsis.circle")
                 }
                 .tag(4)
             }
@@ -129,7 +142,6 @@ struct iOSRootView: View {
                 case 0: nav.selectedDestination = .today
                 case 1: nav.selectedDestination = .inbox
                 case 2: nav.selectedDestination = .upcoming
-                case 4: nav.selectedDestination = .settings
                 default: break
                 }
             }
@@ -159,6 +171,7 @@ struct iOSRootView: View {
         .sheet(isPresented: $nav.isQuickAddPresented) {
             QuickAddView(
                 initialText: nav.quickAddPrefill,
+                initialNotes: nav.quickAddNotesPrefill,
                 defaultProjectID: nav.quickAddDefaultProjectID
             )
             .presentationDetents([.medium, .large])
@@ -183,11 +196,22 @@ struct iOSRootView: View {
         }
         .sheet(isPresented: $nav.isNewProjectSheetPresented) {
             NewProjectSheet(nav: nav)
-                .presentationDetents([.medium])
+                .presentationDetents([.medium, .large])
         }
         .sheet(isPresented: $nav.isNewFilterSheetPresented) {
             NewSmartFilterSheet(nav: nav)
                 .presentationDetents([.medium])
+        }
+        .sheet(isPresented: $nav.isBatchScheduleSheetPresented) {
+            QuickScheduleSheet(nav: nav)
+                .presentationDetents([.medium])
+        }
+        .sheet(isPresented: $nav.isBatchMoveSheetPresented) {
+            QuickMoveProjectSheet(nav: nav)
+                .presentationDetents([.medium])
+        }
+        .sheet(isPresented: $nav.isPortabilitySheetPresented) {
+            PortabilityView()
         }
     }
 }
@@ -206,8 +230,11 @@ struct iOSProjectsListView: View {
                     ProjectLedgerView(project: project, nav: nav)
                 } label: {
                     HStack(spacing: 10) {
-                        Image(systemName: project.iconName)
-                            .foregroundStyle(Color(hexString: project.colorHex))
+                        ProjectProgressRing(
+                            progress: project.completionProgress,
+                            tint: Color(hexString: project.colorHex),
+                            size: 18
+                        )
                         VStack(alignment: .leading, spacing: 2) {
                             Text(project.title)
                                 .font(.system(size: 15, weight: .medium))

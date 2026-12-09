@@ -101,6 +101,144 @@ public struct PublicGoodTemplate: Equatable, Identifiable, Sendable {
     }
 }
 
+public enum ProductivityTemplates {
+    public static let personal: [PublicGoodTemplate] = [
+        PublicGoodTemplate(
+            id: "personal-weekly-review",
+            title: "Weekly Review (GTD)",
+            summary: "20-minute reset: clear Inbox, inspect 14-day horizon, prune stale tasks, pick 3 outcomes.",
+            category: .personal,
+            iconName: "sparkles",
+            colorHex: "#9A6300",
+            headings: ["Clear & Collect", "Review Horizon", "Choose Outcomes"],
+            tasks: [
+                PublicGoodTemplateTask(
+                    title: "Process Inbox down to zero",
+                    headingTitle: "Clear & Collect",
+                    priority: .medium,
+                    subtasks: ["Assign projects or Start Dates", "Move maybes to Someday", "Delete obsolete notes"],
+                    tags: ["review"]
+                ),
+                PublicGoodTemplateTask(
+                    title: "Scan Upcoming 14 days & Calendar commitments",
+                    headingTitle: "Review Horizon",
+                    priority: .medium,
+                    subtasks: ["Check hard deadlines", "Block deep focus sessions"],
+                    tags: ["planning"]
+                ),
+                PublicGoodTemplateTask(
+                    title: "Select top 3 outcomes for the week",
+                    headingTitle: "Choose Outcomes",
+                    priority: .high,
+                    tags: ["focus"]
+                ),
+            ]
+        ),
+        PublicGoodTemplate(
+            id: "product-launch",
+            title: "Product Launch Plan",
+            summary: "Ship cleanly from final QA and landing page copy through launch-day checklist and post-launch follow-up.",
+            category: .personal,
+            iconName: "rocket",
+            colorHex: "#1D5B9B",
+            headings: ["Pre-Launch QA", "Launch Day", "Post-Launch"],
+            tasks: [
+                PublicGoodTemplateTask(
+                    title: "Run end-to-end smoke test & freeze release build",
+                    headingTitle: "Pre-Launch QA",
+                    priority: .high,
+                    subtasks: ["Verify onboarding flow", "Check crash logs", "Tag release commit"],
+                    tags: ["shipping", "qa"]
+                ),
+                PublicGoodTemplateTask(
+                    title: "Publish release notes, screenshots & announcement",
+                    headingTitle: "Launch Day",
+                    priority: .high,
+                    isUrgentAlarm: true,
+                    subtasks: ["Verify store metadata", "Post launch thread", "Monitor support inbox"],
+                    tags: ["launch"]
+                ),
+                PublicGoodTemplateTask(
+                    title: "Review first-48h metrics & triage user feedback",
+                    headingTitle: "Post-Launch",
+                    priority: .medium,
+                    subtasks: ["Log top 3 friction points", "Schedule hotfix if needed"],
+                    tags: ["feedback"]
+                ),
+            ]
+        ),
+        PublicGoodTemplate(
+            id: "sprint-execution",
+            title: "2-Week Sprint Board",
+            summary: "Kanban-ready workflow for solo builders or small teams: Backlog, In Progress, Review, and Shipped.",
+            category: .personal,
+            iconName: "square.grid.2x2",
+            colorHex: "#1F7A4C",
+            headings: ["In Progress", "In Review", "Ready to Ship"],
+            tasks: [
+                PublicGoodTemplateTask(
+                    title: "Define sprint goal and top 3 deliverables",
+                    headingTitle: "In Progress",
+                    priority: .high,
+                    tags: ["sprint"]
+                ),
+                PublicGoodTemplateTask(
+                    title: "Complete code review & automated test pass",
+                    headingTitle: "In Review",
+                    priority: .medium,
+                    tags: ["review"]
+                ),
+                PublicGoodTemplateTask(
+                    title: "Merge, deploy & write changelog entry",
+                    headingTitle: "Ready to Ship",
+                    priority: .medium,
+                    tags: ["release"]
+                ),
+            ]
+        ),
+        PublicGoodTemplate(
+            id: "trip-packing",
+            title: "Trip & Travel Packing",
+            summary: "Zero-stress travel checklist covering documents, tech gear, clothing, and pre-departure home checks.",
+            category: .personal,
+            iconName: "airplane",
+            colorHex: "#59554E",
+            headings: ["Documents & Essentials", "Tech & Gear", "Before Leaving"],
+            tasks: [
+                PublicGoodTemplateTask(
+                    title: "Confirm passport, boarding pass & hotel bookings",
+                    headingTitle: "Documents & Essentials",
+                    priority: .high,
+                    subtasks: ["Passport & ID", "Travel insurance PDF", "Offline maps downloaded"],
+                    tags: ["travel"]
+                ),
+                PublicGoodTemplateTask(
+                    title: "Pack chargers, power bank & travel adapter",
+                    headingTitle: "Tech & Gear",
+                    priority: .medium,
+                    subtasks: ["USB-C cables", "Universal adapter", "Headphones charged"],
+                    tags: ["travel"]
+                ),
+                PublicGoodTemplateTask(
+                    title: "Lock up & check home before departure",
+                    headingTitle: "Before Leaving",
+                    priority: .medium,
+                    subtasks: ["Take out trash", "Unplug appliances", "Set thermostat"],
+                    tags: ["home"]
+                ),
+            ]
+        ),
+    ]
+
+    public static var community: [PublicGoodTemplate] {
+        PublicGoodTemplates.all.filter { $0.category.isPublicGood }
+    }
+
+    public static var all: [PublicGoodTemplate] {
+        personal + community
+    }
+}
+
 public enum PublicGoodTemplates {
     public static let all: [PublicGoodTemplate] = [
         PublicGoodTemplate(

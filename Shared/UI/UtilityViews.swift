@@ -3,91 +3,6 @@ import SwiftUI
 import TaskCore
 import UniformTypeIdentifiers
 
-public struct PublicGoodTemplatesView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Environment(\.colorScheme) private var colorScheme
-    @Bindable public var nav: CivicNavigationState
-
-    public init(nav: CivicNavigationState) {
-        self.nav = nav
-    }
-
-    private var palette: CivicPalette { CivicPalette.current(for: colorScheme) }
-
-    public var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Public-Good Templates")
-                        .font(CivicTypography.screenTitle)
-                        .foregroundStyle(palette.inkPrimary)
-                    Text("100% free starter workflows for open-source maintainers, community organizers, non-profits, educators, and calm personal reviews.")
-                        .font(.system(size: 13))
-                        .foregroundStyle(palette.inkSecondary)
-                }
-
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 270), spacing: 14)], spacing: 14) {
-                    ForEach(PublicGoodTemplates.all) { template in
-                        VStack(alignment: .leading, spacing: 10) {
-                            HStack {
-                                Image(systemName: template.iconName)
-                                    .font(.system(size: 16, weight: .semibold))
-                                    .foregroundStyle(Color(hexString: template.colorHex))
-                                Spacer()
-                                CivicPill(
-                                    template.category.badgeText,
-                                    foreground: template.category.isPublicGood ? palette.emerald : palette.inkSecondary,
-                                    background: template.category.isPublicGood ? palette.emeraldSoft : palette.surfaceSubtle
-                                )
-                            }
-
-                            Text(template.title)
-                                .font(.system(size: 15, weight: .semibold))
-                                .foregroundStyle(palette.inkPrimary)
-
-                            Text(template.summary)
-                                .font(.system(size: 12.5))
-                                .foregroundStyle(palette.inkSecondary)
-                                .lineLimit(3)
-
-                            Text("\(template.headings.count) sections · \(template.tasks.count) starter tasks")
-                                .font(CivicTypography.microBadge)
-                                .foregroundStyle(palette.inkTertiary)
-
-                            Spacer(minLength: 4)
-
-                            Button {
-                                let project = WorkspaceService(modelContext: modelContext).instantiateTemplate(template)
-                                nav.selectedDestination = .project(project.id)
-                                nav.showToast("Created \(project.title)")
-                            } label: {
-                                Label("Use Template", systemImage: "plus.circle.fill")
-                                    .font(.system(size: 13, weight: .semibold))
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 8)
-                                    .background(RoundedRectangle(cornerRadius: 8).fill(palette.cobalt))
-                                    .foregroundStyle(.white)
-                            }
-                            .buttonStyle(.plain)
-                        }
-                        .padding(14)
-                        .background(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(palette.surface)
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .strokeBorder(palette.border, lineWidth: 1)
-                        )
-                    }
-                }
-            }
-            .padding(20)
-        }
-        .background(palette.canvas)
-    }
-}
-
 public struct PortabilityView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.colorScheme) private var colorScheme
@@ -106,10 +21,10 @@ public struct PortabilityView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Open Data & Portability")
+                    Text("Import & Export")
                         .font(CivicTypography.screenTitle)
                         .foregroundStyle(palette.inkPrimary)
-                    Text("Zero lock-in. Export or import your entire workspace as lossless schema-v1 JSON or structured Markdown.")
+                    Text("Export or import your entire workspace as lossless JSON or structured Markdown.")
                         .font(.system(size: 13))
                         .foregroundStyle(palette.inkSecondary)
                 }
@@ -124,7 +39,7 @@ public struct PortabilityView: View {
                     .onChange(of: previewMode) { _, _ in refreshPreview() }
 
                     ShareLink(item: previewText) {
-                        Label("Share Export", systemImage: "square.and.arrow.up")
+                        Label("Export", systemImage: "square.and.arrow.up")
                             .font(.system(size: 13, weight: .semibold))
                             .padding(.horizontal, 12)
                             .padding(.vertical, 7)
@@ -153,7 +68,7 @@ public struct PortabilityView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("LIVE EXPORT PREVIEW")
+                    Text("EXPORT PREVIEW")
                         .font(CivicTypography.sectionHeader)
                         .foregroundStyle(palette.inkTertiary)
 
@@ -165,7 +80,7 @@ public struct PortabilityView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(12)
                     }
-                    .frame(height: 220)
+                    .frame(height: 200)
                     .background(RoundedRectangle(cornerRadius: 10).fill(palette.surface))
                     .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(palette.border, lineWidth: 1))
                 }
@@ -178,7 +93,7 @@ public struct PortabilityView: View {
                     TextEditor(text: $importInput)
                         .font(CivicTypography.ledgerMeta)
                         .scrollContentBackground(.hidden)
-                        .frame(height: 120)
+                        .frame(height: 110)
                         .padding(8)
                         .background(RoundedRectangle(cornerRadius: 10).fill(palette.surface))
                         .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(palette.border, lineWidth: 1))
@@ -256,73 +171,124 @@ public struct SettingsAndIntegrationsView: View {
     private var palette: CivicPalette { CivicPalette.current(for: colorScheme) }
 
     public var body: some View {
+        #if os(macOS)
+        TabView {
+            generalForm
+                .tabItem { Label("General", systemImage: "gearshape") }
+            integrationsForm
+                .tabItem { Label("Integrations", systemImage: "calendar.badge.clock") }
+            PortabilityView()
+                .tabItem { Label("Data & Export", systemImage: "arrow.up.arrow.down.circle") }
+            aboutView
+                .tabItem { Label("About", systemImage: "info.circle") }
+        }
+        .frame(width: 560, height: 460)
+        #else
         Form {
-            Section("Appearance") {
-                Picker("Theme", selection: $settings.appearance) {
-                    ForEach(AppearancePreference.allCases) { pref in
-                        Text(pref.title).tag(pref)
-                    }
-                }
-            }
-
-            Section("Personal & Public-Good Pledge") {
-                Picker("Workspace Mode", selection: $settings.publicGoodCategory) {
-                    ForEach(PublicGoodCategory.allCases) { cat in
-                        Text(cat.title).tag(cat)
-                    }
-                }
-                TextField("Organization / Community Name (Optional)", text: $settings.publicGoodOrgName)
-                TextField("Project or OSS URL (Optional)", text: $settings.publicGoodURL)
-                Text("CivicTask is 100% free for personal use and public-good initiatives. No paywalls, no telemetry, no lock-in.")
-                    .font(.caption)
-                    .foregroundStyle(palette.inkSecondary)
-            }
-
-            Section("Apple Ecosystem Integrations") {
-                Toggle("Show Apple Calendar Overlay in Today", isOn: $settings.showCalendarOverlay)
-
-                Button("Request Calendar Access") {
-                    Task {
-                        let ok = await eventKit.requestCalendarAccess()
-                        syncStatus = ok ? "Apple Calendar connected." : "Calendar access not granted."
-                    }
-                }
-
-                Toggle("Apple Reminders Bridge", isOn: $settings.remindersBridgeEnabled)
-                if settings.remindersBridgeEnabled {
-                    TextField("Reminders List Name", text: $settings.remindersBridgeListName)
-                    Button("Import Incomplete Reminders Now") {
-                        Task {
-                            let added = await WorkspaceService(modelContext: modelContext).syncWithAppleReminders()
-                            syncStatus = "Imported \(added) reminders from \(settings.remindersBridgeListName)."
-                        }
-                    }
-                }
-
-                Button("Enable Notifications & AlarmKit Alerts") {
-                    Task {
-                        let ok = await NotificationAndAlarmBridge.shared.requestNotificationPermission()
-                        syncStatus = ok ? "Notifications enabled." : "Notification permission declined."
-                    }
-                }
-            }
-
-            Section("Focus Timer") {
-                Stepper("Default Session: \(settings.defaultFocusMinutes) min", value: $settings.defaultFocusMinutes, in: 5...120, step: 5)
-            }
-
-            Section("Sync & Storage") {
-                LabeledContent("App Group", value: CivicConstants.appGroupID)
-                LabeledContent("CloudKit Container", value: CivicConstants.cloudKitContainerID)
-                if !syncStatus.isEmpty {
-                    Text(syncStatus)
-                        .font(.caption)
-                        .foregroundStyle(palette.emerald)
-                }
-            }
+            generalSections
+            integrationSections
+            syncSection
         }
         .formStyle(.grouped)
         .scrollContentBackground(.hidden)
+        .background(palette.canvas)
+        #endif
+    }
+
+    private var generalForm: some View {
+        Form {
+            generalSections
+            syncSection
+        }
+        .formStyle(.grouped)
+    }
+
+    private var integrationsForm: some View {
+        Form {
+            integrationSections
+        }
+        .formStyle(.grouped)
+    }
+
+    @ViewBuilder
+    private var generalSections: some View {
+        Section("Appearance") {
+            Picker("Theme", selection: $settings.appearance) {
+                ForEach(AppearancePreference.allCases) { pref in
+                    Text(pref.title).tag(pref)
+                }
+            }
+        }
+
+        Section("Focus Timer") {
+            Stepper("Default Session: \(settings.defaultFocusMinutes) min", value: $settings.defaultFocusMinutes, in: 5...120, step: 5)
+        }
+    }
+
+    @ViewBuilder
+    private var integrationSections: some View {
+        Section("Apple Calendar") {
+            Toggle("Show Calendar Events in Today & Upcoming", isOn: $settings.showCalendarOverlay)
+
+            Button("Connect Apple Calendar") {
+                Task {
+                    let ok = await eventKit.requestCalendarAccess()
+                    syncStatus = ok ? "Apple Calendar connected." : "Calendar access not granted."
+                }
+            }
+        }
+
+        Section("Apple Reminders (Two-Way Sync)") {
+            Toggle("Enable Reminders Bridge", isOn: $settings.remindersBridgeEnabled)
+            if settings.remindersBridgeEnabled {
+                TextField("Reminders List Name", text: $settings.remindersBridgeListName)
+                Button("Sync Reminders Now") {
+                    Task {
+                        let changed = await WorkspaceService(modelContext: modelContext).syncWithAppleReminders()
+                        syncStatus = "Synced \(changed) item(s) with Apple Reminders (\(settings.remindersBridgeListName))."
+                    }
+                }
+            }
+        }
+
+        Section("Notifications & Alarms") {
+            Button("Enable Notifications & AlarmKit Alerts") {
+                Task {
+                    let ok = await NotificationAndAlarmBridge.shared.requestNotificationPermission()
+                    syncStatus = ok ? "Notifications enabled." : "Notification permission declined."
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var syncSection: some View {
+        Section("iCloud Sync & Storage") {
+            LabeledContent("iCloud Status", value: FileManager.default.ubiquityIdentityToken != nil ? "Signed In" : "Local Only")
+            LabeledContent("CloudKit Container", value: CivicConstants.cloudKitContainerID)
+            if !syncStatus.isEmpty {
+                Text(syncStatus)
+                    .font(.caption)
+                    .foregroundStyle(palette.emerald)
+            }
+        }
+    }
+
+    private var aboutView: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 40))
+                .foregroundStyle(palette.cobalt)
+            Text("CivicTask")
+                .font(.system(size: 20, weight: .bold))
+                .foregroundStyle(palette.inkPrimary)
+            Text("Fast, native task management for macOS, iOS, and watchOS. 100% free with private iCloud sync and open JSON/Markdown ownership — no subscriptions, no telemetry, no lock-in.")
+                .font(.system(size: 13))
+                .foregroundStyle(palette.inkSecondary)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: 380)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(palette.canvas)
     }
 }

@@ -19,14 +19,14 @@ struct CivicTaskMacApp: App {
             MacMainView(nav: nav)
                 .modelContainer(container)
                 .preferredColorScheme(settings.appearance.colorScheme)
-                .frame(minWidth: 920, minHeight: 600)
+                .frame(minWidth: 940, minHeight: 620)
                 .onAppear {
-                    let context = ModelContext(container)
+                    let context = container.mainContext
                     WorkspaceService(modelContext: context).seedInitialWorkspaceIfEmpty()
                     nav.consumePendingQuickCaptureIfNeeded()
                 }
                 .onOpenURL { url in
-                    nav.handleDeepLink(url, modelContext: ModelContext(container))
+                    nav.handleDeepLink(url, modelContext: container.mainContext)
                 }
         }
         .commands {
@@ -45,6 +45,27 @@ struct CivicTaskMacApp: App {
                     nav.isCommandPalettePresented = true
                 }
                 .keyboardShortcut("k", modifiers: .command)
+
+                Divider()
+
+                Button("Import / Export Data…") {
+                    nav.isPortabilitySheetPresented = true
+                }
+                .keyboardShortcut("e", modifiers: [.command, .shift])
+            }
+
+            CommandGroup(replacing: .undoRedo) {
+                Button("Undo") {
+                    CivicModelContainer.sharedUndoManager.undo()
+                    try? container.mainContext.save()
+                }
+                .keyboardShortcut("z", modifiers: .command)
+
+                Button("Redo") {
+                    CivicModelContainer.sharedUndoManager.redo()
+                    try? container.mainContext.save()
+                }
+                .keyboardShortcut("z", modifiers: [.command, .shift])
             }
 
             CommandMenu("Navigate") {
@@ -54,9 +75,23 @@ struct CivicTaskMacApp: App {
                     .keyboardShortcut("2", modifiers: .command)
                 Button("Upcoming") { nav.selectedDestination = .upcoming }
                     .keyboardShortcut("3", modifiers: .command)
-                Button("Logbook") { nav.selectedDestination = .logbook }
+                Button("Anytime") { nav.selectedDestination = .anytime }
                     .keyboardShortcut("4", modifiers: .command)
+                Button("Someday") { nav.selectedDestination = .someday }
+                    .keyboardShortcut("5", modifiers: .command)
+                Button("Logbook") { nav.selectedDestination = .logbook }
+                    .keyboardShortcut("6", modifiers: .command)
+                Button("Tags") { nav.selectedDestination = .tags }
+                    .keyboardShortcut("7", modifiers: .command)
+
                 Divider()
+
+                Button("Toggle Day Timeline") {
+                    nav.selectedDestination = .today
+                    nav.showDayTimeline.toggle()
+                }
+                .keyboardShortcut("t", modifiers: [.command, .shift])
+
                 Button("Toggle List / Kanban") {
                     nav.projectViewMode = nav.projectViewMode == .list ? .kanban : .list
                 }
@@ -75,20 +110,59 @@ struct CivicTaskMacApp: App {
                     }
                 }
                 .keyboardShortcut("f", modifiers: [.command, .shift])
+            }
 
-                Button("Complete Selected Task") {
-                    guard let taskID = nav.selectedTaskID else { return }
-                    let context = ModelContext(container)
+            CommandMenu("Task") {
+                Button("Complete Selected") {
+                    let ids = nav.effectiveSelectedTaskIDs
+                    guard !ids.isEmpty else { return }
+                    let context = container.mainContext
                     let all = (try? context.fetch(FetchDescriptor<TaskItem>())) ?? []
-                    if let target = all.first(where: { $0.id == taskID }) {
-                        WorkspaceService(modelContext: context).toggleCompletion(target)
-                        if target.status == .completed {
-                            nav.showUndoCompletion(for: target)
-                        }
+                    let targets = all.filter { ids.contains($0.id) }
+                    let service = WorkspaceService(modelContext: context)
+                    if targets.count == 1, let single = targets.first {
+                        service.toggleCompletion(single)
+                        if single.status == .completed { nav.showUndoCompletion(for: single) }
+                    } else {
+                        service.batchComplete(targets)
+                        nav.showToast("Completed \(targets.count) tasks")
+                        nav.clearSelection()
                     }
                 }
                 .keyboardShortcut(".", modifiers: .command)
+
+                Button("When / Schedule…") {
+                    guard !nav.effectiveSelectedTaskIDs.isEmpty else { return }
+                    nav.isBatchScheduleSheetPresented = true
+                }
+                .keyboardShortcut("s", modifiers: .command)
+
+                Button("Move to Project…") {
+                    guard !nav.effectiveSelectedTaskIDs.isEmpty else { return }
+                    nav.isBatchMoveSheetPresented = true
+                }
+                .keyboardShortcut("m", modifiers: [.command, .shift])
+
+                Divider()
+
+                Button("Delete Selected") {
+                    let ids = nav.effectiveSelectedTaskIDs
+                    guard !ids.isEmpty else { return }
+                    let context = container.mainContext
+                    let all = (try? context.fetch(FetchDescriptor<TaskItem>())) ?? []
+                    let targets = all.filter { ids.contains($0.id) }
+                    WorkspaceService(modelContext: context).batchDelete(targets)
+                    nav.clearSelection()
+                    nav.isInspectorVisible = false
+                }
+                .keyboardShortcut(.delete, modifiers: .command)
             }
+        }
+
+        Settings {
+            SettingsAndIntegrationsView()
+                .modelContainer(container)
+                .preferredColorScheme(settings.appearance.colorScheme)
         }
 
         MenuBarExtra("CivicTask", systemImage: "checkmark.circle") {

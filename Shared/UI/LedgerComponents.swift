@@ -2,8 +2,41 @@ import SwiftData
 import SwiftUI
 import TaskCore
 
+public struct ProjectProgressRing: View {
+    public let progress: Double
+    public let tint: Color
+    public let size: CGFloat
+
+    public init(progress: Double, tint: Color, size: CGFloat = 16) {
+        self.progress = min(max(progress, 0), 1)
+        self.tint = tint
+        self.size = size
+    }
+
+    public var body: some View {
+        ZStack {
+            Circle()
+                .stroke(tint.opacity(0.28), lineWidth: 1.6)
+            if progress > 0 {
+                Circle()
+                    .trim(from: 0, to: progress)
+                    .stroke(tint, style: StrokeStyle(lineWidth: 1.9, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+            }
+            if progress >= 1 {
+                Circle()
+                    .fill(tint)
+                    .padding(3)
+            }
+        }
+        .frame(width: size, height: size)
+        .accessibilityLabel("\(Int(progress * 100))% complete")
+    }
+}
+
 public struct LedgerSectionHeader: View {
     public let title: String
+    public let subtitle: String?
     public let count: Int
     public let accent: Color?
     public let systemImage: String?
@@ -11,12 +44,14 @@ public struct LedgerSectionHeader: View {
 
     public init(
         title: String,
+        subtitle: String? = nil,
         count: Int,
         accent: Color? = nil,
         systemImage: String? = nil,
         palette: CivicPalette
     ) {
         self.title = title
+        self.subtitle = subtitle
         self.count = count
         self.accent = accent
         self.systemImage = systemImage
@@ -35,12 +70,19 @@ public struct LedgerSectionHeader: View {
                     .font(CivicTypography.sectionHeader)
                     .tracking(0.8)
                     .foregroundStyle(accent ?? palette.inkSecondary)
-                Text("\(count)")
-                    .font(CivicTypography.microBadge)
-                    .foregroundStyle(palette.inkTertiary)
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 1.5)
-                    .background(Capsule().fill(palette.surfaceSubtle))
+                if let subtitle, !subtitle.isEmpty {
+                    Text(subtitle)
+                        .font(CivicTypography.microBadge)
+                        .foregroundStyle(palette.inkTertiary)
+                }
+                if count > 0 {
+                    Text("\(count)")
+                        .font(CivicTypography.microBadge)
+                        .foregroundStyle(palette.inkTertiary)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 1.5)
+                        .background(Capsule().fill(palette.surfaceSubtle))
+                }
                 Spacer()
             }
             Rectangle()
@@ -53,18 +95,23 @@ public struct LedgerSectionHeader: View {
 }
 
 public struct TaskLedgerRow: View {
+    @Environment(\.modelContext) private var modelContext
+
     public let task: TaskItem
     public let isSelected: Bool
     public let palette: CivicPalette
     public let hideEveningPill: Bool
     public let onToggleComplete: () -> Void
     public let onSelect: () -> Void
+    public let onToggleMultiSelect: (() -> Void)?
     public let onReschedule: (QuickSchedulePreset) -> Void
     public let onStartFocus: () -> Void
     public let onDelete: () -> Void
+    public let onSelectTag: ((String) -> Void)?
 
     @State private var swipeOffset: CGFloat = 0
     @State private var showQuickRescheduleTray: Bool = false
+    @State private var isChecklistExpanded: Bool = false
 
     public init(
         task: TaskItem,
@@ -73,9 +120,11 @@ public struct TaskLedgerRow: View {
         hideEveningPill: Bool = false,
         onToggleComplete: @escaping () -> Void,
         onSelect: @escaping () -> Void,
+        onToggleMultiSelect: (() -> Void)? = nil,
         onReschedule: @escaping (QuickSchedulePreset) -> Void,
         onStartFocus: @escaping () -> Void,
-        onDelete: @escaping () -> Void
+        onDelete: @escaping () -> Void,
+        onSelectTag: ((String) -> Void)? = nil
     ) {
         self.task = task
         self.isSelected = isSelected
@@ -83,9 +132,11 @@ public struct TaskLedgerRow: View {
         self.hideEveningPill = hideEveningPill
         self.onToggleComplete = onToggleComplete
         self.onSelect = onSelect
+        self.onToggleMultiSelect = onToggleMultiSelect
         self.onReschedule = onReschedule
         self.onStartFocus = onStartFocus
         self.onDelete = onDelete
+        self.onSelectTag = onSelectTag
     }
 
     public var body: some View {
@@ -140,6 +191,14 @@ public struct TaskLedgerRow: View {
                                     systemImage: "moon.stars"
                                 )
                             }
+                            if task.status == .someday {
+                                CivicPill(
+                                    "Someday",
+                                    foreground: palette.inkSecondary,
+                                    background: palette.surfaceSubtle,
+                                    systemImage: "archivebox"
+                                )
+                            }
                             if let startDate = task.startDate, !Calendar.current.isDateInToday(startDate) {
                                 CivicPill(
                                     NaturalLanguageParser.shortDateLabel(startDate),
@@ -172,23 +231,80 @@ public struct TaskLedgerRow: View {
                             }
                             let subTotal = (task.subtasks ?? []).count
                             if subTotal > 0 {
+                                Button {
+                                    withAnimation(.snappy(duration: 0.18)) {
+                                        isChecklistExpanded.toggle()
+                                    }
+                                } label: {
+                                    CivicPill(
+                                        "\(task.completedSubtaskCount)/\(subTotal)",
+                                        foreground: isChecklistExpanded ? palette.cobalt : palette.inkSecondary,
+                                        background: isChecklistExpanded ? palette.cobaltSoft : palette.surfaceSubtle,
+                                        systemImage: isChecklistExpanded ? "chevron.down" : "checklist"
+                                    )
+                                }
+                                .buttonStyle(.plain)
+                                .help("Expand checklist inline")
+                            }
+                            let attachCount = (task.attachments ?? []).count
+                            if attachCount > 0 {
                                 CivicPill(
-                                    "\(task.completedSubtaskCount)/\(subTotal)",
+                                    "\(attachCount)",
                                     foreground: palette.inkSecondary,
                                     background: palette.surfaceSubtle,
-                                    systemImage: "checklist"
+                                    systemImage: "paperclip"
                                 )
                             }
                             ForEach((task.tags ?? []).prefix(3), id: \.id) { tag in
-                                Text("@\(tag.name)")
-                                    .font(CivicTypography.microBadge)
-                                    .foregroundStyle(palette.inkTertiary)
+                                Button {
+                                    onSelectTag?(tag.name)
+                                } label: {
+                                    Text("@\(tag.name)")
+                                        .font(CivicTypography.microBadge)
+                                        .foregroundStyle(palette.inkTertiary)
+                                }
+                                .buttonStyle(.plain)
                             }
                         }
                     }
+
+                    if isChecklistExpanded && !task.sortedSubtasks.isEmpty {
+                        VStack(alignment: .leading, spacing: 5) {
+                            ForEach(task.sortedSubtasks) { sub in
+                                HStack(spacing: 7) {
+                                    CivicCheckbox(
+                                        isCompleted: sub.isCompleted,
+                                        strokeColor: palette.inkTertiary,
+                                        emerald: palette.emerald,
+                                        size: 14
+                                    ) {
+                                        sub.isCompleted.toggle()
+                                        sub.completedAt = sub.isCompleted ? Date() : nil
+                                        task.updatedAt = Date()
+                                        WorkspaceService(modelContext: modelContext).saveAndNotify()
+                                    }
+                                    Text(sub.title)
+                                        .font(.system(size: 12.5))
+                                        .strikethrough(sub.isCompleted, color: palette.inkTertiary)
+                                        .foregroundStyle(sub.isCompleted ? palette.inkTertiary : palette.inkSecondary)
+                                        .lineLimit(1)
+                                }
+                            }
+                        }
+                        .padding(.top, 4)
+                        .padding(.leading, 2)
+                    }
                 }
                 .contentShape(Rectangle())
-                .onTapGesture(perform: onSelect)
+                .onTapGesture {
+                    #if os(macOS)
+                    if NSEvent.modifierFlags.contains(.command) || NSEvent.modifierFlags.contains(.shift) {
+                        onToggleMultiSelect?()
+                        return
+                    }
+                    #endif
+                    onSelect()
+                }
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
@@ -206,7 +322,7 @@ public struct TaskLedgerRow: View {
                     Text("RESCHEDULE:")
                         .font(CivicTypography.microBadge)
                         .foregroundStyle(palette.inkTertiary)
-                    ForEach([QuickSchedulePreset.today, .tonight, .tomorrow, .nextWeek]) { preset in
+                    ForEach([QuickSchedulePreset.today, .tonight, .tomorrow, .nextWeek, .someday]) { preset in
                         Button(preset.label) {
                             onReschedule(preset)
                             withAnimation(.snappy) { showQuickRescheduleTray = false }
@@ -239,6 +355,7 @@ public struct TaskLedgerRow: View {
                 .frame(height: 1)
                 .padding(.leading, 40)
         }
+        .draggable(task.id.uuidString)
         .offset(x: swipeOffset)
         .gesture(
             DragGesture(minimumDistance: 24, coordinateSpace: .local)
@@ -264,6 +381,11 @@ public struct TaskLedgerRow: View {
             }
             Button(action: onStartFocus) {
                 Label("Start Focus Session", systemImage: "timer")
+            }
+            if let onToggleMultiSelect {
+                Button(action: onToggleMultiSelect) {
+                    Label(isSelected ? "Deselect Task" : "Add to Selection", systemImage: "checkmark.square")
+                }
             }
             Divider()
             Menu("Reschedule") {
@@ -293,12 +415,102 @@ public struct TaskLedgerRow: View {
     private var hasMetadata: Bool {
         task.isUrgentAlarm
             || (task.isEvening && !hideEveningPill)
+            || task.status == .someday
             || (task.startDate != nil && !Calendar.current.isDateInToday(task.startDate!))
             || task.project != nil
             || task.priority != .none
             || task.recurrence != nil
             || !(task.subtasks ?? []).isEmpty
+            || !(task.attachments ?? []).isEmpty
             || !(task.tags ?? []).isEmpty
+    }
+}
+
+public struct BatchSelectionBar: View {
+    @Environment(\.modelContext) private var modelContext
+    @Query private var allTasks: [TaskItem]
+    @Bindable public var nav: CivicNavigationState
+    public let palette: CivicPalette
+
+    public init(nav: CivicNavigationState, palette: CivicPalette) {
+        self.nav = nav
+        self.palette = palette
+    }
+
+    private var selectedTasks: [TaskItem] {
+        let ids = nav.selectedTaskIDs
+        guard ids.count > 1 else { return [] }
+        return allTasks.filter { ids.contains($0.id) }
+    }
+
+    public var body: some View {
+        if selectedTasks.count > 1 {
+            let service = WorkspaceService(modelContext: modelContext)
+            HStack(spacing: 12) {
+                Text("\(selectedTasks.count) selected")
+                    .font(.system(size: 12.5, weight: .semibold))
+                    .foregroundStyle(palette.cobalt)
+
+                Divider().frame(height: 16)
+
+                Button {
+                    service.batchComplete(selectedTasks)
+                    nav.showToast("Completed \(selectedTasks.count) tasks")
+                    nav.clearSelection()
+                } label: {
+                    Label("Complete", systemImage: "checkmark.circle")
+                        .font(.system(size: 12.5, weight: .medium))
+                }
+                .buttonStyle(.plain)
+
+                Button {
+                    nav.isBatchScheduleSheetPresented = true
+                } label: {
+                    Label("Schedule", systemImage: "calendar")
+                        .font(.system(size: 12.5, weight: .medium))
+                }
+                .buttonStyle(.plain)
+
+                Button {
+                    nav.isBatchMoveSheetPresented = true
+                } label: {
+                    Label("Move", systemImage: "folder")
+                        .font(.system(size: 12.5, weight: .medium))
+                }
+                .buttonStyle(.plain)
+
+                Button(role: .destructive) {
+                    let count = selectedTasks.count
+                    service.batchDelete(selectedTasks)
+                    nav.showToast("Deleted \(count) tasks")
+                    nav.clearSelection()
+                } label: {
+                    Label("Delete", systemImage: "trash")
+                        .font(.system(size: 12.5, weight: .medium))
+                        .foregroundStyle(palette.crimson)
+                }
+                .buttonStyle(.plain)
+
+                Spacer(minLength: 4)
+
+                Button {
+                    nav.clearSelection()
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(palette.inkTertiary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Clear selection")
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .background(RoundedRectangle(cornerRadius: 10).fill(palette.surfaceElevated))
+            .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(palette.cobalt.opacity(0.4), lineWidth: 1))
+            .shadow(color: .black.opacity(0.10), radius: 10, y: 4)
+            .padding(.horizontal, 16)
+            .padding(.bottom, 12)
+        }
     }
 }
 

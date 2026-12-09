@@ -3,6 +3,7 @@ import Foundation
 public enum TaskStatus: String, Codable, CaseIterable, Sendable {
     case inbox
     case active
+    case someday
     case completed
     case canceled
 
@@ -150,7 +151,10 @@ public enum SmartViewKind: String, Codable, CaseIterable, Identifiable, Sendable
     case inbox
     case today
     case upcoming
+    case anytime
+    case someday
     case logbook
+    case tags
 
     public var id: String { rawValue }
 
@@ -159,7 +163,10 @@ public enum SmartViewKind: String, Codable, CaseIterable, Identifiable, Sendable
         case .inbox: return "Inbox"
         case .today: return "Today"
         case .upcoming: return "Upcoming"
+        case .anytime: return "Anytime"
+        case .someday: return "Someday"
         case .logbook: return "Logbook"
+        case .tags: return "Tags"
         }
     }
 
@@ -168,7 +175,10 @@ public enum SmartViewKind: String, Codable, CaseIterable, Identifiable, Sendable
         case .inbox: return "tray"
         case .today: return "star"
         case .upcoming: return "calendar"
+        case .anytime: return "square.stack.3d.up"
+        case .someday: return "archivebox"
         case .logbook: return "checkmark.circle"
+        case .tags: return "tag"
         }
     }
 }

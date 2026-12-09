@@ -1,6 +1,7 @@
 import SwiftData
 import SwiftUI
 import TaskCore
+import UniformTypeIdentifiers
 
 public struct TaskInspectorView: View {
     @Environment(\.modelContext) private var modelContext
@@ -20,6 +21,8 @@ public struct TaskInspectorView: View {
     @State private var recurrenceUnit: RecurrenceUnit = .week
     @State private var recurrenceInterval: Int = 1
     @State private var calendarStatus: String?
+    @State private var isAttachmentImporterPresented: Bool = false
+    @State private var previewNotesMarkdown: Bool = false
 
     public let onDelete: (() -> Void)?
 
@@ -47,6 +50,8 @@ public struct TaskInspectorView: View {
                 Divider().overlay(palette.hairline)
                 subtasksBlock
                 Divider().overlay(palette.hairline)
+                attachmentsBlock
+                Divider().overlay(palette.hairline)
                 tagsBlock
                 Divider().overlay(palette.hairline)
                 actionsBlock
@@ -57,6 +62,24 @@ public struct TaskInspectorView: View {
         .onAppear(perform: syncFromModel)
         .onChange(of: task.id) { _, _ in
             syncFromModel()
+        }
+        .fileImporter(
+            isPresented: $isAttachmentImporterPresented,
+            allowedContentTypes: [.item]
+        ) { result in
+            if case .success(let url) = result {
+                let accessed = url.startAccessingSecurityScopedResource()
+                defer { if accessed { url.stopAccessingSecurityScopedResource() } }
+                if let data = try? Data(contentsOf: url) {
+                    let typeID = (try? url.resourceValues(forKeys: [.contentTypeKey]).contentType?.identifier) ?? "public.data"
+                    WorkspaceService(modelContext: modelContext).addAttachment(
+                        to: task,
+                        fileName: url.lastPathComponent,
+                        contentType: typeID,
+                        data: data
+                    )
+                }
+            }
         }
     }
 
@@ -81,31 +104,157 @@ public struct TaskInspectorView: View {
         }
     }
 
+    private var detectedURLs: [URL] {
+        guard let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue) else { return [] }
+        let ns = task.notes as NSString
+        return detector.matches(in: task.notes, options: [], range: NSRange(location: 0, length: ns.length))
+            .compactMap(\.url)
+    }
+
     private var notesBlock: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("NOTES")
-                .font(CivicTypography.sectionHeader)
-                .foregroundStyle(palette.inkTertiary)
-
-            TextEditor(text: $task.notes)
-                .font(CivicTypography.noteBody)
-                .foregroundStyle(palette.inkPrimary)
-                .scrollContentBackground(.hidden)
-                .frame(minHeight: 84, maxHeight: 180)
-                .padding(8)
-                .background(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .fill(palette.canvas)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .strokeBorder(palette.hairline, lineWidth: 1)
-                )
-                .onChange(of: task.notes) { _, _ in
-                    touchAndSave()
+            HStack {
+                Text("NOTES")
+                    .font(CivicTypography.sectionHeader)
+                    .foregroundStyle(palette.inkTertiary)
+                Spacer()
+                if !task.notes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    Button(previewNotesMarkdown ? "Edit" : "Preview") {
+                        previewNotesMarkdown.toggle()
+                    }
+                    .font(CivicTypography.microBadge)
+                    .foregroundStyle(palette.cobalt)
+                    .buttonStyle(.plain)
                 }
+            }
+
+            if previewNotesMarkdown {
+                let attributed = (try? AttributedString(markdown: task.notes, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))) ?? AttributedString(task.notes)
+                Text(attributed)
+                    .font(CivicTypography.noteBody)
+                    .foregroundStyle(palette.inkPrimary)
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, minHeight: 84, alignment: .topLeading)
+                    .padding(10)
+                    .background(
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .fill(palette.canvas)
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .strokeBorder(palette.hairline, lineWidth: 1)
+                    )
+            } else {
+                TextEditor(text: $task.notes)
+                    .font(CivicTypography.noteBody)
+                    .foregroundStyle(palette.inkPrimary)
+                    .scrollContentBackground(.hidden)
+                    .frame(minHeight: 84, maxHeight: 180)
+                    .padding(8)
+                    .background(
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .fill(palette.canvas)
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .strokeBorder(palette.hairline, lineWidth: 1)
+                    )
+                    .onChange(of: task.notes) { _, _ in
+                        touchAndSave()
+                    }
+            }
+
+            if !detectedURLs.isEmpty {
+                FlowMetaRow(spacing: 6) {
+                    ForEach(detectedURLs.prefix(3), id: \.absoluteString) { url in
+                        Link(destination: url) {
+                            CivicPill(
+                                url.host ?? url.absoluteString,
+                                foreground: palette.cobalt,
+                                background: palette.cobaltSoft,
+                                systemImage: "link"
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
+
+    private var attachmentsBlock: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("ATTACHMENTS (\((task.attachments ?? []).count))")
+                    .font(CivicTypography.sectionHeader)
+                    .foregroundStyle(palette.inkTertiary)
+                Spacer()
+                Button {
+                    isAttachmentImporterPresented = true
+                } label: {
+                    Label("Attach File", systemImage: "paperclip")
+                        .font(CivicTypography.microBadge)
+                        .foregroundStyle(palette.cobalt)
+                }
+                .buttonStyle(.plain)
+            }
+
+            if !task.sortedAttachments.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(task.sortedAttachments) { att in
+                        HStack(spacing: 8) {
+                            Image(systemName: "doc")
+                                .font(.system(size: 12))
+                                .foregroundStyle(palette.cobalt)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(att.fileName)
+                                    .font(.system(size: 12.5, weight: .medium))
+                                    .foregroundStyle(palette.inkPrimary)
+                                    .lineLimit(1)
+                                Text(ByteCountFormatter.string(fromByteCount: Int64(att.byteCount), countStyle: .file))
+                                    .font(CivicTypography.microBadge)
+                                    .foregroundStyle(palette.inkTertiary)
+                            }
+                            Spacer()
+                            #if os(macOS)
+                            Button {
+                                openAttachmentOnMac(att)
+                            } label: {
+                                Image(systemName: "arrow.up.forward.square")
+                                    .font(.system(size: 12))
+                                    .foregroundStyle(palette.inkSecondary)
+                            }
+                            .buttonStyle(.plain)
+                            .help("Open attachment")
+                            #endif
+                            Button {
+                                WorkspaceService(modelContext: modelContext).deleteAttachment(att)
+                            } label: {
+                                Image(systemName: "xmark")
+                                    .font(.system(size: 10))
+                                    .foregroundStyle(palette.inkTertiary)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Remove attachment \(att.fileName)")
+                        }
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 6)
+                        .background(RoundedRectangle(cornerRadius: 7).fill(palette.canvas))
+                        .overlay(RoundedRectangle(cornerRadius: 7).strokeBorder(palette.hairline, lineWidth: 1))
+                    }
+                }
+            }
+        }
+    }
+
+    #if os(macOS)
+    private func openAttachmentOnMac(_ att: AttachmentItem) {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("CivicTaskAttachments", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let targetURL = dir.appendingPathComponent("\(att.id.uuidString)-\(att.fileName)")
+        try? att.data.write(to: targetURL)
+        NSWorkspace.shared.open(targetURL)
+    }
+    #endif
 
     private var scheduleBlock: some View {
         VStack(alignment: .leading, spacing: 10) {

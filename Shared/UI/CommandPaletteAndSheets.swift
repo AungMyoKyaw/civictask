@@ -42,23 +42,31 @@ public struct CommandPaletteView: View {
             PaletteEntry(id: "v-upcoming", section: "Views & Actions", title: "Upcoming", icon: "calendar", shortcut: "⌘3") {
                 nav.selectedDestination = .upcoming; dismiss()
             },
-            PaletteEntry(id: "v-logbook", section: "Views & Actions", title: "Logbook", icon: "checkmark.circle", shortcut: "⌘4") {
+            PaletteEntry(id: "v-anytime", section: "Views & Actions", title: "Anytime", icon: "square.stack.3d.up", shortcut: "⌘4") {
+                nav.selectedDestination = .anytime; dismiss()
+            },
+            PaletteEntry(id: "v-someday", section: "Views & Actions", title: "Someday", icon: "archivebox", shortcut: "⌘5") {
+                nav.selectedDestination = .someday; dismiss()
+            },
+            PaletteEntry(id: "v-logbook", section: "Views & Actions", title: "Logbook", icon: "checkmark.circle", shortcut: "⌘6") {
                 nav.selectedDestination = .logbook; dismiss()
+            },
+            PaletteEntry(id: "v-tags", section: "Views & Actions", title: "Tags", icon: "tag", shortcut: "⌘7") {
+                nav.selectedDestination = .tags; dismiss()
             },
             PaletteEntry(id: "a-newtask", section: "Views & Actions", title: "New Task (Quick Capture)", icon: "plus.circle", shortcut: "⌘N") {
                 dismiss(); nav.openQuickAdd()
             },
-            PaletteEntry(id: "a-newproj", section: "Views & Actions", title: "New Project", icon: "folder.badge.plus", shortcut: "⇧⌘N") {
+            PaletteEntry(id: "a-newproj", section: "Views & Actions", title: "New Project / From Template", icon: "folder.badge.plus", shortcut: "⇧⌘N") {
                 dismiss(); nav.isNewProjectSheetPresented = true
             },
-            PaletteEntry(id: "v-templates", section: "Views & Actions", title: "Public-Good Templates", icon: "sparkles", shortcut: nil) {
-                nav.selectedDestination = .templates; dismiss()
+            PaletteEntry(id: "a-timeline", section: "Views & Actions", title: "Toggle Day Timeline", icon: "calendar.day.timeline.left", shortcut: "⇧⌘T") {
+                nav.selectedDestination = .today
+                nav.showDayTimeline.toggle()
+                dismiss()
             },
-            PaletteEntry(id: "v-portability", section: "Views & Actions", title: "Open Data Export / Import", icon: "arrow.up.arrow.down.circle", shortcut: nil) {
-                nav.selectedDestination = .portability; dismiss()
-            },
-            PaletteEntry(id: "v-settings", section: "Views & Actions", title: "Settings & Sync", icon: "gearshape", shortcut: nil) {
-                nav.selectedDestination = .settings; dismiss()
+            PaletteEntry(id: "a-portability", section: "Views & Actions", title: "Export / Import Data (JSON & Markdown)", icon: "arrow.up.arrow.down.circle", shortcut: "⇧⌘E") {
+                dismiss(); nav.isPortabilitySheetPresented = true
             },
         ]
 
@@ -77,8 +85,7 @@ public struct CommandPaletteView: View {
         let matchingTasks = tasks.filter { !$0.status.isClosed && (q.isEmpty || $0.title.localizedCaseInsensitiveContains(q)) }
         for task in matchingTasks.prefix(8) {
             list.append(PaletteEntry(id: "t-\(task.id.uuidString)", section: "Open Tasks", title: task.title, icon: "circle", shortcut: task.project?.title) {
-                nav.selectedTaskID = task.id
-                nav.isInspectorVisible = true
+                nav.selectTask(task.id, extending: false, openInspector: true)
                 if let pid = task.project?.id {
                     nav.selectedDestination = .project(pid)
                 }
@@ -213,14 +220,15 @@ public struct NewProjectSheet: View {
 
     @Bindable public var nav: CivicNavigationState
 
+    @State private var mode: Int = 0 // 0 = Blank Project, 1 = From Template
+    @State private var showCommunityTemplates: Bool = false
     @State private var title: String = ""
     @State private var areaName: String = "Personal"
     @State private var notes: String = ""
     @State private var iconName: String = "folder"
     @State private var colorHex: String = "#1D5B9B"
-    @State private var isPublicGood: Bool = false
 
-    private let iconOptions = ["folder", "doc.text", "hands.sparkles", "shippingbox", "book", "person.3", "leaf", "sparkles"]
+    private let iconOptions = ["folder", "briefcase", "house", "rocket", "book", "shippingbox", "checklist", "sparkles"]
     private let colorOptions = ["#1D5B9B", "#1F7A4C", "#B83227", "#9A6300", "#59554E"]
 
     public init(nav: CivicNavigationState) {
@@ -231,73 +239,291 @@ public struct NewProjectSheet: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("New Project")
+            HStack {
+                Text("New Project")
+                    .font(CivicTypography.screenTitle)
+                    .foregroundStyle(palette.inkPrimary)
+                Spacer()
+                Picker("Mode", selection: $mode) {
+                    Text("Blank").tag(0)
+                    Text("Template").tag(1)
+                }
+                .pickerStyle(.segmented)
+                .frame(width: 170)
+            }
+
+            if mode == 0 {
+                TextField("Project title", text: $title)
+                    .textFieldStyle(.roundedBorder)
+
+                TextField("Area (e.g. Work, Life, Side Projects)", text: $areaName)
+                    .textFieldStyle(.roundedBorder)
+
+                TextField("Short description (optional)", text: $notes)
+                    .textFieldStyle(.roundedBorder)
+
+                HStack(spacing: 8) {
+                    ForEach(iconOptions, id: \.self) { sym in
+                        Button {
+                            iconName = sym
+                        } label: {
+                            Image(systemName: sym)
+                                .font(.system(size: 14))
+                                .frame(width: 30, height: 30)
+                                .background(RoundedRectangle(cornerRadius: 6).fill(iconName == sym ? palette.cobaltSoft : palette.surfaceSubtle))
+                                .foregroundStyle(iconName == sym ? palette.cobalt : palette.inkSecondary)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+
+                HStack(spacing: 10) {
+                    ForEach(colorOptions, id: \.self) { hex in
+                        Button {
+                            colorHex = hex
+                        } label: {
+                            Circle()
+                                .fill(Color(hexString: hex))
+                                .frame(width: 22, height: 22)
+                                .overlay(
+                                    Circle()
+                                        .strokeBorder(.white, lineWidth: colorHex == hex ? 2.5 : 0)
+                                )
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+
+                HStack {
+                    Spacer()
+                    Button("Cancel") { dismiss() }
+                    Button("Create Project") {
+                        let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
+                        guard !trimmed.isEmpty else { return }
+                        let proj = WorkspaceService(modelContext: modelContext).createProject(
+                            title: trimmed,
+                            notes: notes,
+                            areaName: areaName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : areaName,
+                            iconName: iconName,
+                            colorHex: colorHex,
+                            isPublicGood: false
+                        )
+                        nav.selectedDestination = .project(proj.id)
+                        dismiss()
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 10) {
+                        ForEach(ProductivityTemplates.personal) { tpl in
+                            templateRow(tpl)
+                        }
+
+                        DisclosureGroup("Community & Open-Source Templates", isExpanded: $showCommunityTemplates) {
+                            VStack(alignment: .leading, spacing: 8) {
+                                ForEach(ProductivityTemplates.community) { tpl in
+                                    templateRow(tpl)
+                                }
+                            }
+                            .padding(.top, 6)
+                        }
+                        .font(.system(size: 12.5, weight: .medium))
+                        .foregroundStyle(palette.inkSecondary)
+                        .padding(.top, 4)
+                    }
+                }
+                .frame(maxHeight: 300)
+
+                HStack {
+                    Spacer()
+                    Button("Cancel") { dismiss() }
+                }
+            }
+        }
+        .padding(20)
+        .background(palette.canvas)
+    }
+
+    private func templateRow(_ tpl: PublicGoodTemplate) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: tpl.iconName)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(Color(hexString: tpl.colorHex))
+                .frame(width: 28, height: 28)
+                .background(RoundedRectangle(cornerRadius: 7).fill(palette.surfaceSubtle))
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(tpl.title)
+                    .font(.system(size: 13.5, weight: .semibold))
+                    .foregroundStyle(palette.inkPrimary)
+                Text(tpl.summary)
+                    .font(.system(size: 11.5))
+                    .foregroundStyle(palette.inkSecondary)
+                    .lineLimit(2)
+            }
+
+            Spacer()
+
+            Button("Use") {
+                let project = WorkspaceService(modelContext: modelContext).instantiateTemplate(tpl)
+                nav.selectedDestination = .project(project.id)
+                nav.showToast("Created \(project.title)")
+                dismiss()
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.small)
+        }
+        .padding(10)
+        .background(RoundedRectangle(cornerRadius: 9).fill(palette.surface))
+        .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(palette.hairline, lineWidth: 1))
+    }
+}
+
+public struct QuickScheduleSheet: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dismiss) private var dismiss
+
+    @Query private var allTasks: [TaskItem]
+    @Bindable public var nav: CivicNavigationState
+    @State private var customDate: Date = Date()
+
+    public init(nav: CivicNavigationState) {
+        self.nav = nav
+    }
+
+    private var palette: CivicPalette { CivicPalette.current(for: colorScheme) }
+
+    private var targetTasks: [TaskItem] {
+        let ids = nav.effectiveSelectedTaskIDs
+        return allTasks.filter { ids.contains($0.id) }
+    }
+
+    public var body: some View {
+        let service = WorkspaceService(modelContext: modelContext)
+        VStack(alignment: .leading, spacing: 14) {
+            Text(targetTasks.count > 1 ? "Schedule \(targetTasks.count) Tasks" : "When")
                 .font(CivicTypography.screenTitle)
                 .foregroundStyle(palette.inkPrimary)
 
-            TextField("Project title", text: $title)
-                .textFieldStyle(.roundedBorder)
-
-            TextField("Area (e.g. Personal, Public Good, Open Source)", text: $areaName)
-                .textFieldStyle(.roundedBorder)
-
-            TextField("Short description (optional)", text: $notes)
-                .textFieldStyle(.roundedBorder)
-
-            Toggle("Public-Good Project (Free Shared Workspace)", isOn: $isPublicGood)
-                .tint(palette.emerald)
-
-            HStack(spacing: 8) {
-                ForEach(iconOptions, id: \.self) { sym in
-                    Button {
-                        iconName = sym
-                    } label: {
-                        Image(systemName: sym)
-                            .font(.system(size: 14))
-                            .frame(width: 30, height: 30)
-                            .background(RoundedRectangle(cornerRadius: 6).fill(iconName == sym ? palette.cobaltSoft : palette.surfaceSubtle))
-                            .foregroundStyle(iconName == sym ? palette.cobalt : palette.inkSecondary)
+            FlowMetaRow(spacing: 8) {
+                ForEach(QuickSchedulePreset.allCases) { preset in
+                    Button(preset.label) {
+                        service.batchReschedule(targetTasks, to: preset)
+                        nav.showToast("Scheduled \(targetTasks.count) task(s): \(preset.label)")
+                        dismiss()
                     }
+                    .font(.system(size: 13, weight: .medium))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(Capsule().fill(palette.surfaceSubtle))
+                    .foregroundStyle(palette.inkPrimary)
                     .buttonStyle(.plain)
                 }
             }
 
-            HStack(spacing: 10) {
-                ForEach(colorOptions, id: \.self) { hex in
-                    Button {
-                        colorHex = hex
-                    } label: {
-                        Circle()
-                            .fill(Color(hexString: hex))
-                            .frame(width: 22, height: 22)
-                            .overlay(
-                                Circle()
-                                    .strokeBorder(.white, lineWidth: colorHex == hex ? 2.5 : 0)
-                            )
+            Divider().overlay(palette.hairline)
+
+            HStack {
+                DatePicker("Pick date", selection: $customDate, displayedComponents: [.date])
+                    .font(.system(size: 13))
+                Spacer()
+                Button("Apply Date") {
+                    for task in targetTasks {
+                        service.moveTaskToDate(task, date: customDate)
                     }
-                    .buttonStyle(.plain)
+                    nav.showToast("Scheduled \(targetTasks.count) task(s)")
+                    dismiss()
                 }
+                .buttonStyle(.borderedProminent)
             }
 
             HStack {
                 Spacer()
                 Button("Cancel") { dismiss() }
-                Button("Create Project") {
-                    let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
-                    guard !trimmed.isEmpty else { return }
-                    let proj = WorkspaceService(modelContext: modelContext).createProject(
-                        title: trimmed,
-                        notes: notes,
-                        areaName: areaName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : areaName,
-                        iconName: iconName,
-                        colorHex: colorHex,
-                        isPublicGood: isPublicGood
-                    )
-                    nav.selectedDestination = .project(proj.id)
-                    dismiss()
+                    .keyboardShortcut(.cancelAction)
+            }
+        }
+        .padding(20)
+        .background(palette.canvas)
+    }
+}
+
+public struct QuickMoveProjectSheet: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dismiss) private var dismiss
+
+    @Query private var allTasks: [TaskItem]
+    @Query(sort: \ProjectItem.sortOrder) private var projects: [ProjectItem]
+    @Bindable public var nav: CivicNavigationState
+
+    public init(nav: CivicNavigationState) {
+        self.nav = nav
+    }
+
+    private var palette: CivicPalette { CivicPalette.current(for: colorScheme) }
+
+    private var targetTasks: [TaskItem] {
+        let ids = nav.effectiveSelectedTaskIDs
+        return allTasks.filter { ids.contains($0.id) }
+    }
+
+    public var body: some View {
+        let service = WorkspaceService(modelContext: modelContext)
+        VStack(alignment: .leading, spacing: 12) {
+            Text(targetTasks.count > 1 ? "Move \(targetTasks.count) Tasks" : "Move to Project")
+                .font(CivicTypography.screenTitle)
+                .foregroundStyle(palette.inkPrimary)
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: 6) {
+                    Button {
+                        service.batchMove(targetTasks, to: nil)
+                        nav.showToast("Moved to Inbox")
+                        dismiss()
+                    } label: {
+                        HStack {
+                            Image(systemName: "tray").foregroundStyle(palette.inkSecondary)
+                            Text("Inbox (No Project)").foregroundStyle(palette.inkPrimary)
+                            Spacer()
+                        }
+                        .padding(10)
+                        .background(RoundedRectangle(cornerRadius: 8).fill(palette.surface))
+                    }
+                    .buttonStyle(.plain)
+
+                    ForEach(projects.filter { !$0.isArchived }) { project in
+                        Button {
+                            service.batchMove(targetTasks, to: project)
+                            nav.showToast("Moved to \(project.title)")
+                            dismiss()
+                        } label: {
+                            HStack(spacing: 10) {
+                                ProjectProgressRing(progress: project.completionProgress, tint: Color(hexString: project.colorHex), size: 15)
+                                Text(project.title).foregroundStyle(palette.inkPrimary)
+                                Spacer()
+                                if let area = project.areaName, !area.isEmpty {
+                                    Text(area)
+                                        .font(CivicTypography.microBadge)
+                                        .foregroundStyle(palette.inkTertiary)
+                                }
+                            }
+                            .padding(10)
+                            .background(RoundedRectangle(cornerRadius: 8).fill(palette.surface))
+                        }
+                        .buttonStyle(.plain)
+                    }
                 }
-                .buttonStyle(.borderedProminent)
-                .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
+            .frame(maxHeight: 260)
+
+            HStack {
+                Spacer()
+                Button("Cancel") { dismiss() }
+                    .keyboardShortcut(.cancelAction)
             }
         }
         .padding(20)
@@ -330,10 +556,10 @@ public struct NewSmartFilterSheet: View {
                 .font(CivicTypography.screenTitle)
                 .foregroundStyle(palette.inkPrimary)
 
-            TextField("Filter name (e.g. Grant Deadlines)", text: $name)
+            TextField("Filter name (e.g. This Week Urgent)", text: $name)
                 .textFieldStyle(.roundedBorder)
 
-            TextField("Required tag (optional, e.g. funding)", text: $requiredTag)
+            TextField("Required tag (optional, e.g. focus)", text: $requiredTag)
                 .textFieldStyle(.roundedBorder)
 
             Picker("Minimum Priority", selection: $minPriority) {

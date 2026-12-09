@@ -111,6 +111,77 @@ public final class SharedWorkspaceCoordinator {
         }
     }
 
+    public func pullSharedChanges(for project: ProjectItem, into modelContext: ModelContext) async -> Int {
+        guard FileManager.default.ubiquityIdentityToken != nil else {
+            lastShareMessage = "Sign in to iCloud to pull shared changes."
+            return 0
+        }
+        isWorking = true
+        defer { isWorking = false }
+
+        let container = CKContainer(identifier: CivicConstants.cloudKitContainerID)
+        let zoneID = CKRecordZone.ID(zoneName: "CivicTaskSharedZone", ownerName: CKCurrentUserDefaultName)
+        let predicate = NSPredicate(format: "projectID == %@", project.id.uuidString)
+        let query = CKQuery(recordType: "CivicSharedTask", predicate: predicate)
+
+        do {
+            let (matchResults, _) = try await container.privateCloudDatabase.records(matching: query, inZoneWith: zoneID)
+            let existingTasks = Dictionary(uniqueKeysWithValues: (project.tasks ?? []).map { ($0.id, $0) })
+            var updatedCount = 0
+
+            for (_, result) in matchResults {
+                guard case .success(let record) = result else { continue }
+                let rawID = record.recordID.recordName.replacingOccurrences(of: "task-", with: "")
+                guard let taskUUID = UUID(uuidString: rawID) else { continue }
+                let title = (record["title"] as? String) ?? "Untitled Task"
+                let notes = (record["notes"] as? String) ?? ""
+                let statusRaw = (record["statusRaw"] as? String) ?? TaskStatus.active.rawValue
+                let priorityRaw = (record["priorityRaw"] as? Int) ?? TaskPriority.none.rawValue
+                let remoteUpdated = (record["updatedAt"] as? Date) ?? Date()
+                let startDate = record["startDate"] as? Date
+                let deadline = record["deadline"] as? Date
+
+                if let local = existingTasks[taskUUID] {
+                    if remoteUpdated > local.updatedAt {
+                        local.title = title
+                        local.notes = notes
+                        local.statusRaw = statusRaw
+                        local.priorityRaw = priorityRaw
+                        local.startDate = startDate
+                        local.deadline = deadline
+                        local.updatedAt = remoteUpdated
+                        updatedCount += 1
+                    }
+                } else {
+                    let task = TaskItem(
+                        id: taskUUID,
+                        title: title,
+                        notes: notes,
+                        status: TaskStatus(rawValue: statusRaw) ?? .active,
+                        startDate: startDate,
+                        deadline: deadline,
+                        priority: TaskPriority(rawValue: priorityRaw) ?? .none,
+                        updatedAt: remoteUpdated,
+                        project: project
+                    )
+                    modelContext.insert(task)
+                    updatedCount += 1
+                }
+            }
+
+            if updatedCount > 0 {
+                WorkspaceService(modelContext: modelContext).saveAndNotify()
+            }
+            lastShareMessage = updatedCount > 0
+                ? "Pulled \(updatedCount) shared update(s) for \(project.title)."
+                : "Shared project \(project.title) is up to date."
+            return updatedCount
+        } catch {
+            lastShareMessage = "Shared sync skipped: \(error.localizedDescription)"
+            return 0
+        }
+    }
+
     public func stopSharing(project: ProjectItem) {
         project.isShared = false
         project.cloudShareRecordName = nil

@@ -107,12 +107,15 @@ public final class WorkspaceService {
     // MARK: - Completion & Recurrence Spawning
 
     public func toggleCompletion(_ task: TaskItem, now: Date = Date()) {
+        let nowCompleted: Bool
         if task.status == .completed {
             task.status = task.project == nil && task.startDate == nil ? .inbox : .active
             task.completedAt = nil
+            nowCompleted = false
         } else {
             task.status = .completed
             task.completedAt = now
+            nowCompleted = true
             NotificationAndAlarmBridge.shared.cancelAlert(taskID: task.id)
 
             if let rule = task.recurrence {
@@ -121,6 +124,12 @@ public final class WorkspaceService {
         }
         task.updatedAt = now
         saveAndNotify()
+
+        if let reminderID = task.eventKitReminderID, CivicSettings.shared.remindersBridgeEnabled {
+            Task {
+                await EventKitBridge.shared.setReminderCompleted(identifier: reminderID, isCompleted: nowCompleted)
+            }
+        }
     }
 
     @discardableResult
@@ -193,11 +202,115 @@ public final class WorkspaceService {
             task.startDate = cal.date(byAdding: .day, value: 7, to: today)
             task.isEvening = false
             task.status = .active
+        case .someday:
+            task.startDate = nil
+            task.isEvening = false
+            task.status = .someday
         case .clear:
             task.startDate = nil
             task.isEvening = false
+            if task.status == .someday { task.status = task.project == nil ? .inbox : .active }
         }
         task.updatedAt = referenceDate
+        saveAndNotify()
+    }
+
+    public func moveTaskToDate(_ task: TaskItem, date: Date) {
+        task.startDate = Calendar.current.startOfDay(for: date)
+        task.isEvening = false
+        if task.status == .inbox || task.status == .someday {
+            task.status = .active
+        }
+        task.updatedAt = Date()
+        saveAndNotify()
+    }
+
+    public func moveTask(_ task: TaskItem, toProject project: ProjectItem?) {
+        task.project = project
+        task.heading = nil
+        if project != nil && task.status == .inbox {
+            task.status = .active
+        } else if project == nil && task.startDate == nil && task.deadline == nil && task.status == .active {
+            task.status = .inbox
+        }
+        task.updatedAt = Date()
+        saveAndNotify()
+    }
+
+    public func moveTaskToAnytime(_ task: TaskItem) {
+        task.startDate = nil
+        task.isEvening = false
+        task.status = .active
+        task.updatedAt = Date()
+        saveAndNotify()
+    }
+
+    public func moveTaskToSomeday(_ task: TaskItem) {
+        task.startDate = nil
+        task.isEvening = false
+        task.status = .someday
+        task.updatedAt = Date()
+        saveAndNotify()
+    }
+
+    public func reorderTask(_ draggedID: UUID, before targetID: UUID, in orderedTasks: [TaskItem]) {
+        guard draggedID != targetID else { return }
+        var list = orderedTasks
+        guard let fromIdx = list.firstIndex(where: { $0.id == draggedID }),
+              let toIdx = list.firstIndex(where: { $0.id == targetID }) else {
+            return
+        }
+        let item = list.remove(at: fromIdx)
+        list.insert(item, at: toIdx)
+        for (idx, task) in list.enumerated() {
+            task.sortOrder = Double(idx)
+            task.updatedAt = Date()
+        }
+        saveAndNotify()
+    }
+
+    public func batchComplete(_ tasks: [TaskItem], now: Date = Date()) {
+        for task in tasks where task.status != .completed {
+            toggleCompletion(task, now: now)
+        }
+    }
+
+    public func batchReschedule(_ tasks: [TaskItem], to preset: QuickSchedulePreset) {
+        for task in tasks {
+            reschedule(task, to: preset)
+        }
+    }
+
+    public func batchMove(_ tasks: [TaskItem], to project: ProjectItem?) {
+        for task in tasks {
+            moveTask(task, toProject: project)
+        }
+    }
+
+    public func batchDelete(_ tasks: [TaskItem]) {
+        for task in tasks {
+            NotificationAndAlarmBridge.shared.cancelAlert(taskID: task.id)
+            modelContext.delete(task)
+        }
+        saveAndNotify()
+    }
+
+    @discardableResult
+    public func addAttachment(to task: TaskItem, fileName: String, contentType: String, data: Data) -> AttachmentItem {
+        let attachment = AttachmentItem(
+            fileName: fileName,
+            contentType: contentType,
+            data: data,
+            task: task
+        )
+        modelContext.insert(attachment)
+        task.updatedAt = Date()
+        saveAndNotify()
+        return attachment
+    }
+
+    public func deleteAttachment(_ attachment: AttachmentItem) {
+        modelContext.delete(attachment)
         saveAndNotify()
     }
 
@@ -537,26 +650,41 @@ public final class WorkspaceService {
 
     public func syncWithAppleReminders() async -> Int {
         let listName = CivicSettings.shared.remindersBridgeListName
-        let reminders = await EventKitBridge.shared.fetchAppleReminders(listName: listName)
+        let allReminders = await EventKitBridge.shared.fetchAllReminders(listName: listName)
         let existingTasks = (try? modelContext.fetch(FetchDescriptor<TaskItem>())) ?? []
-        let byEKID = Set(existingTasks.compactMap(\.eventKitReminderID))
+        let taskByEKID = Dictionary(
+            existingTasks.compactMap { t in t.eventKitReminderID.map { ($0, t) } },
+            uniquingKeysWith: { first, _ in first }
+        )
 
-        var added = 0
-        for rem in reminders where !byEKID.contains(rem.identifier) {
-            let task = TaskItem(
-                title: rem.title,
-                notes: rem.notes,
-                status: rem.dueDate == nil ? .inbox : .active,
-                startDate: rem.dueDate,
-                priority: rem.priority == 1 ? .high : (rem.priority == 5 ? .medium : .none),
-                sortOrder: nextSortOrder(),
-                eventKitReminderID: rem.identifier
-            )
-            modelContext.insert(task)
-            added += 1
+        var changed = 0
+        for rem in allReminders {
+            if let linked = taskByEKID[rem.identifier] {
+                if rem.isCompleted && !linked.status.isClosed {
+                    linked.status = .completed
+                    linked.completedAt = Date()
+                    linked.updatedAt = Date()
+                    changed += 1
+                } else if !rem.isCompleted && linked.status == .completed {
+                    await EventKitBridge.shared.setReminderCompleted(identifier: rem.identifier, isCompleted: true)
+                }
+            } else if !rem.isCompleted {
+                let task = TaskItem(
+                    title: rem.title,
+                    notes: rem.notes,
+                    status: rem.dueDate == nil ? .inbox : .active,
+                    startDate: rem.dueDate,
+                    priority: rem.priority == 1 ? .high : (rem.priority == 5 ? .medium : .none),
+                    sortOrder: nextSortOrder(),
+                    eventKitReminderID: rem.identifier
+                )
+                modelContext.insert(task)
+                changed += 1
+            }
         }
+
         // Push open tasks with dates that aren't linked to Apple Reminders yet
-        for task in existingTasks where !task.status.isClosed && task.eventKitReminderID == nil && (task.deadline != nil || task.startDate != nil) {
+        for task in existingTasks where !task.status.isClosed && task.status != .someday && task.eventKitReminderID == nil && (task.deadline != nil || task.startDate != nil) {
             if let ekID = await EventKitBridge.shared.pushTaskToAppleReminders(
                 title: task.title,
                 notes: task.notes,
@@ -564,17 +692,19 @@ public final class WorkspaceService {
                 listName: listName
             ) {
                 task.eventKitReminderID = ekID
+                changed += 1
             }
         }
-        if added > 0 {
+
+        if changed > 0 {
             saveAndNotify()
         } else {
             try? modelContext.save()
         }
-        return added
+        return changed
     }
 
-    // MARK: - Seed Starter Workspace on First Launch
+    // MARK: - Seed Clean Starter Workspace on First Launch
 
     public func seedInitialWorkspaceIfEmpty() {
         let taskCount = (try? modelContext.fetchCount(FetchDescriptor<TaskItem>())) ?? 0
@@ -584,118 +714,84 @@ public final class WorkspaceService {
         let cal = Calendar.current
         let now = Date()
         let today = cal.startOfDay(for: now)
-        let deadlineSoon = cal.date(byAdding: .day, value: 2, to: today)
         let tomorrow = cal.date(byAdding: .day, value: 1, to: today)
 
-        let civicGrant = ProjectItem(
-            title: "CivicGrant Q1",
-            notes: "Neighborhood flood-sensor open hardware grant — shared with community organizers.",
-            areaName: "Public Good",
-            iconName: "doc.text",
-            colorHex: "#1F7A4C",
-            isPublicGood: true,
-            isShared: true,
+        let personal = ProjectItem(
+            title: "Personal",
+            notes: "Everyday errands, reading, and personal goals.",
+            areaName: "Life",
+            iconName: "house",
+            colorHex: "#1D5B9B",
             sortOrder: 0
         )
-        let clinic = ProjectItem(
-            title: "Community Clinic",
-            notes: "Weekend volunteer intake & supply logistics.",
-            areaName: "Public Good",
-            iconName: "hands.sparkles",
-            colorHex: "#1D5B9B",
-            isPublicGood: true,
-            isShared: true,
+        let work = ProjectItem(
+            title: "Work",
+            notes: "Deep work, shipping milestones, and weekly reviews.",
+            areaName: "Work",
+            iconName: "briefcase",
+            colorHex: "#1F7A4C",
             sortOrder: 1
         )
-        let oss = ProjectItem(
-            title: "OpenSource v1.2",
-            notes: "Public-good open-source release checklist.",
-            areaName: "Open Source",
-            iconName: "shippingbox",
-            colorHex: "#59554E",
-            isPublicGood: true,
-            sortOrder: 2
-        )
-        [civicGrant, clinic, oss].forEach { modelContext.insert($0) }
+        [personal, work].forEach { modelContext.insert($0) }
 
-        let h1 = SectionHeading(title: "In Progress", sortOrder: 0, project: civicGrant)
-        let h2 = SectionHeading(title: "Review & Submit", sortOrder: 1, project: civicGrant)
-        let h3 = SectionHeading(title: "Preparation", sortOrder: 0, project: clinic)
-        [h1, h2, h3].forEach { modelContext.insert($0) }
+        let hFocus = SectionHeading(title: "In Progress", sortOrder: 0, project: work)
+        let hNext = SectionHeading(title: "Up Next", sortOrder: 1, project: work)
+        [hFocus, hNext].forEach { modelContext.insert($0) }
 
-        let tagFunding = TagItem(name: "funding", colorHex: "#1D5B9B", sortOrder: 0)
-        let tagVolunteers = TagItem(name: "volunteers", colorHex: "#1F7A4C", sortOrder: 1)
-        let tagInfra = TagItem(name: "infra", colorHex: "#59554E", sortOrder: 2)
-        [tagFunding, tagVolunteers, tagInfra].forEach { modelContext.insert($0) }
+        let tagFocus = TagItem(name: "focus", colorHex: "#1D5B9B", sortOrder: 0)
+        let tagQuick = TagItem(name: "quick", colorHex: "#1F7A4C", sortOrder: 1)
+        [tagFocus, tagQuick].forEach { modelContext.insert($0) }
 
         let t1 = TaskItem(
-            title: "Submit neighborhood flood-sensor grant application",
-            notes: "Attach ESP32 sensor BOM CSV and signed community endorsement letters before portal closes at 17:00.",
+            title: "Try natural-language capture (e.g. Call dentist tomorrow 3pm #Personal !1)",
+            notes: "Press ⌘N to add inline, ⌃⌥Space from anywhere on Mac, or ⌘K for the Command Palette.",
             status: .active,
             startDate: today,
-            deadline: deadlineSoon,
-            isUrgentAlarm: true,
-            priority: .high,
-            estimatedMinutes: 45,
+            priority: .medium,
+            estimatedMinutes: 15,
             sortOrder: 0,
-            project: civicGrant,
-            heading: h2
+            project: work,
+            heading: hFocus
         )
-        t1.tags = [tagFunding]
+        t1.tags = [tagFocus]
 
         let t2 = TaskItem(
-            title: "Confirm Saturday volunteer intake shift leads",
-            notes: "Verify morning and afternoon leads plus backup on-call volunteer.",
+            title: "Drag this task onto a sidebar project or Day Timeline slot",
+            notes: "Reorder tasks by dragging, or click the checklist pill to expand subtasks inline.",
             status: .active,
             startDate: today,
-            priority: .medium,
             sortOrder: 1,
-            project: clinic,
-            heading: h3
+            project: personal
         )
-        t2.tags = [tagVolunteers]
+        t2.tags = [tagQuick]
 
         let t3 = TaskItem(
-            title: "Rotate community server TLS certificates & verify backups",
-            notes: "Run automated cert check and confirm off-site encrypted snapshot hash.",
-            status: .active,
-            startDate: today,
-            isEvening: true,
-            priority: .medium,
-            recurrence: RecurrenceRule(mode: .afterCompletion, unit: .day, interval: 30),
-            sortOrder: 2,
-            project: oss
-        )
-        t3.tags = [tagInfra]
-
-        let t4 = TaskItem(
-            title: "Export monthly project ledger to Markdown for transparency report",
-            notes: "Publish open Markdown summary for community contributors.",
+            title: "Plan next week in Upcoming",
             status: .active,
             startDate: tomorrow,
-            priority: .low,
-            recurrence: RecurrenceRule(mode: .calendar, unit: .month, interval: 1),
-            sortOrder: 3,
-            project: oss
+            recurrence: RecurrenceRule(mode: .calendar, unit: .week, interval: 1),
+            sortOrder: 2,
+            project: work,
+            heading: hNext
         )
 
-        let t5 = TaskItem(
-            title: "Draft welcome note for new open-source contributors",
+        let t4 = TaskItem(
+            title: "Drop quick thoughts into Inbox and triage later",
             status: .inbox,
-            sortOrder: 4
+            sortOrder: 3
         )
 
-        [t1, t2, t3, t4, t5].forEach { modelContext.insert($0) }
+        [t1, t2, t3, t4].forEach { modelContext.insert($0) }
 
         let subs = [
-            SubtaskItem(title: "Finalize ESP32 hardware BOM", isCompleted: true, sortOrder: 0, completedAt: now, task: t1),
-            SubtaskItem(title: "Collect 2 neighborhood letters", isCompleted: true, sortOrder: 1, completedAt: now, task: t1),
-            SubtaskItem(title: "Upload PDF narrative & verify receipt", isCompleted: false, sortOrder: 2, task: t1),
+            SubtaskItem(title: "Press ⌘K to jump anywhere", isCompleted: false, sortOrder: 0, task: t1),
+            SubtaskItem(title: "Press ⌘S to quick-schedule a task", isCompleted: false, sortOrder: 1, task: t1),
+            SubtaskItem(title: "Toggle Day Timeline (⇧⌘T) to time-block", isCompleted: false, sortOrder: 2, task: t1),
         ]
         subs.forEach { modelContext.insert($0) }
 
         let urgentFilter = SmartFilterItem(
-            name: "Hard Deadlines",
+            name: "Deadlines",
             iconName: "flag",
             predicate: SmartFilterPredicate(requireDeadline: true),
             sortOrder: 0
@@ -735,6 +831,7 @@ public enum QuickSchedulePreset: String, CaseIterable, Identifiable, Sendable {
     case tomorrow
     case plusOneHour
     case nextWeek
+    case someday
     case clear
 
     public var id: String { rawValue }
@@ -746,6 +843,7 @@ public enum QuickSchedulePreset: String, CaseIterable, Identifiable, Sendable {
         case .tomorrow: return "Tomorrow"
         case .plusOneHour: return "+1 Hour"
         case .nextWeek: return "+1 Week"
+        case .someday: return "Someday"
         case .clear: return "Clear Date"
         }
     }

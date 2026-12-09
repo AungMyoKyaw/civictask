@@ -16,11 +16,27 @@ public struct TodayBuckets: Equatable, Sendable {
     }
 }
 
+public struct UpcomingDayGroup: Identifiable, Equatable, Sendable {
+    public let id: String
+    public let title: String
+    public let subtitle: String?
+    public let date: Date?
+    public let tasks: [TaskDTO]
+
+    public init(id: String, title: String, subtitle: String? = nil, date: Date? = nil, tasks: [TaskDTO]) {
+        self.id = id
+        self.title = title
+        self.subtitle = subtitle
+        self.date = date
+        self.tasks = tasks
+    }
+}
+
 public struct SmartFilterEngine: Sendable {
     public init() {}
 
     public func isInInbox(_ task: TaskDTO) -> Bool {
-        guard !task.status.isClosed else { return false }
+        guard !task.status.isClosed, task.status != .someday else { return false }
         return task.status == .inbox || (task.projectID == nil && task.startDate == nil && task.deadline == nil)
     }
 
@@ -38,7 +54,7 @@ public struct SmartFilterEngine: Sendable {
         var daytime: [TaskDTO] = []
         var evening: [TaskDTO] = []
 
-        for task in tasks where !task.status.isClosed {
+        for task in tasks where !task.status.isClosed && task.status != .someday {
             let hasPastDeadline = task.deadline.map { $0 < startOfToday } ?? false
             let hasPastStart = task.startDate.map { $0 < startOfToday } ?? false
             let startsToday = task.startDate.map { $0 >= startOfToday && $0 < startOfTomorrow } ?? false
@@ -74,7 +90,7 @@ public struct SmartFilterEngine: Sendable {
 
         return tasks
             .filter { task in
-                guard !task.status.isClosed else { return false }
+                guard !task.status.isClosed, task.status != .someday else { return false }
                 let date = task.startDate ?? task.deadline
                 guard let date else { return false }
                 return date >= startOfTomorrow
@@ -85,6 +101,113 @@ public struct SmartFilterEngine: Sendable {
                 if ld != rd { return ld < rd }
                 return defaultSort(lhs, rhs)
             }
+    }
+
+    public func groupUpcoming(
+        _ tasks: [TaskDTO],
+        referenceDate: Date = Date(),
+        calendar: Calendar = .current
+    ) -> [UpcomingDayGroup] {
+        let upcoming = upcomingTasks(tasks, referenceDate: referenceDate, calendar: calendar)
+        let startOfToday = calendar.startOfDay(for: referenceDate)
+
+        let weekdayFmt = DateFormatter()
+        weekdayFmt.calendar = calendar
+        weekdayFmt.timeZone = calendar.timeZone
+        weekdayFmt.dateFormat = "EEEE"
+
+        let shortDateFmt = DateFormatter()
+        shortDateFmt.calendar = calendar
+        shortDateFmt.timeZone = calendar.timeZone
+        shortDateFmt.dateFormat = "MMM d"
+
+        var groups: [UpcomingDayGroup] = []
+        var bucketedIDs = Set<UUID>()
+
+        // Next 7 individual days (Tomorrow ... +7)
+        for offset in 1...7 {
+            guard let dayStart = calendar.date(byAdding: .day, value: offset, to: startOfToday),
+                  let dayEnd = calendar.date(byAdding: .day, value: 1, to: dayStart) else {
+                continue
+            }
+            let dayTasks = upcoming.filter { task in
+                guard let d = task.startDate ?? task.deadline else { return false }
+                return d >= dayStart && d < dayEnd
+            }
+            let title = offset == 1 ? "Tomorrow" : weekdayFmt.string(from: dayStart)
+            let subtitle = shortDateFmt.string(from: dayStart)
+            groups.append(
+                UpcomingDayGroup(
+                    id: "day-(offset)",
+                    title: title,
+                    subtitle: subtitle,
+                    date: dayStart,
+                    tasks: dayTasks
+                )
+            )
+            dayTasks.forEach { bucketedIDs.insert($0.id) }
+        }
+
+        // Next Week (days 8..14)
+        if let week2Start = calendar.date(byAdding: .day, value: 8, to: startOfToday),
+           let week2End = calendar.date(byAdding: .day, value: 15, to: startOfToday) {
+            let nextWeekTasks = upcoming.filter { task in
+                guard !bucketedIDs.contains(task.id),
+                      let d = task.startDate ?? task.deadline else { return false }
+                return d >= week2Start && d < week2End
+            }
+            if !nextWeekTasks.isEmpty {
+                groups.append(UpcomingDayGroup(id: "next-week", title: "Next Week", subtitle: nil, date: week2Start, tasks: nextWeekTasks))
+                nextWeekTasks.forEach { bucketedIDs.insert($0.id) }
+            }
+        }
+
+        // Later (15+ days out)
+        let laterTasks = upcoming.filter { !bucketedIDs.contains($0.id) }
+        if !laterTasks.isEmpty {
+            groups.append(UpcomingDayGroup(id: "later", title: "Later", subtitle: nil, date: nil, tasks: laterTasks))
+        }
+
+        return groups
+    }
+
+    public func anytimeTasks(
+        _ tasks: [TaskDTO],
+        referenceDate: Date = Date(),
+        calendar: Calendar = .current
+    ) -> [TaskDTO] {
+        let startOfToday = calendar.startOfDay(for: referenceDate)
+        guard let startOfTomorrow = calendar.date(byAdding: .day, value: 1, to: startOfToday) else {
+            return []
+        }
+
+        return tasks
+            .filter { task in
+                guard !task.status.isClosed,
+                      task.status != .someday,
+                      !isInInbox(task) else { return false }
+                if let start = task.startDate, start >= startOfTomorrow {
+                    return false
+                }
+                return true
+            }
+            .sorted(by: defaultSort)
+    }
+
+    public func somedayTasks(_ tasks: [TaskDTO]) -> [TaskDTO] {
+        tasks
+            .filter { $0.status == .someday }
+            .sorted(by: defaultSort)
+    }
+
+    public func tasks(withTag tagName: String, in tasks: [TaskDTO]) -> [TaskDTO] {
+        let needle = tagName.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !needle.isEmpty else { return [] }
+        return tasks
+            .filter { task in
+                !task.status.isClosed && task.tagNames.contains(where: { $0.lowercased() == needle })
+            }
+            .sorted(by: defaultSort)
     }
 
     public func logbookTasks(_ tasks: [TaskDTO]) -> [TaskDTO] {
@@ -146,9 +269,9 @@ public struct SmartFilterEngine: Sendable {
     }
 
     private func defaultSort(_ lhs: TaskDTO, _ rhs: TaskDTO) -> Bool {
+        if lhs.sortOrder != rhs.sortOrder { return lhs.sortOrder < rhs.sortOrder }
         if lhs.isUrgentAlarm != rhs.isUrgentAlarm { return lhs.isUrgentAlarm }
         if lhs.priority != rhs.priority { return lhs.priority > rhs.priority }
-        if lhs.sortOrder != rhs.sortOrder { return lhs.sortOrder < rhs.sortOrder }
         return lhs.createdAt < rhs.createdAt
     }
 }

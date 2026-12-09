@@ -3,7 +3,14 @@ import SwiftData
 
 public enum CivicModelContainer {
     @MainActor
-    public static let shared: ModelContainer = makeShared()
+    public static let sharedUndoManager = UndoManager()
+
+    @MainActor
+    public static let shared: ModelContainer = {
+        let container = makeShared()
+        container.mainContext.undoManager = sharedUndoManager
+        return container
+    }()
 
     public static var schema: Schema {
         Schema([
@@ -11,6 +18,7 @@ public enum CivicModelContainer {
             SectionHeading.self,
             TagItem.self,
             SubtaskItem.self,
+            AttachmentItem.self,
             TaskItem.self,
             SmartFilterItem.self,
             FocusSessionItem.self,
