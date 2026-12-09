@@ -73,7 +73,7 @@ public final class EventKitBridge {
     public private(set) var lastStatusMessage: String = ""
 
     #if canImport(EventKit) && !os(watchOS)
-    private let eventStore = EKEventStore()
+    nonisolated(unsafe) private let eventStore = EKEventStore()
     #endif
 
     public init() {}
