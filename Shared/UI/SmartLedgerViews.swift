@@ -43,13 +43,24 @@ public struct TodayLedgerView: View {
                         CalendarOverlayStrip(
                             events: eventKit.todayEvents,
                             palette: palette,
-                            isAuthorized: eventKit.calendarAuthorized
+                            isAuthorized: eventKit.calendarAuthorized,
+                            onDismiss: {
+                                withAnimation(.snappy(duration: 0.18)) {
+                                    settings.showCalendarOverlay = false
+                                }
+                            }
                         ) {
                             Task { _ = await eventKit.requestCalendarAccess() }
                         }
                     }
 
                     if buckets.totalCount == 0 {
+                        InlineTaskComposerRow(
+                            nav: nav,
+                            defaultStartDate: Calendar.current.startOfDay(for: Date()),
+                            placeholder: "New Task",
+                            hideIdleTrigger: true
+                        )
                         emptyState(
                             icon: "checkmark.seal",
                             title: "Clear Ledger for Today",
@@ -68,13 +79,13 @@ public struct TodayLedgerView: View {
                             LedgerSectionHeader(title: "This Evening", count: buckets.thisEvening.count, accent: palette.amber, systemImage: "moon.stars.fill", palette: palette)
                             renderRows(buckets.thisEvening, hideEveningPill: true)
                         }
-                    }
 
-                    InlineTaskComposerRow(
-                        nav: nav,
-                        defaultStartDate: Calendar.current.startOfDay(for: Date()),
-                        placeholder: "New Task"
-                    )
+                        InlineTaskComposerRow(
+                            nav: nav,
+                            defaultStartDate: Calendar.current.startOfDay(for: Date()),
+                            placeholder: "New Task"
+                        )
+                    }
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
@@ -174,7 +185,7 @@ public struct TodayLedgerView: View {
     }
 
     private func emptyState(icon: String, title: String, subtitle: String) -> some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 12) {
             Image(systemName: icon)
                 .font(.system(size: 30, weight: .light))
                 .foregroundStyle(palette.inkTertiary)
@@ -185,9 +196,31 @@ public struct TodayLedgerView: View {
                 .font(.system(size: 13))
                 .foregroundStyle(palette.inkSecondary)
                 .multilineTextAlignment(.center)
+            Button {
+                nav.triggerNewTask()
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "plus")
+                        .font(.system(size: 12, weight: .semibold))
+                    Text("New Task")
+                        .font(.system(size: 13, weight: .medium))
+                    Text("⌘N")
+                        .font(CivicTypography.microBadge)
+                        .foregroundStyle(palette.cobalt.opacity(0.75))
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 1.5)
+                        .background(Capsule().fill(palette.cobalt.opacity(0.12)))
+                }
+                .foregroundStyle(palette.cobalt)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 7)
+                .background(Capsule().fill(palette.cobaltSoft))
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 4)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 56)
+        .padding(.vertical, 48)
     }
 }
 

@@ -15,6 +15,7 @@ public struct InlineTaskComposerRow: View {
     public let defaultProject: ProjectItem?
     public let defaultStartDate: Date?
     public let placeholder: String
+    public let hideIdleTrigger: Bool
 
     @State private var isComposing: Bool = false
     @State private var rawTitle: String = ""
@@ -56,12 +57,14 @@ public struct InlineTaskComposerRow: View {
         nav: CivicNavigationState,
         defaultProject: ProjectItem? = nil,
         defaultStartDate: Date? = nil,
-        placeholder: String = "New Task"
+        placeholder: String = "New Task",
+        hideIdleTrigger: Bool = false
     ) {
         self.nav = nav
         self.defaultProject = defaultProject
         self.defaultStartDate = defaultStartDate
         self.placeholder = placeholder
+        self.hideIdleTrigger = hideIdleTrigger
     }
 
     private var palette: CivicPalette {
@@ -158,21 +161,23 @@ public struct InlineTaskComposerRow: View {
         VStack(alignment: .leading, spacing: 0) {
             if isComposing {
                 activeComposer
-            } else {
+            } else if !hideIdleTrigger {
                 idleTriggerRow
             }
 
             // Reminders-style empty space click target below the list
-            Color.clear
-                .frame(minHeight: 110)
-                .contentShape(Rectangle())
-                .onTapGesture {
-                    if isComposing {
-                        commitAndDismissIfEmptyOrSave()
-                    } else {
-                        beginComposing()
+            if !hideIdleTrigger || isComposing {
+                Color.clear
+                    .frame(minHeight: isComposing ? 48 : 110)
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        if isComposing {
+                            commitAndDismissIfEmptyOrSave()
+                        } else {
+                            beginComposing()
+                        }
                     }
-                }
+            }
         }
         .onChange(of: nav.inlineComposerTrigger) { _, _ in
             beginComposing(prefill: nav.inlineComposerPrefill)

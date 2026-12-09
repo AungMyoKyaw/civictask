@@ -106,6 +106,9 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: CivicTask displays your Apple Calendar schedule alongside Today tasks and creates optional time-blocks.
         INFOPLIST_KEY_NSRemindersFullAccessUsageDescription: CivicTask optionally syncs tasks with your chosen Apple Reminders list.
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskiOS.Debug.entitlements
     info:
       path: Apps/CivicTaskiOS/Info.plist
       properties:
@@ -137,6 +140,9 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.aungmyokyaw.civictask.widgets
         CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskWidget.entitlements
         TARGETED_DEVICE_FAMILY: "1,2"
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskiOSWidget.Debug.entitlements
     info:
       path: Apps/CivicTaskiOSWidgets/Info.plist
       properties:
@@ -167,6 +173,9 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: CivicTask
         INFOPLIST_KEY_WKApplication: YES
         INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: YES
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskWatch.Debug.entitlements
     info:
       path: Apps/CivicTaskWatch/Info.plist
       properties:
@@ -191,6 +200,9 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.aungmyokyaw.civictask.watchkitapp.widgets
         CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskWidget.entitlements
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: Config/Entitlements/CivicTaskiOSWidget.Debug.entitlements
     info:
       path: Apps/CivicTaskWatchWidgets/Info.plist
       properties:

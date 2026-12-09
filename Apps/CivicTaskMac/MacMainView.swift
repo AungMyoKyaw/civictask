@@ -116,6 +116,7 @@ struct MacMainView: View {
                 }
                 return .ignored
             }
+            .navigationTitle("")
             .inspector(isPresented: $nav.isInspectorVisible) {
                 Group {
                     if let task = selectedTask {
@@ -149,13 +150,6 @@ struct MacMainView: View {
                     Label("New Task", systemImage: "plus")
                 }
                 .help("Capture a new task (⌘N)")
-
-                Button {
-                    GlobalHotKeyMonitor.shared.toggleQuickCaptureHUD()
-                } label: {
-                    Label("Quick HUD", systemImage: "bolt.fill")
-                }
-                .help("Toggle Floating Quick-Add HUD (⌃⌥Space)")
 
                 Button {
                     nav.isCommandPalettePresented = true
@@ -218,7 +212,7 @@ struct MacMainView: View {
                 sidebarLink(.tags, title: "Tags", icon: "tag", tint: palette.inkSecondary, badge: nil)
             }
 
-            ForEach(Array(activeProjectsByArea.enumerated()), id: \.element.area) { idx, group in
+            ForEach(activeProjectsByArea, id: \.area) { group in
                 Section {
                     ForEach(group.items) { project in
                         let dest = SidebarDestination.project(project.id)
@@ -270,17 +264,15 @@ struct MacMainView: View {
                     HStack {
                         Text(group.area)
                         Spacer()
-                        if idx == 0 {
-                            Button {
-                                nav.isNewProjectSheetPresented = true
-                            } label: {
-                                Image(systemName: "plus")
-                                    .font(.system(size: 11, weight: .semibold))
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel("New Project")
-                            .help("New Project (⇧⌘N)")
+                        Button {
+                            nav.isNewProjectSheetPresented = true
+                        } label: {
+                            Image(systemName: "plus")
+                                .font(.system(size: 11, weight: .semibold))
                         }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("New Project")
+                        .help("New Project (⇧⌘N)")
                     }
                 }
             }

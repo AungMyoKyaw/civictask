@@ -957,7 +957,7 @@
 		09C1BF827E83B2051571A17E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskWidget.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskiOSWidget.Debug.entitlements;
 				INFOPLIST_FILE = Apps/CivicTaskWatchWidgets/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1086,7 +1086,7 @@
 		797C2BFC956C6CADCF7E0234 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskWatch.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskWatch.Debug.entitlements;
 				INFOPLIST_FILE = Apps/CivicTaskWatch/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CivicTask;
 				INFOPLIST_KEY_WKApplication = YES;
@@ -1102,7 +1102,7 @@
 		7E047DEBFC7707B616D9A241 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskiOS.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskiOS.Debug.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = Apps/CivicTaskiOS/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = CivicTask;
@@ -1270,7 +1270,7 @@
 		D592805F409B7550D988B965 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskWidget.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Config/Entitlements/CivicTaskiOSWidget.Debug.entitlements;
 				INFOPLIST_FILE = Apps/CivicTaskiOSWidgets/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (

@@ -16,21 +16,41 @@ public struct ProjectProgressRing: View {
     public var body: some View {
         ZStack {
             Circle()
-                .stroke(tint.opacity(0.28), lineWidth: 1.6)
+                .fill(tint.opacity(0.12))
+            Circle()
+                .stroke(tint.opacity(0.8), lineWidth: 1.75)
             if progress > 0 {
-                Circle()
-                    .trim(from: 0, to: progress)
-                    .stroke(tint, style: StrokeStyle(lineWidth: 1.9, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-            }
-            if progress >= 1 {
-                Circle()
+                PieSliceShape(progress: progress)
                     .fill(tint)
-                    .padding(3)
+                    .padding(2.5)
+            } else {
+                Circle()
+                    .fill(tint.opacity(0.65))
+                    .frame(width: size * 0.28, height: size * 0.28)
             }
         }
         .frame(width: size, height: size)
         .accessibilityLabel("\(Int(progress * 100))% complete")
+    }
+}
+
+private struct PieSliceShape: Shape {
+    let progress: Double
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        let center = CGPoint(x: rect.midX, y: rect.midY)
+        let radius = min(rect.width, rect.height) / 2
+        path.move(to: center)
+        path.addArc(
+            center: center,
+            radius: radius,
+            startAngle: .degrees(-90),
+            endAngle: .degrees(-90 + 360 * min(max(progress, 0), 1)),
+            clockwise: false
+        )
+        path.closeSubpath()
+        return path
     }
 }
 
@@ -653,38 +673,53 @@ public struct CalendarOverlayStrip: View {
     public let events: [CalendarOverlayEvent]
     public let palette: CivicPalette
     public let onRequestAccess: () -> Void
+    public let onDismiss: (() -> Void)?
     public let isAuthorized: Bool
 
     public init(
         events: [CalendarOverlayEvent],
         palette: CivicPalette,
         isAuthorized: Bool,
+        onDismiss: (() -> Void)? = nil,
         onRequestAccess: @escaping () -> Void
     ) {
         self.events = events
         self.palette = palette
         self.isAuthorized = isAuthorized
+        self.onDismiss = onDismiss
         self.onRequestAccess = onRequestAccess
     }
 
     public var body: some View {
         if !isAuthorized {
-            HStack(spacing: 8) {
+            HStack(spacing: 10) {
                 Image(systemName: "calendar")
                     .font(.system(size: 11))
                     .foregroundStyle(palette.inkTertiary)
                 Text("Overlay Apple Calendar events in Today")
                     .font(.system(size: 12))
-                    .foregroundStyle(palette.inkTertiary)
+                    .foregroundStyle(palette.inkSecondary)
                 Spacer()
                 Button("Connect", action: onRequestAccess)
                     .font(CivicTypography.microBadge)
                     .foregroundStyle(palette.cobalt)
                     .buttonStyle(.plain)
+                if let onDismiss {
+                    Button(action: onDismiss) {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(palette.inkTertiary)
+                            .frame(width: 20, height: 20)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .help("Hide Calendar banner (re-enable in Settings)")
+                    .accessibilityLabel("Dismiss Calendar banner")
+                }
             }
-            .padding(.horizontal, 10)
+            .padding(.horizontal, 12)
             .padding(.vertical, 7)
-            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(palette.surfaceSubtle.opacity(0.55)))
+            .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(palette.surfaceSubtle.opacity(0.6)))
         } else if !events.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
